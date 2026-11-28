@@ -34,6 +34,10 @@ The fastest start is the **Template gallery**: filter, tick the credentials you 
 
 ![Template gallery](/img/web-app/certifications/types-template-gallery.png)
 
+Credentials that only exist in one country or province carry a **Region** code (for example `US` for OSHA and DOT credentials, `CA` for WHMIS, `CA-ON` for the Ontario security guard licence, `EU`, `GB`); the rest are **General**. With **Only templates for … and general ones** ticked (the default when the department address names a country), the gallery lists the general templates and the ones for your region; untick it to see every template. The region comes from the department address under **Department Settings**.
+
+![Template gallery filtered to US-WA and general templates, with the Region column](/img/web-app/certifications/template-gallery-region.png)
+
 Highlights:
 
 | Category | Templates |

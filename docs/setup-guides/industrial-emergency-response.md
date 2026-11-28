@@ -47,7 +47,7 @@ Control room operators can work the free [dispatcher desk](../web-app/dispatcher
 ## 5 — Readiness (the core)
 
 - **Checklists**: *Rescue equipment weekly* (Serialized equipment, critical items), *Gas monitor bump test* (Serialized, daily, numeric reading with passing range), *SCBA weekly* (witness), *Safety audit* (Group, monthly, photo on failure), *Foam unit monthly* — all with **Create a work order on failure** and **Place equipment out for repair**.
-- **Work orders** (Readiness Pro): use **Safety-critical** and **Hazardous work** routinely — procedure, version, permit, isolation reference and qualified personnel are then mandatory; safety-hold release requires an independent reviewer; operations policy with spending thresholds and working-hours calendar; preventive schedules by **meter** (pump hours) and **calendar** (annual hydrostatic tests), with **condition triggers** on gas-monitor readings.
+- **Work orders** (Readiness Pro): use **Safety-critical** and **Hazardous work** routinely — procedure, version, permit, isolation reference and qualified personnel are then mandatory; safety-hold release requires an independent reviewer; operations policy with spending thresholds and working-hours calendar; preventive schedules by **meter** (pump hours) and **calendar** (annual hydrostatic tests), with **condition triggers** on gas-monitor readings. **Fire extinguishers**: keep each extinguisher type as a serialized Inventory item, run the monthly *Fire Extinguisher Visual Check* on each one, and use [Set up asset service](../web-app/work-orders#asset-service-setup) to create the annual maintenance, 6-year maintenance and hydrostatic test schedules for every extinguisher of a type at once. Right after turning on Readiness Pro, work through [Failure review](../web-app/work-orders#failure-review): checklist failures older than 72 hours are never turned into work orders or holds on their own.
 - **Inventory**: every gas monitor, SCBA, harness, rope and radio as a serialized asset with **calibration / retirement date as expiry**; spill supplies and foam as bulk with reorder points; controlled items (e.g. antidote kits) with witnessing; purchasing through site suppliers.
 
 ## 6 — Records (industrial pack)
@@ -80,5 +80,6 @@ Relay can turn fire alarm and gas detection panel emails into calls for the ERT 
 - [ ] Every serialized asset entered with calibration expiry; expiration alert reviewed
 - [ ] Gas monitor and rescue equipment checklists scheduled with work-order-on-failure
 - [ ] Hazardous-work work order run through hold → release with an independent reviewer
+- [ ] Extinguisher service schedules set up per type (Set up asset service); Failure review empty after activation
 - [ ] Shift Handover and Near Miss definitions published
 - [ ] OSHA training types enforced on the ERT role; compliance report scheduled to EHS

@@ -44,6 +44,10 @@ Resgrid keeps former members' training records; it does not delete them when som
 
 **Category templates** add a ready set of categories with their codes and targets. Applying a template only adds the categories you do not have yet; nothing is applied automatically. **Add missing categories** appears when part of a template is already there, and **Applied** when all of it is. Templates are listed in your language, and the ones that fit the department's organization type are marked **Suggested for your organization** and listed first. The targets are hours, not ISO point values.
 
+Region templates (ISO FSRS, NREMT NCCP and OSHA for the United States; *Canada workplace training*; *EU workplace training*) show a region code. Templates for the department's region, worked out from the department address, and the general ones are listed; the others sit behind **Show N templates for other regions**.
+
+![Category templates for a US-WA department, with two templates for other regions behind a link](/img/web-app/trainings/category-templates-region.png)
+
 | Template | Categories (code) and targets |
 |---|---|
 | **ISO FSRS training** | Use of training facilities (ISO-FAC) 18 h per year; Company training (ISO-CO) 192 h per year; Officer training (ISO-OFF) 12 h per year; New driver/operator (ISO-DRV-NEW) 60 h once; Existing driver/operator (ISO-DRV) 12 h per year; Hazardous materials (ISO-HAZ) 6 h per year; Recruit training (ISO-REC) 240 h in the first year; Pre-fire planning inspections (ISO-PFP), credited from Records with the LMS add-on |

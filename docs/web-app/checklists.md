@@ -45,6 +45,8 @@ If the Checklists item is missing from the left menu, an administrator has turne
 
 ![Checklist templates](/img/web-app/checklists/templates.png)
 
+Some templates are written for one country or province and carry a region label (for example `CA-ON` for Ontario). Templates for your department's region, worked out from the department address under **Department Settings**, are listed with the general ones; templates for other regions are tucked behind **Show N templates for other regions**. A region template names what it supports record keeping for (*Supports record keeping for: …*), never a claim of compliance. Region packs are only published after a reviewer for that jurisdiction has checked them; the first ones (Canada and Ontario) are waiting for that review.
+
 ### Or start from scratch
 
 **Checklists → New checklist** opens the editor.
@@ -62,7 +64,7 @@ If the Checklists item is missing from the left menu, an administrator has turne
 | **Passing score (%)** | The threshold a run must reach to be **Passed**. Leave blank if you only care about individual item results. |
 | **Require reported location** | Forces the person running the check to capture GPS coordinates (or enter them manually). Useful for remote sites and mobile crews. |
 | **Require a different authenticated member to witness** | A second logged-in member must independently verify the submitted answers and evidence before the run is complete. Use for controlled substances, SCBA and anything with regulatory weight. |
-| **Create a Readiness Pro work order on failure** | (Readiness Pro) Automatically raises a work order when the run fails, with a chosen priority. Can also **place the unit out of service** or **place the equipment out for repair**. |
+| **Create a Readiness Pro work order on failure** | (Readiness Pro) Automatically raises a work order when the run fails, with a chosen priority. Can also **place the unit out of service** or **place the equipment out for repair**. Only failures less than 72 hours old are handled automatically; older ones (for example, recorded before Readiness Pro was turned on) wait in [Work Orders → Failure review](work-orders#failure-review). |
 
 **Sections and items**
 
@@ -96,7 +98,9 @@ Open the checklist and press **Start checklist**, choose the target (which unit,
 
 - Answer every applicable item. N/A requires a reason.
 - **Save progress** to come back later; **Submit checklist** locks the answers. Submitted answers and evidence cannot be changed — corrections are made with a new run.
-- Photos (PNG/JPEG up to 10 MB) are virus-scanned before they are accepted.
+- Photos (PNG/JPEG up to 10 MB) are decoded and re-encoded (location and camera details are removed). Where the server runs attachment scanning, they are also virus-scanned before they are accepted, and refused while the scanner is unavailable. Where the operator runs without scanning (common on self-hosted installs), the photo is stored and counts as evidence, and is labelled **Not scanned** on the run and its results.
+
+![A tag photo stored on a server without attachment scanning, labelled Not scanned](/img/web-app/checklists/evidence-not-scanned.png)
 - Signatures can be drawn or uploaded.
 - If the definition requires a **witness**, the run moves to **Awaiting witness**. Share the run's page link with the second member; they sign in, review, and press **Attest and complete**.
 
@@ -107,6 +111,8 @@ Crews normally run checks from the **Unit** or **Responder** mobile apps; the we
 The run detail page shows every item, answer, note and evidence file plus author, submitted time, witness and reported location. **Export JSON** and **Print** are available. Runs that fail show which items failed and whether a critical item overrode the score.
 
 ![Checklist run detail](/img/web-app/checklists/detail.png)
+
+![Extinguisher monthly visual with the service-tag photo labelled Not scanned](/img/web-app/checklists/evidence-not-scanned-detail.png)
 
 ## Scheduling
 
@@ -183,7 +189,7 @@ Running a check requires being assigned (automatic routing or explicit assignmen
 | **Search & rescue** | *Personal 24-hour pack* (Personnel target, monthly, self-run), *Team cache inventory* (Group, quarterly), *Vehicle/ATV pre-trip* (Unit). |
 | **Emergency management / EOC** | *EOC readiness* (Department, monthly: generators, comms, supplies), *Shelter site inspection* (Group per site, annual). |
 | **Private security / facilities** | *Patrol vehicle start-of-shift* (Unit, each shift with reported location required), *Post orders check* (Group per site), *Fire extinguisher monthly* (Serialized equipment). |
-| **Industrial / plant ERT** | *Rescue equipment weekly* (Serialized equipment, critical items), *Safety audit* (Group, monthly, photo on failure), with **Create a work order on failure** enabled so defects flow straight to maintenance. |
+| **Industrial / plant ERT** | *Rescue equipment weekly* (Serialized equipment, critical items), *Safety audit* (Group, monthly, photo on failure), with **Create a work order on failure** enabled so defects flow straight to maintenance. *Fire Extinguisher Visual Check* monthly on each extinguisher, with a tag photo item; the annual, 6-year and hydrostatic service come from [Set up asset service](work-orders#asset-service-setup) (Readiness Pro). |
 
 ## Tips
 
@@ -207,3 +213,5 @@ Running a check requires being assigned (automatic routing or explicit assignmen
 | Reports | `/User/Reports/ChecklistComplianceReport` (also schedulable from **Profile → Reporting**) |
 | API | `api/v4/Checklists/*` used by the Unit and Responder apps |
 | Protected data | When the department is enrolled in [Advanced Data Protection](data-protection), checklist answers and evidence are stored encrypted and the page asks you to *Verify and open* before displaying them. |
+| Evidence scanning | `IRecordAttachmentScanner` (ClamAV when `AttachmentScanningConfig.Enabled`). `Clean` and `Skipped` (scanning off, shown **Not scanned**) count as evidence; `Pending` (scanner unavailable) and `Rejected` are refused. `ChecklistsService.IsUsableEvidence`. |
+| Template regions | `ChecklistTemplate.Jurisdiction` (`CA`, `CA-ON`, `US`, `EU`… or none) and `Basis`; the department's code comes from its address (`IDepartmentJurisdictionService`). Unreviewed region packs stay hidden unless the operator sets `ContentPacksConfig.ShowUnreviewedPacks`. |
