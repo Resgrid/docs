@@ -187,7 +187,7 @@ Running the setup again for the same item and service only adds schedules for ex
 
 | Permission | Default | Grants |
 |---|---|---|
-| **Manage work orders** | Department admins | Triage, assign, change status, verify, apply/release holds, edit policy, run bulk operations. |
+| **Manage work orders** | Department admins | Triage, assign, change status, verify, apply/release holds, edit policy, run bulk operations. **Failure review** and **Set up asset service** need this right for the whole department (not only a group), because they act across every unit and asset. |
 | **View other members' work orders** | Department admins | See work orders raised by others in the permitted group or department. Requesters always see their own. |
 
 Spending approvals and safety-hold releases additionally require the approver to be a *different* person from the requester / completer.
@@ -217,3 +217,4 @@ Spending approvals and safety-hold releases additionally require the approver to
 | Permissions | `PermissionTypes.ManageWorkOrders` (114), `PermissionTypes.ViewAllWorkOrders` (115) |
 | Workflow events | `WorkOrderCreated`, `WorkOrderStatusChanged`, `WorkOrderAssigned`, `WorkOrderRecurrenceChanged`, `WorkOrderThresholdReached`, `WorkOrderOverdue`, `WorkOrderSafetyHoldApplied`, `WorkOrderSafetyHoldReleased`, `WorkOrderDeferred`, `WorkOrderPartChanged`, `WorkOrderApprovalChanged`, `WorkOrderSlaBreached`, `WorkOrderVendorChargeChanged`, `WorkOrderPolicyChanged`, `WorkOrderFailureReviewResolved` (298, Failure review: created or dismissed). Set up asset service raises `WorkOrderRecurrenceChanged` per schedule. See [Workflows](workflows#trigger-event-types). |
 | Protected data | Work-order text and files are protected-data classified when the department is enrolled in [ADP](data-protection). |
+| Audit | Failure review decisions (*Work Order Failure Review Resolved*: failure, check, item, work order, outcome) and each Set up asset service run (*Work Order Asset Service Set Up*: item, services, first due, role, counts, and whether the run finished) are written to the department audit log. Like all work-order audit details, they are sealed when the department is enrolled in [ADP](data-protection); they hold identifiers and counts only, never checklist answers or work-order text. |

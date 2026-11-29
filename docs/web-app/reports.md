@@ -226,6 +226,10 @@ Real-time snapshot of active calls and assigned resources:
 - Dispatched personnel with names, roles, and groups
 - Dispatched units with active role holders
 
+### ERT management report {#ert-management-report}
+
+**Readiness Pro.** A one-page summary for an industrial emergency response team over the last 30 days: readiness checks due, done and missed; open and overdue work orders and preventive maintenance on time; impairments started, restored and open, impaired systems, impairments needing a measure, fire watches, rounds recorded and missed; and equipment service due soon, overdue and failed. It carries **counts only** — no names, targets or narratives — so it can be emailed: subscribe to report type *ERT management report* under **Profile → Reporting**, or download it from **Readiness → Fire protection**. A dash means the figure is not available to you or the module is not turned on.
+
 ## Report Parameters
 
 Several reports have parameter selection pages that allow filtering:

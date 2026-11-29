@@ -36,6 +36,12 @@ Feature flag: `Records.Prevention.Permits` (requires occupancies). Menu: **Recor
 
 The list filters by permit number (part of it, in the department's [format](settings#other-record-numbers), however it is typed), state, type and **expiring soon**; analytics reports issued / denied / expired / revoked counts and average days from applied to issued.
 
+## Hot work permits
+
+A permit type becomes a **hot work** type when you choose its **Hot work fire watch** (the choice appears once Readiness Pro [fire protection](../fire-protection) is on). Every permit can carry the **work area**, the **hot work operator** and the **permit authorizing individual**. On an issued permit, **Record work completed** stores when the work ended; with fire protection on and a fire watch type on the permit type, you go straight to starting the post hot work watch with its clock starting at that time. The operator can never be the fire watcher. Without Readiness Pro the completion time is still recorded.
+
+![An issued hot work permit with the work area, operator, authorizing individual and the Record work completed form](/img/web-app/fire-protection/hot-work-permit.png)
+
 ## Setup examples
 
 | Department | Permit types |

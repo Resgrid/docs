@@ -79,6 +79,8 @@ These rows sit with **Who can Create Trainings** in the permission list. Each on
 | **Manage Courses** (132) | Dept admins | Build LMS courses and question banks, upload course video, submit and publish course versions (approving is signed with an identity check), assign courses and see course results. Needs the [LMS add-on](/web-app/trainings/lms/) to act. |
 | **Grade Assessments** (133) | Dept admins | Grade free-text answers in the grading queue and see assessment item analysis. Nobody grades their own attempt. |
 | **Review Dispatch Cases** (134) | Dept admins | Sample calls for dispatch case review, score the recorded case against a rubric, send the review to the dispatcher and read the compliance report. Nobody reviews their own calls. |
+| **Manage Fire Protection** (137) | Dept admins | Readiness Pro [fire protection](fire-protection): run impairments (authorize, take out of service, restore, notifications, measures), manage watch types and checkpoint labels, and start, assign, close or cancel any fire watch. Accepted watchers record rounds, hand over and close their own watch without it. |
+| **Record Inventory Usage** (138) | Everyone | Record consumables used from a location the member can reach, on the web or in the Resgrid app. Adjust Inventory also covers it; controlled substances keep their own permission and witness. |
 | **Record Training Completions** (135) | Dept admins | Record that members completed a training or course they took together (from a class roster, a course's enrolment list or a training's assignee list), and void a recorded completion with a reason. Group admins record only for their own group. Also makes a member a reviewer of training hours submissions. |
 
 Id 131 is not used.
