@@ -73,6 +73,15 @@ From the **Operational report templates** pack: *Delivery Run Report* (Quick ent
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 10 — Workforce Pro
+
+- **Seats**: dispatchers and supervisors who assign follow-up and review vehicle checks.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): *Corrective action* tasks from failed pre-trip inspection items, with a photo required; *Follow-up* tasks from jobs (a customer callback).
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): pre-trip inspections with a failed item reviewed by the shift supervisor before the vehicle leaves.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): a daily log per depot with a signed handover between the day and night supervisors.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 Relay can join your drivers' Rapid Radios, Diga-Talk+ or other LTE push-to-talk talk group to Resgrid PTT through a cabled **donor radio**, so dispatchers talk with them from the Dispatch app; turn emails from your ticketing system into calls for a depot; read new jobs aloud on the drivers' channel; and **record** transmissions. See [Relay for delivery, transit and field service](../apps/relay/use-cases.md#delivery-transit-and-field-service).

@@ -8,7 +8,7 @@ title: Checklists
 Checklists are the daily, per-shift, weekly and periodic checks your crews already do on paper — apparatus checks, start-of-shift inspections, personal gear checks, facility walk-throughs, safety audits. Resgrid lets you build them once, schedule them, hand them to the right people, and keep a tamper-evident record of what was checked, when, by whom, and with what evidence.
 
 :::tip Free for every department
-Checklists are included with every Resgrid plan. The optional **Work Orders / Maintenance** follow-up (turning a failed check into a repair ticket automatically) is part of the paid **Readiness Pro** add-on — see [Work Orders](work-orders).
+Checklists are included with every Resgrid plan. The optional **Work Orders / Maintenance** follow-up (turning a failed check into a repair ticket automatically) is part of the paid **Readiness Pro** add-on — see [Work Orders](work-orders). Supervisor review of submitted runs is part of the **Workforce Pro** add-on — see [Supervisor review](workforce-pro/supervisor-review.md).
 :::
 
 ![Checklists home](/img/web-app/checklists/index.png)
@@ -76,6 +76,7 @@ Group items into sections (`Cab`, `Pump panel`, `Compartment 1` …). For every 
 | **Passing answer / range / choice** | What counts as a pass for that item (e.g. tyre pressure between 95 and 110 psi; select list must equal `Full`). |
 | **Critical failure overrides the score** | If this item fails the whole run fails regardless of score. Use for brakes, SCBA low-air alarm, AED pads etc. |
 | **Allow N/A with a reason** | Lets the crew skip the item (a reason is required). |
+| **Open a Workforce Pro task on failure** | (Workforce Pro) A failed answer opens one [task](workforce-pro/tasks.md#failed-checklist-items) with the chosen **Task category**, **Task for** the submitter, the checklist's assignee or a role, and the answer's note as its private description. Nothing is opened for runs submitted without Workforce Pro. |
 | **Require a note / photo on failure** | Forces evidence when something is wrong. |
 | **Score weight** | Relative weight in the percentage score. `0` excludes the item from the score. |
 | **Show only when / Also required when** | Simple conditional logic: show or require this item only when an earlier item has a given answer (e.g. show *Describe damage* only when *Body damage?* is `Yes`). |

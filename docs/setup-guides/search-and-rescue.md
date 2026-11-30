@@ -83,6 +83,15 @@ Enable Records and create definitions from the **SAR Mission Pack**: *SAR Missio
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 11 — Workforce Pro
+
+- **Seats**: the logistics and operations leads who assign tasks and review cache checks; team members only if you keep critical incident entries for them.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): a quarterly recurring *Check the team cache* for the logistics role, and *Follow-up* tasks after each search (return borrowed radios, debrief the family liaison).
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): runs of the team cache checklist with a failed item reviewed by the logistics lead.
+- **Wellness** ([Wellness & Exposures](../web-app/workforce-pro/wellness.md)): critical incident entries after difficult searches, with peer support reminders.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 Relay can **bridge** your team's VHF channel to a Resgrid PTT channel from the command post, and join a Rapid Radios, Diga-Talk+ or other LTE push-to-talk talk group through a cabled **donor radio**, so members on the app, on VHF and on LTE radios all hear each other; the **recorder** keeps every transmission for the mission log. See [Relay for search and rescue](../apps/relay/use-cases.md#search-and-rescue).

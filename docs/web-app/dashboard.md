@@ -237,6 +237,8 @@ Every widget shows only what its viewer could see on the module page itself — 
 | **Shift Approvals** | Shift signups and trades waiting for your approval. | Members who can view shifts; only shift approvers see items | Every 5 min |
 | **Staffing Coverage** | The coming days' shift staffing, approved or automatic, with unstaffed shifts highlighted. | Members who can view shifts; figures for shift supervisors only | Every 15 min |
 | **My Trainings** | Trainings assigned to you that you haven't completed yet. | Members who can view trainings, Training module on | Every 15 min |
+| **My tasks** | Your open [tasks](workforce-pro/tasks.md), assigned to you or waiting in your roles, groups and units, overdue first. | Everyone, with the **Workforce Pro** add-on and Tasks on | Every 2 min |
+| **Task board** | Overdue, blocked and ownerless tasks across the department, and those awaiting verification. | Members with **Manage tasks** and their own Workforce Pro seat | Every 5 min |
 | **Recent Documents** | The newest documents in your department's library. Settings: category, items. | Members who can view documents, Documents module on | Every 15 min |
 | **Department Notes** | The newest department notes. Settings: category, items, hide expired. | Everyone, Notes module on | Every 5 min |
 | **Pre-plans Due for Review** | Contacts whose pre-plan review date has passed. | Members who can view contacts | Every 15 min |
@@ -332,6 +334,7 @@ Widgets for paid add-ons appear only when the add-on is active (Incident Back Of
 | **PTT** | Push-To-Talk | Subscription & Billing |
 | **Advanced Data Protection** | Data Protection | Subscription & Billing |
 | **Readiness Pro** | Work Orders, My Work Orders | Readiness Pro billing |
+| **Workforce Pro** | My tasks, Task board | Workforce Pro billing |
 | **Business Ops** | Accounts Receivable, Online Payments, Bids, Contracts, Cal OES MARS, Field Costing, Pay Data Completeness | Business Ops billing |
 | **Enhanced AI** | Assistant, AI Dispatch Triage | Enhanced AI billing |
 | **Incident Back Office** | Active Incidents, Incident Desk, Incident Resources, Check-in Queue, Incident Costs, Coordination Boards | Incident Back Office billing |

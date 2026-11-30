@@ -131,6 +131,16 @@ With `Operations.Deployments` enabled the **Deployments** entry in the sidebar l
 
 Contacts attached to a call show the **pre-plan** (construction, shutoffs, water supply, access, hazards) and **site files** on the call's Site Info tab. See [Deployment Finance](../web-app/business-ops/deployment-finance), [Cal OES MARS](../web-app/business-ops/cal-oes-mars) and [Contacts](../web-app/contacts).
 
+### Tasks, reviews and shift logs (Workforce Pro)
+
+With the [Workforce Pro add-on](../web-app/workforce-pro/index.md) and its feature flags, the side menu has (Omni):
+
+- **Tasks**: **My tasks** with the same four lanes as the web (assigned to me, my roles, groups and units, created by me, Record work). Claim, start, block, complete (with a photo from the camera or library), comment and create tasks work offline and are sent when the device reconnects. Task managers with a seat can create tasks for others, and see the **Board** on tablets. A task whose category asks for a signature is completed on the web. See [Tasks](../web-app/workforce-pro/tasks.md#omni).
+- **My reviews**: the review lanes with their counts; checklist runs open on the run sheet with **Acknowledge**, **Approve** and **Return** (online only), and clean runs can be acknowledged together. The submitter starts a correction run from the sheet. See [Supervisor review](../web-app/workforce-pro/supervisor-review.md#omni).
+- **Shift logs**: **My crew's log** with the activity counts, the open tasks carried over and the entries. **Add entry** works offline; signing, acknowledging the handover and finalizing need a connection. See [Shift logs](../web-app/workforce-pro/shift-logs.md#omni).
+
+Everything stays readable after the add-on lapses; nothing can be changed.
+
 ### Department terminology
 
 Names a department sets under [Terminology](../web-app/department-settings#terminology) replace the app's own labels for every member, in every language: the side menu (Contacts, Map, Notes, Calendar, Shifts, Checklists, Records, Work orders), the **People**, **Units** and **Calls** tabs on the home screen, those modules' screen titles, and record types in Field Records (the list, the new-record chooser and record headings). Anything not renamed keeps the app's own, translated label. The app loads the names when it starts or a member signs in and keeps the last ones it received while offline.

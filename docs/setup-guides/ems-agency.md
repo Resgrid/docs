@@ -97,6 +97,16 @@ Assigned 12-hour or 24-hour shifts per station; supervisors approve trades. Turn
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 12 — Workforce Pro
+
+- **Seats**: every field clinician whose needlestick and infectious-disease exposures you track, plus supervisors who assign tasks and review rig checks.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): *Follow-up* tasks from calls (return borrowed equipment to a receiving hospital), a monthly recurring *Restock the supervisor vehicle* for the supervisor role, and *Corrective action* tasks opened by failed items on the ambulance start-of-shift check, with a photo required.
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): *Every run* of the controlled-substance and ambulance start-of-shift checks reviewed by the field supervisor role; clean runs acknowledged together from **My reviews**.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): a log per station per shift with entries for unit swaps and out-of-service time, and a signed handover between crews.
+- **Wellness** ([Wellness & Exposures](../web-app/workforce-pro/wellness.md)): exposure cases with the designated officer workflow and post-exposure follow-up.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 With Relay, assignments the regional CAD emails to a group address per station or post (on your own domain) become calls for that crew, every Resgrid PTT transmission can be **recorded** for QA, and **dispatch tone-out** reads new calls aloud on the crews' PTT channel so they hear them on the Unit tablet. See [Relay for EMS agencies](../apps/relay/use-cases.md#ems-agencies).

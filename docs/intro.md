@@ -48,7 +48,6 @@ Screenshots in this documentation were taken from the current System with sample
 - **Protocols and knowledge** — versioned SOGs, policies and dispatch protocols with approvals, read-and-sign acknowledgments, step-through on calls, dispatch case review and answers cited from your own sources. [Protocols](web-app/protocols/index.md)
 - **Training and LMS** — trainings, training records and CE hours, Resgrid Academy, and with the LMS add-on courses, learning requirements, classes, skills and task books, and certifications kept current by training. [Training](web-app/trainings/index.md)
 - **e-Sign** — signatures from members and outside parties, sealed PDFs anyone can verify, and approval chains. [e-Sign](web-app/signatures/index.md)
-- **Wellness and exposures** (Workforce Pro add-on) — each member's exposure log, critical incidents, exposure cases, injuries, medical clearance and the OSHA log, for the members you give a Workforce Pro seat. [Wellness & Exposures](web-app/workforce-pro/wellness.md) · [Workforce Pro](web-app/workforce-pro/index.md)
 
 ### Readiness and logistics
 
@@ -65,6 +64,15 @@ Screenshots in this documentation were taken from the current System with sample
 - **Contractor billing** — rate schedules, contracts with compliance documents, bids that become deployments, and invoices generated from approved time reports (Business Ops add-on). [Contractor Billing](web-app/business-ops/contractor-billing)
 - **Cal OES MARS** — California mutual-aid reimbursement preparation, from F-5 and annual rates to F-42s, expense claims and invoice reconciliation (Business Ops add-on). [Cal OES MARS](web-app/business-ops/cal-oes-mars)
 - **Labor & Costing: field costing and pay data** — protected compensation and pay facts, resource cost profiles, cost runs with margin, and the California CRD pay data report (Business Ops add-on). [Workforce](web-app/business-ops/workforce)
+
+### Workforce Pro
+
+The Workforce Pro add-on is priced per pack of 25 members and covers only the members you give a seat. [Workforce Pro](web-app/workforce-pro/index.md) · [Seats](web-app/workforce-pro/seats.md)
+
+- **Tasks** — follow-up work for people, roles, groups and units, with categories, verification, completion signatures, reminders and escalation, recurring tasks, a supervisor board, and tasks opened from calls, inspection violations, failed checklist items and Records corrective actions (Workforce Pro add-on). [Tasks](web-app/workforce-pro/tasks.md)
+- **Supervisor review** — a review policy per checklist, acknowledge, signed approval or return for correction with a correction run, and one **My reviews** inbox across modules (Workforce Pro add-on). [Supervisor review](web-app/workforce-pro/supervisor-review.md)
+- **Shift logs and handover** — a log per crew per shift that opens on its own, with a frozen activity summary, crew entries, a signed handover, acknowledgement by the next crew and a manager's review (Workforce Pro add-on). [Shift logs](web-app/workforce-pro/shift-logs.md)
+- **Wellness and exposures** — each member's exposure log, critical incidents, exposure cases, injuries, medical clearance and the OSHA log, for the members you give a Workforce Pro seat (Workforce Pro add-on). [Wellness & Exposures](web-app/workforce-pro/wellness.md)
 
 ### Automation, security and integration
 

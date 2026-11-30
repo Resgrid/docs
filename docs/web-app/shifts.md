@@ -215,6 +215,13 @@ Calendar items include:
 
 **Workshift Integration:** Workshift days are also displayed on the shift calendar alongside traditional shifts.
 
+## Shift logs and per-shift tasks (Workforce Pro)
+
+With the [Workforce Pro add-on](workforce-pro/index.md), shifts also drive:
+
+- **[Shift logs](workforce-pro/shift-logs.md)**: a log opens for each shift day of a shift, per shift group, with the day's roster as its crew. The crew writes entries and hands over to the next crew, and a manager reviews the finalized log.
+- **[Recurring tasks](workforce-pro/tasks.md#recurring-tasks)** that repeat *Every shift*: a task opens when each day of the chosen shift starts.
+
 ## Setup examples
 
 | Department type | How to set it up |
@@ -263,3 +270,4 @@ Staffing: `IShiftStaffingService` (`ShiftStaffingService`) resolves each occurre
 | **Workshifts** | Workshift days integrated into shift calendar |
 | **Department** | Multi-group signup and dispatch settings |
 | **Reports** | Shift readiness report analyzes fulfillment; the On-Shift Hours report totals hours from each day's staffing |
+| **Workforce Pro** | [Shift logs](workforce-pro/shift-logs.md) open per shift day and shift group (`ShiftLogAnchors` kind ShiftGroup); [recurring tasks](workforce-pro/tasks.md#recurring-tasks) can anchor on a shift's days |

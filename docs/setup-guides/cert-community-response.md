@@ -69,6 +69,14 @@ Enable Records and use the **CERT Operations Pack**: *CERT Damage Assessment* (p
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 9 — Workforce Pro
+
+- **Seats**: the team coordinator and the logistics lead.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): volunteers create tasks for themselves without a seat; the coordinator assigns *Station duties* to the team group, and one member claims each.
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): the trailer inventory checklist reviewed by the logistics lead when an item fails.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 For volunteers who have only a phone, Relay's **dispatch tone-out** reads each activation aloud on a CERT PTT channel, with an alert tone first, and the **recorder** can keep large activations for the after-action review. See [Relay for CERT and community response](../apps/relay/use-cases.md#cert-and-community-response).

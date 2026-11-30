@@ -5,7 +5,7 @@ title: Calendar
 
 # Calendar
 
-The **Calendar** holds trainings, meetings, public events, maintenance days, deadlines — anything with a date. Members can **RSVP / sign up**, get reminders, see it in the apps, and subscribe from their phone or Outlook calendar. Scheduled checklist checks and shifts can be overlaid.
+The **Calendar** holds trainings, meetings, public events, maintenance days, deadlines — anything with a date. Members can **RSVP / sign up**, get reminders, see it in the apps, and subscribe from their phone or Outlook calendar. Scheduled checklist checks and shifts can be overlaid, and with Workforce Pro your open [tasks](workforce-pro/tasks.md#calendar) (tick **My tasks**).
 
 **Left menu → Calendar.** Event types (with colours) are managed under **Manage Types**; calendar sync is described in [Calendar sync](../how-tos/calendar-sync).
 

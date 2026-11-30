@@ -161,6 +161,7 @@ Workflows can subscribe to any of the following system events:
 | **Equipment service due / Equipment service failed or missing** | [Equipment service](equipment-service) (Readiness Pro). *Due* fires once per due date when the notice period starts. Variables `asset_service.*`: `id`, `asset_id`, `item_id`, `class_id`, `requirement_id`, `requirement_code`, `result`, `due_on`, `last_service_on`, `performer`, and `asset_service.url`. |
 | **Older Checklist Failure Resolved** | A manager resolved a failure in [Failure review](work-orders#failure-review) (Readiness Pro). `work_order.resolution` is 1 when a work order was created (`work_order.id` and `work_order.url` point at it) and 2 when the failure was dismissed (the link opens Failure review). Also `work_order.failure_intent_id`, `completion_id`, `item_id`, `recorded_on`, `priority`, `unit_id`, `group_id`, `asset_id`. |
 | **Protocols, training, e-Sign and knowledge (218–285)** | Protocol versions and acknowledgments, dispatch case reviews, LMS courses, requirements, classes, skills, certifications backed by training, hours submissions, signatures and approvals. See [Protocols, training, e-Sign and knowledge triggers](#protocols-training-e-sign-and-knowledge-triggers). |
+| **Workforce Pro (307–323)** | [Tasks](workforce-pro/tasks.md), [supervisor review](workforce-pro/supervisor-review.md) of checklist runs, [shift logs](workforce-pro/shift-logs.md) and the add-on's own state and seats. See [Workforce Pro triggers](#workforce-pro-triggers). |
 
 ### Protocols, training, e-Sign and knowledge triggers
 
@@ -281,6 +282,69 @@ Every trigger in this section has a plain-language name in the trigger list, sho
 | 236 / 237 / 238 / 239 | Approval requested / Approval granted / Approval rejected / Approval escalated | An approval chain step waits, is approved, is rejected (with the reason) or escalates. Subjects: purchase requisitions, incident plans, invoices, Cal OES MARS packages, mutual aid agreements. | `approval.subject_kind`, `.title`, `.amount`, `.currency`, `.step_label`, `.reason`, `.submitted_by_user_id` |
 
 The variable panel in the editor lists every variable of the selected trigger with its type, and **Preview** fills them with sample values.
+
+### Workforce Pro triggers
+
+These triggers (ids 307–323) belong to the [Workforce Pro add-on](workforce-pro/index.md). They fire after the change is saved, from the web site, the API or the Workforce Pro sweep worker, once per change. Like the triggers above, each family has its own prefix and a `<prefix>.change` variable, and the `user.*` block is filled for the member the family names.
+
+- **Ids, states, dates and counts only.** The payloads never carry free text: no task title or description, no notes, reasons or comments, no shift-log entries. They never carry contact details or values protected by [Advanced Data Protection](data-protection). Link to the task, run or log instead, or read more through the v4 API under the workflow's own key.
+- **Only while licensed.** Tasks, reviews and shift logs raise nothing while Workforce Pro is read-only or not available. The `workforce_pro_admin` family is the exception: it reports the add-on's own changes.
+- **No replays.** A sweep that runs twice, a renewal or an activation raises nothing again.
+- Wellness and exposure tracking still raises no workflow events.
+
+**Tasks** ([Tasks](workforce-pro/tasks.md)): prefix `task_event`, `user.*` = the member the task is with (`assignee_user_id`)
+
+| Id | Trigger | When it fires | Key variables |
+|---|---|---|---|
+| 307 | Task assigned | A task is created for someone other than its creator, reassigned, opened by a failed checklist item, or created as a new recurring occurrence. Tasks members create for themselves do not fire it. | `task_event.task_id`, `.task_number`, `.category_id`, `.category_name`, `.priority`, `.state`, `.audience_kind` (Person, Role, Group, Unit), `.audience_id`, `.assignee_user_id` (empty for an unclaimed shared task), `.due_on`, `.actor_user_id` (empty when Resgrid created the task) |
+| 308 | Task overdue | An open task passes its due date (once per task, from the sweep). | `task_event.due_on`, `.state`, `.assignee_user_id` |
+| 309 | Task completed | A task is completed. | `task_event.state` (Done), `.source_kind` (Manual, ChecklistItem, RecordRow, InspectionViolation, Call, Recurrence), `.source_id`, `.call_id`, `.recurrence_id` |
+| 310 | Task verified | A task manager verifies a completed task. | `task_event.actor_user_id` (the verifier) |
+| 311 | Task cancelled | A task is cancelled, a recurring occurrence is skipped, or a task is promoted to a work order. | `task_event.cancel_kind` (Cancelled, Skipped, Promoted), `.work_order_id` (promoted) |
+
+Every task trigger also has `task_event.occurred_on`. There is no title variable; templates link to the task instead.
+
+**Workforce Pro add-on** ([Workforce Pro](workforce-pro/index.md)): prefix `workforce_pro_admin`, `user.*` = the admin who changed seats (`user_id`)
+
+| Id | Trigger | When it fires | Key variables |
+|---|---|---|---|
+| 312 | Workforce Pro grace period started | A renewal payment failed and the 7-day grace began. | `workforce_pro_admin.paid_through`, `.grace_ends_on`, `.packs` |
+| 313 | Workforce Pro lapsed | The add-on became read-only (renewal cancelled, payment failed, refunded). | `workforce_pro_admin.lapse_reason` (RenewalCancelled, PaymentFailed, Refunded, Unknown), `.lapsed_since`, `.paid_through` |
+| 314 | Workforce Pro reactivated | The add-on works again (bought again, or the retried payment went through). | `workforce_pro_admin.packs`, `.paid_through` |
+| 315 | Workforce Pro seats changed | Member seats are switched on or off. Counts only, never who. | `workforce_pro_admin.seats_added`, `.seats_removed`, `.enabled_seats`, `.packs`, `.previous_packs`, `.user_id` |
+
+Every add-on trigger also has `workforce_pro_admin.occurred_on`.
+
+**Supervisor review** ([Supervisor review](workforce-pro/supervisor-review.md)): prefix `checklist_review`, `user.*` = `for_user_id`. For *requested* and *overdue* that is the reviewer when the policy names one person (empty for a role or group). For a decision it is the member who submitted the run.
+
+| Id | Trigger | When it fires | Key variables |
+|---|---|---|---|
+| 316 | Checklist review requested | A submitted run needs review under its checklist's policy. | `checklist_review.review_id`, `.completion_id`, `.definition_id`, `.version_id`, `.occurrence_id`, `.review_state` (Pending), `.review_policy` (FailedOnly, All), `.submitter_user_id`, `.review_due_on`, `.failed_item_count`, `.corrects_completion_id` (a correction run) |
+| 317 | Checklist review overdue | A pending review passes its due time (once). | `checklist_review.review_due_on`, `.for_user_id` |
+| 318 | Checklist run acknowledged | A reviewer acknowledges a run, alone or in a batch. | `checklist_review.reviewer_user_id`, `.review_state` (Acknowledged) |
+| 319 | Checklist run returned | A reviewer returns a run for correction. | `checklist_review.reviewer_user_id`, `.review_state` (Returned) |
+| 320 | Checklist run approved | A reviewer approves a run. | `checklist_review.reviewer_user_id`, `.signature_level` (0 none, 1 attest, 2 step-up) |
+
+Every review trigger also has `checklist_review.occurred_on`. The review comment is never sent.
+
+**Shift logs** ([Shift logs](workforce-pro/shift-logs.md)): prefix `shift_log_event`, `user.*` = the member who signed the handover (`signed_by_user_id`)
+
+| Id | Trigger | When it fires | Key variables |
+|---|---|---|---|
+| 321 | Shift log opened | A log opens for its window, by the sweep or by hand. | `shift_log_event.record_id`, `.anchor_id`, `.anchor_kind` (ShiftGroup, DailyGroup), `.shift_id` and `.shift_day_id` (0 for a daily log), `.group_id`, `.window_start`, `.window_end` |
+| 322 | Shift handover signed off | The outgoing crew lead signs the handover. | `shift_log_event.signed_by_user_id`, `.entry_count`, `.open_tasks_carried` |
+| 323 | Shift handover acknowledged | The incoming crew acknowledges the handover. | `shift_log_event.acknowledged_by_user_id`, `.entry_count` |
+
+Every shift-log trigger also has `shift_log_event.occurred_on`. Finalizing a log fires the Records lifecycle triggers, as for any record; entry text is never sent.
+
+:::tip Example: post overdue tasks to Slack
+Trigger **Task overdue**, action **Send Slack Message**:
+```
+Task {{ task_event.task_number }} ({{ task_event.category_name }}, {{ task_event.priority }}) is overdue since {{ task_event.due_on | date.to_string "%Y-%m-%d %H:%M" }} UTC.
+Open it on the task board in Resgrid.
+```
+The task's page is `/User/Tasks/View/` followed by `task_event.task_id`, on your Resgrid web address.
+:::
 
 ## Action Types
 
@@ -624,3 +688,4 @@ To prevent bulk messaging abuse, the number of recipients per outbound step is c
 | **Training / LMS** | Course, assessment, requirement, class, skill, task book, certification-by-training, request and hours submission events (224–229, 240–247, 259–269, 271–278, 280–285) |
 | **e-Sign and approvals** | Signature request, signing step, sealed document and approval chain events (218–223, 236–239, 270) |
 | **Wellness** | None: [wellness and health records](workforce-pro/wellness.md) never raise workflow events |
+| **Workforce Pro** | Task, add-on state and seat, checklist review and shift-log events (307–323); see [Workforce Pro triggers](#workforce-pro-triggers) |

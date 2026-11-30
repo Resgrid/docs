@@ -72,6 +72,15 @@ From the **Industrial Operations and Process Safety Pack**: *Operator / Control-
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 9 — Workforce Pro
+
+- **Seats**: brigade members who wear respirators or work with hazardous substances (wellness), plus the ERT leads and the site safety lead who assign, verify and review.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): inspection violations and failed *Rescue equipment weekly* items become *Corrective action* tasks with a photo required and a different verifier; near-miss corrective actions get a task from their Records row; escalation to the site safety lead after 24 hours overdue; equipment repairs promoted to Readiness Pro work orders.
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): *Every run* of the fire pump and SCBA checks reviewed by the ERT lead with a *Step-up (L2)* approval signature for the audit trail.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): one log per plant shift for the brigade, with impairments, hot work and alarms in the entries and a signed handover to the next shift.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 Relay can turn fire alarm and gas detection panel emails into calls for the ERT group, **bridge** the plant radio channel to Resgrid PTT for off-shift members and the incident commander, create a call when a radio **emergency tone** is heard, and **record** transmissions for incident investigations. See [Relay for industrial emergency response](../apps/relay/use-cases.md#industrial-emergency-response).

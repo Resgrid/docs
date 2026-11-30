@@ -8,6 +8,8 @@ slug: /web-app/workforce-pro/seats/
 
 A **Workforce Pro seat** marks a member whose wellness and workplace exposure records your organization keeps. Seats come from the [packs](./index.md#prices) you buy: each pack holds 25 seats. Records about a member can be added or changed only while that member holds a seat. Officers who record things for others need their wellness role, not a seat of their own.
 
+For [tasks](./tasks.md), [supervisor review](./supervisor-review.md) and [shift logs](./shift-logs.md) the seat works the other way round: the member who **manages** needs it (assigns tasks to others, runs the task board, verifies, reviews checklist runs, finalizes and reviews shift logs). Every active member can complete the tasks given to them and write in their crew's shift log without one. See [Who needs a seat](./index.md#who-needs-a-seat).
+
 **Where to find it:** **Subscription and Billing → Workforce Pro → Manage Workforce Pro seats**, or the **Manage Workforce Pro seats** link in the notice on a wellness page. Department admins only. The page exists while Workforce Pro is available to your department (the `Workforce.Pro` flag is on).
 
 ## Switch Workforce Pro on for members
@@ -19,7 +21,7 @@ A **Workforce Pro seat** marks a member whose wellness and workplace exposure re
 
 Every change is in the [audit log](../security-permissions.md#audit-logs) (*Workforce Pro Seats Changed*).
 
-![Workforce Pro seats page with 6 of 50 seats in use and six members switched on](/img/web-app/workforce-pro/seats.png)
+![Workforce Pro seats page with 18 of 50 seats in use and every member switched on](/img/web-app/workforce-pro/seats.png)
 
 ## What the seat column shows
 
@@ -41,6 +43,8 @@ Every change is in the [audit log](../security-permissions.md#audit-logs) (*Work
 ## Who needs a seat
 
 Give a seat to every member whose exposure log, exposure cases, injuries or medical clearance you keep. The officers who run the program (wellness officer, designated officer) need a seat only if you also keep records about them.
+
+For tasks, reviews and shift logs, also give a seat to the members who manage: task managers, checklist reviewers, the department admins who set review policies and the log schedule, and the crew leads or officers who finalize and review shift logs.
 
 | Organization | Typical seats |
 |---|---|

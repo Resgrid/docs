@@ -56,6 +56,14 @@ Records stay per agency (each agency's NERIS identity and definitions). The cent
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 8 — Workforce Pro
+
+- **Seats**: the shift supervisors and the operations manager.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): a log per dispatch shift (each shift day of the dispatch shift) with entries for console outages, radio problems and notable calls, signed off by the outgoing supervisor and acknowledged by the incoming one.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): follow-up tasks from calls (a callback to a reporting party, a CAD correction) assigned to the supervisor role.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 On a self-hosted installation, one Relay **SMTP dispatch** server in hosted mode can take your CAD's email for every agency you dispatch, using each agency's dispatch codes on your own domain, and each agency can add a **recorder** and a **dispatch tone-out** for its PTT channels. See [Relay for multi-agency dispatch centers](../apps/relay/use-cases.md#multi-agency-dispatch-centers).

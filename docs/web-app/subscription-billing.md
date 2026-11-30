@@ -120,16 +120,25 @@ See [LMS packs and pricing](/web-app/trainings/lms/packs/), [LMS seats](/web-app
 
 ### Workforce Pro add-on
 
-**Subscription and Billing → Workforce Pro** (*Member wellness and workplace exposure records, for the members you choose*) opens the billing page of the [Workforce Pro add-on](workforce-pro/index.md). Today it holds member [wellness and workplace exposure](workforce-pro/wellness.md): the exposure log, exposure cases, injuries with duty status, medical clearance and the OSHA log.
+![The Workforce Pro add-on page from Subscription and Billing: what is included, active for the department, and 2 packs with 18 of 50 seats in use and the price tiers](/img/web-app/workforce-pro/billing.png)
 
-- It is sold in **packs of 25 seats**, billed **monthly**, with graduated prices: packs 1–4 at **US$119 / €139**, packs 5–20 at **US$79 / €95**, packs 21 and up at **US$49 / €59** per pack per month. No setup fee, no annual term.
+**Subscription and Billing → Workforce Pro** (*Member wellness and workplace exposure records, for the members you choose*) opens the billing page of the [Workforce Pro add-on](workforce-pro/index.md). It holds four features:
+
+- [Tasks](workforce-pro/tasks.md): follow-up work for people, roles, groups and units, with verification, reminders, escalation, recurring tasks and the supervisor board.
+- [Supervisor review](workforce-pro/supervisor-review.md): review policies on checklists, signed approvals, correction runs and the **My reviews** inbox.
+- [Shift logs](workforce-pro/shift-logs.md): a log per crew per shift with an activity summary, a signed handover and a manager's review.
+- [Wellness and workplace exposure](workforce-pro/wellness.md): the exposure log, exposure cases, injuries with duty status, medical clearance and the OSHA log.
+
+How it is sold:
+
+- It is sold in **packs of 25 seats**, billed **monthly**, with graduated prices: packs 1–4 at **US$119 / €139**, packs 5–20 at **US$79 / €95**, packs 21 and up at **US$49 / €59** per pack per month. Each pack is billed at its own tier's price. No setup fee, no annual term. The page shows the price tiers, the packs and seats in use and next month's price, as the billing service sends them.
 - It needs a **paid Resgrid plan**.
-- Only the **managing member** can buy, change the number of packs or cancel the renewal. Adding packs is charged at once, prorated to the billing date; removing packs takes effect at the next billing date, and never below the members switched on.
-- Department admins switch Workforce Pro on per member under **Manage Workforce Pro seats**. Officers acting on others need no seat.
-- A failed renewal keeps Workforce Pro working for 7 days while the card is retried. When the add-on ends (a cancelled renewal at the end of the paid month), wellness becomes read-only. Nothing is deleted; members still see and export their own records.
-- The card shows only while Resgrid has made Workforce Pro available to your department (the `Workforce.Pro` rollout flag).
+- Only the **managing member** can buy, change the number of packs or cancel the renewal. Adding packs is charged at once, prorated to the billing date; removing packs takes effect at the next billing date, and never below the members switched on. The price of every change is previewed first.
+- Department admins switch Workforce Pro on per member under **Manage Workforce Pro seats**. For wellness the seat belongs to the member the record is about; for tasks, reviews and shift logs it belongs to the member who manages (assigns, verifies, reviews, finalizes). Members who only complete their own tasks or write in their crew's log need no seat. See [Who needs a seat](workforce-pro/index.md#who-needs-a-seat).
+- A failed renewal keeps Workforce Pro working for 7 days while the card is retried. When the add-on ends (a cancelled renewal at the end of the paid month), everything becomes **read-only**: records, tasks, reviews and shift logs can still be opened and exported, nothing new can be added, and no reminders, review requests or new logs are created. Nothing is deleted, and nothing is replayed when you buy it again.
+- The card shows only while Resgrid has made Workforce Pro available to your department (the `Workforce.Pro` rollout flag). Tasks, supervisor review and shift logs each have their own flag as well (`Workforce.Tasks`, `Workforce.Reviews`, `Workforce.ShiftLog`).
 
-See [Workforce Pro add-on](workforce-pro/index.md) and [Workforce Pro seats](workforce-pro/seats.md). Technical: `WorkforceProBillingController` (`/User/WorkforceProBilling/{Index,Checkout,PreviewPacks,ChangePacks,CancelRenewal}`), `PlanAddonTypes.WorkforcePro = 8`, prices in `WorkforceProAddonConfig`, entitlement checked live by `WorkforceProAccessService`.
+See [Workforce Pro add-on](workforce-pro/index.md), [Workforce Pro seats](workforce-pro/seats.md) and [What works when](workforce-pro/index.md#what-works-when). Technical: `WorkforceProBillingController` (`/User/WorkforceProBilling/{Index,Checkout,PreviewPacks,ChangePacks,CancelRenewal}`), `PlanAddonTypes.WorkforcePro = 8`; prices, tiers and previews come from the Billing API (`api/WorkforceProBilling/Status` and `Quote`), and Core shows no price without them; entitlement checked live by `WorkforceProAccessService`.
 
 ### Private Inbound Dispatch Number add-on
 
@@ -152,7 +161,7 @@ The `BuyAddon` action supports purchasing plan addons:
 
 ### Add-ons on the home dashboard
 
-Each add-on has widgets on the [home dashboard](dashboard#add-on-widgets-and-locked-cards) — Push-To-Talk (PTT), Data Protection (ADP), Work Orders (Readiness Pro), receivables, bids, contracts, Cal OES MARS and Labor & Costing (Business Ops), the Assistant and AI Dispatch Triage (Enhanced AI), and the incident desks (Incident Back Office). They appear only while the add-on is active. Department admins see the rest as **locked** cards in the widget gallery with a **View add-on** link to the add-on's billing page; members never see them. The **Plan & Add-ons** widget shows the plan, limits used, add-ons held or available and the renewal date (billing figures for the managing member only).
+Each add-on has widgets on the [home dashboard](dashboard#add-on-widgets-and-locked-cards) — Push-To-Talk (PTT), Data Protection (ADP), Work Orders (Readiness Pro), receivables, bids, contracts, Cal OES MARS and Labor & Costing (Business Ops), the Assistant and AI Dispatch Triage (Enhanced AI), the incident desks (Incident Back Office), and **My tasks** and the **Task board** (Workforce Pro). They appear only while the add-on is active. Department admins see the rest as **locked** cards in the widget gallery with a **View add-on** link to the add-on's billing page; members never see them. The **Plan & Add-ons** widget shows the plan, limits used, add-ons held or available and the renewal date (billing figures for the managing member only).
 
 ## Payment History
 
@@ -171,13 +180,13 @@ Displays invoice details with deserialized Stripe `Charge` data.
 | Department type | How to set it up |
 |---|---|
 | **Small volunteer department** | Free or Standard covers dispatch, personnel and units; add PTT if you use the apps as radios. |
-| **Career fire / EMS** | Premium/Ultimate for voice alerting, shifts and records; Readiness Pro for work orders; ADP if patient data is stored; Business Ops for cost recovery, Cal OES MARS and invoicing. |
+| **Career fire / EMS** | Premium/Ultimate for voice alerting, shifts and records; Readiness Pro for work orders; ADP if patient data is stored; Business Ops for cost recovery, Cal OES MARS and invoicing; Workforce Pro for officers who assign follow-up tasks, review apparatus checks and keep shift logs, and for the members whose exposures you track. |
 | **Multi-agency / government** | Enterprise for SSO/SCIM and security policy; department links for shared dispatch; a Private Inbound Dispatch Number for the public's non-emergency texts. |
-| **Business / industrial** | Standard plus Readiness Pro (maintenance) and PTT; Business Ops for invoicing, contracts, bids and labor costing. |
+| **Business / industrial** | Standard plus Readiness Pro (maintenance) and PTT; Business Ops for invoicing, contracts, bids and labor costing; Workforce Pro for corrective-action tasks from inspections and failed checks, supervisor sign-off and shift handover. |
 
 ## Technical reference
 
-`SubscriptionController`, `ReadinessProBillingController`, `BusinessOperationsBillingController` (`/User/BusinessOperationsBilling/{Index,Checkout,CancelRenewal}`, Billing API `api/BusinessOperationsBilling/{Status,Checkout,CancelRenewal}`, `PlanAddonTypes.BusinessOperations = 4`); routes `/User/Subscription/{Index,UpdateBillingInfo,Cancel,BuyAddon,ManagePTTAddon,BuyAdpAddon,ManageAdpAddon,PaymentHistory,ViewInvoice,SelectRegistrationPlan}`; payments through Stripe or Paddle; plan limits cached 14 days (`SubscriptionsService`, `LimitsService`); addon entitlements checked live (`ReadinessAccessService`, `BusinessOperationsAccessService`, `IDedicatedNumberAccessService`). Private Inbound Dispatch Number: `DedicatedNumberBillingController` (`/User/DedicatedNumberBilling/{Index,Checkout}`, `returnTo` 0 billing page / 1 number page), `PlanAddonTypes.DedicatedNumber = 7`, prices in `DedicatedNumberAddonConfig` (see [Private Inbound Dispatch Number → Technical reference](intake-channels/dedicated-number#technical-reference)).
+`SubscriptionController`, `ReadinessProBillingController`, `LmsBillingController` and `WorkforceProBillingController` (pack add-ons; Billing API `api/LmsBilling` and `api/WorkforceProBilling` `{Status,Quote,Checkout,ChangePacks,CancelRenewal}`, `PlanAddonTypes.Lms = 9`, `PlanAddonTypes.WorkforcePro = 8`), `BusinessOperationsBillingController` (`/User/BusinessOperationsBilling/{Index,Checkout,CancelRenewal}`, Billing API `api/BusinessOperationsBilling/{Status,Checkout,CancelRenewal}`, `PlanAddonTypes.BusinessOperations = 4`); routes `/User/Subscription/{Index,UpdateBillingInfo,Cancel,BuyAddon,ManagePTTAddon,BuyAdpAddon,ManageAdpAddon,PaymentHistory,ViewInvoice,SelectRegistrationPlan}`; payments through Stripe or Paddle; plan limits cached 14 days (`SubscriptionsService`, `LimitsService`); addon entitlements checked live (`ReadinessAccessService`, `BusinessOperationsAccessService`, `IDedicatedNumberAccessService`). Private Inbound Dispatch Number: `DedicatedNumberBillingController` (`/User/DedicatedNumberBilling/{Index,Checkout}`, `returnTo` 0 billing page / 1 number page), `PlanAddonTypes.DedicatedNumber = 7`, prices in `DedicatedNumberAddonConfig` (see [Private Inbound Dispatch Number → Technical reference](intake-channels/dedicated-number#technical-reference)).
 
 ### Interactions with Other Modules
 | Module | Interaction |

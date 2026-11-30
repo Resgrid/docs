@@ -159,6 +159,22 @@ const FeatureAreas = [
     ],
   },
   {
+    key: 'workforce',
+    title: 'Workforce Pro',
+    icon: 'users',
+    tone: 'blue',
+    description:
+      'Follow-up tasks, supervisor review of checklist runs, shift logs with a signed handover, and member wellness and exposure records, for the members you give a seat.',
+    items: [
+      {label: 'Workforce Pro Add-on', to: '/web-app/workforce-pro/'},
+      {label: 'Workforce Pro Seats', to: '/web-app/workforce-pro/seats/'},
+      {label: 'Tasks', to: '/web-app/workforce-pro/tasks/'},
+      {label: 'Supervisor Review', to: '/web-app/workforce-pro/supervisor-review/'},
+      {label: 'Shift Logs', to: '/web-app/workforce-pro/shift-logs/'},
+      {label: 'Wellness & Exposures', to: '/web-app/personnel/my-exposures'},
+    ],
+  },
+  {
     key: 'automation',
     title: 'Automation, Security & Integration',
     icon: 'zap',

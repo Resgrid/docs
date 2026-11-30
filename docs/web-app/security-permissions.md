@@ -102,6 +102,19 @@ Id 131 is not used.
 | Manage checklists / View checklist results | Dept admins |
 | Manage work orders / View other members' work orders | Dept admins |
 
+### Workforce Pro
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Manage tasks** (139) | Department + group admins | Create [tasks](workforce-pro/tasks.md) for others, reassign, cancel or reopen others' tasks, verify completed tasks, and use the task board, recurring tasks and reports. The member also needs their own [Workforce Pro seat](workforce-pro/seats.md) and a licensed add-on. Levels: *Department Admins*, *Department and Group Admins*, *Department Admins and Select Roles* or *Department, Group Admins and Select Roles*; *Everyone* is not offered. With **Group only**, a member manages only the tasks of their own groups. Members create tasks for themselves and complete tasks given to them without it. |
+
+**Workforce Pro areas without a permission of their own:**
+
+| Area | Who |
+|---|---|
+| [Supervisor review](workforce-pro/supervisor-review.md) | The review policy needs **Manage checklists** and a seat. Reviewers are the role, group admins or person the policy names, plus department admins, each with their own seat. |
+| [Shift logs](workforce-pro/shift-logs.md) | The log's crew, the next crew, group members and managers (department admins, and group admins for their groups). Finalizing, reviewing (**Mark reviewed**, never by the member who signed the handover or finalized the log) and reopening need a seat. The log schedule is for department admins with a seat. |
+
 ### Records
 
 | Permission | Default |
@@ -150,7 +163,14 @@ These two are fixed to **department administrators** (and the managing user). Th
 
 ## Audit logs
 
-**Audit Logs** lists every significant operation: timestamp, type (`DepartmentSettingsChanged`, `CallAdded`, `PersonnelRemoved`, `PermissionChanged` …), a description, the acting member, IP address and user agent. Open an entry to see the **before / after** snapshots.
+**Audit Logs** lists every significant operation: timestamp, type (`DepartmentSettingsChanged`, `CallAdded`, `PersonnelRemoved`, `PermissionChanged` …), a description, the acting member, IP address and user agent. Open an entry (**View**) to see the **before / after** snapshots. Department admins only.
+
+- **Paging**: the server reads one page at a time, newest first: 25, 50 (the default) or 100 entries.
+- **Filter by audit type**: one type, or *All audit types*. Types are listed by name, for example *Task Reassigned* or *Workforce Pro Seats Changed*.
+- **From** / **To**: a date range in department time. Both ends are included; leave one empty to leave that side open.
+- **Export CSV** downloads the entries that match the filters, newest first, up to 50,000. Narrow the filters to reach older entries. Columns: Audit ID, Timestamp, Timestamp (UTC), Type, Logged By, User ID, Affected user ID, Result, Message, IP address, Data.
+
+The table does not sort or search by column; use the type and date filters.
 
 ![Audit logs](/img/web-app/security/audits.png)
 
@@ -207,7 +227,7 @@ How an integration uses a key, the endpoints each scope opens and the error code
 |---|---|
 | Controller | `SecurityController` (`Index`, `Audits`, `ViewAudit`, `Sso`, `SsoNew`, `SsoEdit`, `ScimSetup`, `SecurityPolicy`, `ApiKeys`, `CreateApiKey`, `RevokeApiKey`) |
 | API keys | Table `DepartmentApiKeys` (migration M0265): name, key prefix, keyed HMAC-SHA256 hash of the key (never the key), scopes, allowed IP ranges, created, expires, last used, revoked. `IDepartmentApiKeysService`; API scheme `DepartmentApiKey` (header `X-Resgrid-ApiKey`) runs only on actions marked `[DepartmentApiKeyScope]`. Config: `SecurityConfig.DepartmentApiKeyPepper` (blank = derived from the encryption key), `DepartmentApiKeyMaxLifetimeDays` (730), `DepartmentApiKeyMaxActivePerDepartment` (25), `DepartmentApiKeyMaxFailuresPerAddress` / `DepartmentApiKeyFailureWindowMinutes` (20 per 10 min). Audit types `DepartmentApiKeyCreated`, `DepartmentApiKeyRevoked`. |
-| Actions | `SetPermission?type=&level=`, `SetPermissionData?type=` (role ids), `GetRolesForPermission?type=`, `GetAuditLogsList` |
+| Actions | `SetPermission?type=&level=`, `SetPermissionData?type=` (role ids), `GetRolesForPermission?type=`, `GetAuditLogsList` (server-side paging: `start`, `length` up to 100, `type`, `from`, `to` as department-local `yyyy-MM-dd`), `ExportAuditLogs` (same filters, CSV, at most 50,000 rows) |
 | Model | `Permission` (`PermissionType`, `Action` 0–3, `LockToGroup`, `Data` = role ids); `PermissionTypes` enum; `AuditLog` |
 | Cache | Permission changes raise `SecurityRefreshEvent` to invalidate the authorization matrix; `Resgrid.Console --SecurityRefresh` refreshes it manually |
 | Policies | Everything here requires `IsUserDepartmentAdmin()` |

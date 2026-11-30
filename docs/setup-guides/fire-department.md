@@ -130,6 +130,16 @@ If your members handle non-emergency work themselves (residents' texts, service 
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 14 — Workforce Pro
+
+- **Seats** ([Workforce Pro seats](../web-app/workforce-pro/seats.md)): every officer who assigns or verifies work, reviews apparatus checks or signs off shift logs, plus the career and part-time members whose exposures you track. Firefighters who only complete their own tasks and write in the log need no seat.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): a *Station duties* category next to the built-in ones; *Corrective action* needs verification by a different member, a signature and escalates to the Captain role after 4 hours overdue. A weekly recurring *SCBA bottle and mask check* for each station group, and *Open a Workforce Pro task on failure* on the critical items of the apparatus daily check.
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): on the apparatus daily check, review *Runs with a failed item* by the Captain role within 720 minutes with an *Attest (L1)* approval; captains work the **My reviews** inbox each morning.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): one log per station per shift day of the platoon shift (career) or daily at 07:00 (volunteer); the crew lead signs the handover, the incoming crew acknowledges it, and the battalion chief marks finalized logs reviewed.
+- **Wellness** ([Wellness & Exposures](../web-app/workforce-pro/wellness.md)): carcinogen and critical-incident entries suggested after calls flagged for exposure (structure fires, vehicle fires), with exposure cases for bloodborne-pathogen exposures.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 Relay connects the equipment your county already uses to Resgrid. **Tone detect** listens to a scanner for each station's paging tones and creates a call with the voice dispatch attached; **SMTP dispatch** turns CAD email sent to addresses on your own domain into calls for the department or one station; a **radio bridge** puts your fireground channel on Resgrid PTT so officers on the apps hear and talk with crews; and **dispatch tone-out** reads each new call aloud on a PTT channel. Give each station one call-creating source: tone detect where the county does not email that station, SMTP dispatch where it does. Both covering the same station means each page creates its own call. See [Relay for fire departments](../apps/relay/use-cases.md#fire-departments).

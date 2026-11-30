@@ -82,6 +82,14 @@ From the **EOC Coordination Pack**: *EOC Duty / Shift Log* (Quick entry, one per
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 10 — Workforce Pro
+
+- **Seats**: the EOC manager and the ESF leads who assign and review work.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): administrative tasks after an exercise, assigned to each ESF lead, with the *Task completion and overdue* report for the after-action review.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): during an activation, a log per EOC operational period (daily at the shift-change time) with a signed handover between periods.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 Relay can turn partner agencies' emails into Resgrid **messages** to EOC staff (group-message addresses on your own domain) or into calls, **bridge** an EOC radio net to Resgrid PTT for staff working remotely, and **record** every PTT transmission for the activation's record and after-action report. See [Relay for emergency management](../apps/relay/use-cases.md#emergency-management-and-eocs).

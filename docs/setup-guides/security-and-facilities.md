@@ -84,6 +84,15 @@ From the **Operational report templates** pack: *Security Patrol Log* (Quick ent
 
 See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
 
+## 11 — Workforce Pro
+
+- **Seats**: shift supervisors and the security manager.
+- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): *Corrective action* tasks from failed patrol and facility checklist items (a broken door lock, a burned-out light), assigned to the facilities role and verified by a supervisor.
+- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): runs of the post and patrol checklists with a failed item reviewed by the shift supervisor.
+- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): a daily log per site or post replaces the paper daily activity report, with a signed handover between officers.
+
+See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+
 ## Using Resgrid Relay
 
 Relay can turn alarm-monitoring and building-system emails into calls, **bridge** your security radio channel (or a Diga-Talk+, Rapid Radios or other LTE push-to-talk talk group, through a cabled donor radio) to Resgrid PTT for supervisors on the app, and **record** every transmission for incident reports. See [Relay for security and facilities](../apps/relay/use-cases.md#security-and-facilities).
