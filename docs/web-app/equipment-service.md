@@ -26,6 +26,10 @@ A class groups the Inventory items whose serialized assets are serviced the same
 | Spill kits | Monthly contents check |
 | Portable gas detectors | Calibration every 6 months |
 
+:::warning Not legal advice
+Preset intervals are suggestions taken from common standards (such as NFPA 10 for extinguishers), not legal advice. Confirm every interval with your adopted codes, authority having jurisdiction (AHJ) and the manufacturer, and edit the requirements before you rely on them.
+:::
+
 Each requirement has an interval, a basis (**last service**, or a **fixed cycle from manufacture or last test**), who does it (a member or a contractor), the days of notice and a short **code** used by the import. Edit or add requirements on the class page.
 
 ![Equipment service main page: the equipment classes, Add equipment class and the due list](/img/web-app/equipment-service/index.png)

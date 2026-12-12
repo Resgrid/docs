@@ -8,7 +8,9 @@ slug: /web-app/trainings/lms/packs/
 
 The [LMS add-on](/web-app/trainings/lms/) is sold in **packs of 25 seats**, per department, billed **monthly**. You buy the number of packs you need, give the seats to the members you train ([LMS seats](/web-app/trainings/lms/seats/)), and change the number of packs when your roster changes. The invoice only changes when the managing member changes the number of packs, and the new price is shown before anything is charged.
 
-**Where to find it:** **Subscription and Billing → LMS** (the **LMS** card, *Courses, formal training reports and verifiable certificates*), or **Manage packs** from the LMS seats panels and **Trainings → Records → Settings**. The card appears while the `Training.Lms` rollout flag is on for your department. Only the department's **managing member** can buy, change packs or cancel; members who can manage the subscription can see the billing figures.
+Packs pay for the software only. The LMS includes no course library and no training content, and no partner or accredited content. Your department builds its courses in the course builder or imports courses it already has: SCORM 1.2/2004 and cmi5 packages, and LTI 1.3 tools from a provider it licenses directly (any licence fee is between your department and that provider). The only content from Resgrid is the free [Resgrid Academy](/web-app/trainings/academy/), on using Resgrid, and a few short [starter templates](/web-app/trainings/drafting-aids/#starter-courses).
+
+**Where to find it:** **Subscription and Billing → LMS** (the **LMS** card, *Build or import your own courses, with formal training reports and verifiable certificates*), or **Manage packs** from the LMS seats panels and **Trainings → Records → Settings**. The card appears while the `Training.Lms` rollout flag is on for your department. Only the department's **managing member** can buy, change packs or cancel; members who can manage the subscription can see the billing figures.
 
 ![The LMS card on the Subscription and Billing page](/img/web-app/lms/lms-addon-card.png)
 
@@ -38,9 +40,10 @@ The page sells between **1 and 400 packs** (10,000 seats). A larger department i
 ### What is included
 
 - 25 seats per pack. Members who are not LMS-enabled keep the free Training module, their transcript and the Academy. Instructors, evaluators and officers need no seat.
-- 100 GB of hosted course video per department. Storage use is shown on the course library's storage page; there is no overage charge.
+- 100 GB of hosted course video per department. Storage use is shown under **Manage Courses → Video storage**; there is no overage charge.
 - [External learners](/web-app/trainings/external-learners) free up to 25% of your purchased seats (at least 25). Beyond that each one uses a seat.
-- Every LMS feature: courses, question banks, requirements, programs, classes, skills, external learners, standards and the formal reports.
+- Every LMS feature: the course builder, question banks, requirements, programs, classes, skills, external learners, standards and the formal reports.
+- No course content. The card says *No course content is included: you build your own courses or import ones you already have.*, and the first note on the billing page says the same. Courses you import stay under your department's own agreement with whoever supplied them.
 
 ### Rules
 
@@ -53,7 +56,7 @@ The page sells between **1 and 400 packs** (10,000 seats). A larger department i
 ## Buy the LMS
 
 1. Sign in as the managing member and open **Subscription and Billing → LMS**.
-2. Read **What's included** and the notes under it.
+2. Read **What's included** and the notes under it. The first note says the LMS is the software only, with no course library and no partner or accredited content.
 3. In the status box on the right, enter the number of **Packs**. The page proposes enough packs for the members who are already LMS-enabled. The preview updates as you type: *2 packs (50 seats): $158 a month.*
 4. Select **Buy LMS**. Checkout runs on Stripe or Paddle, never on this page.
 5. Back on the page you see *Payment received. Your add-on is being activated and this page will refresh automatically.* Then the status reads **Active for your department** with **Paid through** and the date.

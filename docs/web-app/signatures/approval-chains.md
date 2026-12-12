@@ -6,7 +6,7 @@ slug: /web-app/signatures/approval-chains
 
 # Approval chains
 
-An approval chain decides **who approves what, in which order, above which amounts, and when a stalled step escalates**. A department admin defines one chain per kind of item — purchase requisitions, Incident Action Plans, invoices, Cal OES MARS packages, mutual-aid agreements. When a member submits an item, Resgrid turns the chain into a [multi-signer request](./multi-signer.md): each step is a level 2 signature bound to the item's content code. A change to the item voids the approval, a rejection needs a reason, and the completed chain seals the item's document.
+An approval chain decides **who approves what, in which order, above which amounts, and when a stalled step escalates**. A department admin defines one chain per kind of item — purchase requisitions, Incident Action Plans, invoices, Cal OES MARS packages, mutual-aid agreements, Shifts time-off requests. When a member submits an item, Resgrid turns the chain into a [multi-signer request](./multi-signer.md): each step is a level 2 signature bound to the item's content code. A change to the item voids the approval, a rejection needs a reason, and the completed chain seals the item's document.
 
 A kind without a chain needs no approval. Chains are part of the module that owns the item; they cost nothing extra.
 
@@ -21,8 +21,10 @@ A kind without a chain needs no approval. Chains are part of the module that own
 | **Invoices** | Business Operations invoicing is available | The invoice is a **Draft** | **Sending** the invoice needs the approval ("approve before send") | Yes |
 | **Cal OES MARS packages** | Cal OES MARS cost recovery is available | An F-42 or expense claim work item is a draft, needs review or is ready for the portal | Opening the **portal hand-off** needs the approval | Yes |
 | **Mutual-aid agreements** | Always | The agreement is a **Draft** or **In approval** | The agreement becomes **Approved** and is sealed | No |
+| **Time off requests** | [Shifts time off](../time-off.md) is on | Resgrid submits it for the member when a request is saved **Pending** and its [policy](../time-off.md#policies) uses *Approval chain*; without an active chain the request goes to the policy's approvers instead | The completed chain approves the request (slot limits are checked then; if a day is full the request stays pending, and a department admin or an *Approve time off* holder decides it in Shifts); a rejection denies it with the reason. The document shows the member, type, dates, rostered hours and shift days, never the reason | No |
+| **Payroll runs** | [Workforce Pro](../workforce-pro/time-and-pay.md#payroll-export) with timecards and payroll export on | A payroll export batch is the newest batch of its pay period (exporting the period again writes a new batch that replaces it) | **Downloading** the payroll file needs the approval of that batch. The approval binds to the file's checksum, so a re-export needs its own approval. The document shows the pay period, layout, counts, total hours and the file's SHA-256, never pay or payroll IDs | No: pay is protected data and is not on the document, so every step applies |
 
-Payroll runs will get a chain when payroll runs exist in Resgrid (the Chains page says so). Where a kind's module or add-on is not active, the Chains page shows *This module or its add-on is not active for your department.*
+Where a kind's module or add-on is not active, the Chains page shows *This module or its add-on is not active for your department.*
 
 The chain adds to the module's own rules; it does not replace them (for example, the Incident Back Office's separation of duties and spending limits still apply). See [Incident Back Office logistics](/web-app/incident-back-office/logistics/), [Planning](/web-app/incident-back-office/planning/), [Invoicing](/web-app/business-ops/invoicing/) and [Cal OES MARS](/web-app/business-ops/cal-oes-mars/).
 
@@ -70,7 +72,7 @@ While a member is on leave, their **named** approval steps also go to their dele
 3. Optionally set **Starts** and **Ends**: with dates, the delegate also stands in between them, not only during leave.
 4. Choose **Save**.
 
-The list shows each **Member**, their **Delegate** and **When** (*While on leave*, or the dates); **Remove** deletes one. Members manage their own delegate; department admins anyone's. Leave periods come from **Trainings → Leave of Absence**.
+The list shows each **Member**, their **Delegate** and **When** (*While on leave*, or the dates); **Remove** deletes one. Members manage their own delegate; department admins anyone's. Leave periods come from **Trainings → Leave of Absence** (only periods marked **Off duty**; a member on light duty still approves) and from approved [Shifts time off](../time-off.md) that takes the member off duty.
 
 When a named approver is away at the moment their step's turn starts, their delegates are added to the step (shown as *Delegated: the named approver is away*). If they have no delegate, the step escalates at once.
 
@@ -155,7 +157,7 @@ The agreement's statuses are **Draft**, **In approval**, **Approved** and **With
 | Pages | `ApprovalsController` (Areas/User): `Index`, `Requests?status=`, `Detail/{id}`, `Submit?kind=&subjectId=`, `Chains`, `EditChain?kind=&id=`, `Delegates`, `Agreements`, `EditAgreement/{id}`; posts `Approve` (fresh step-up required, form held and replayed), `Reject`, `Withdraw`, `Submit`, `EditChain`, `DeactivateChain`, `SaveDelegate`, `RemoveDelegate`, `EditAgreement`, `DeleteAgreement`. Passkey approval uses the signing page's `SignStepWithPasskey`. |
 | Shared UI | `Shared/_ApprovalPanel` (view component `ApprovalPanel` on Invoicing `View`, CalOesMars `WorkItem`; partial on Approvals `Submit` and `EditAgreement`), `Shared/_PendingApprovals` (Home) |
 | Permissions | **Chains**, **Requests** and **Mutual-aid agreements**: department admins. Submitting: the item's owner or a department admin. Approving: whoever the chain step names. |
-| Kinds | `SignatureSubjectKinds` 20 PurchaseRequisitionApproval, 21 IncidentPlanApproval, 22 InvoiceApproval, 23 PayrollRunApproval (reserved, no source), 24 CalOesMarsPackageApproval, 25 MutualAidAgreementApproval |
+| Kinds | `SignatureSubjectKinds` 20 PurchaseRequisitionApproval, 21 IncidentPlanApproval, 22 InvoiceApproval, 23 PayrollRunApproval (reserved, no source), 24 CalOesMarsPackageApproval, 25 MutualAidAgreementApproval, 32 TimeOffRequestApproval |
 | Approver kinds | `ApprovalApproverKinds`: Role, NamedMember, GroupAdmin, CertifyingOfficial, DepartmentAdmins; escalation `ApprovalEscalationTargets`: DepartmentAdmins, Role, NamedMember |
 | Statuses | `ApprovalRequestStatuses`: Pending, Approved, Rejected, Withdrawn, Superseded, Expired; agreements: Draft, InApproval, Approved, Withdrawn |
 | Limits | 12 steps per chain; 15 approvers per step; expiry 1–90 days (default 14); escalation 0–2,160 hours; statement version `approval/1` |

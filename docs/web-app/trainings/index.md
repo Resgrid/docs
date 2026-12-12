@@ -18,7 +18,7 @@ Everything on this page is **free** for every department. Multi-lesson courses, 
 | Area | Free (every department) | LMS add-on |
 |---|---|---|
 | Trainings | Single-page trainings with attachments, embeds and a quiz; assignment to people, groups, roles, shifts, certification holders and unit types that stays current; due dates, reminders, overdue notices, a yearly (or any N-month) repeat; read-and-confirm; leave of absence; the training report; [recorded completions](./recording-completions.md) | — |
-| Courses | My courses, the [Resgrid Academy](/web-app/trainings/academy/) and its role paths | Department [courses](./courses.md): modules and lessons, question banks, manual grading, hosted video, group viewing, approval and versions |
+| Courses | My courses, the [Resgrid Academy](/web-app/trainings/academy/) and its role paths | Department [courses](./courses.md) that you build or import (no course content is included): modules and lessons, question banks, manual grading, hosted video, group viewing, approval and versions |
 | Requirements and programs | — | [Learning requirements, paths, onboarding and enforcement](./paths-and-requirements.md); [annual plans, competencies, training requests and reports](./programs-and-plans.md) |
 | Classes and skills | Calendar event types that count as training (check-in hours go on the transcript) | [Class sessions](./classes.md) with rosters, waitlists and QR sign-in; [skill sheets and task books](./skills-and-task-books.md) |
 | Records | Transcript, categories, hours, outside submissions and their review | Formal reports (ISO, NCCP and others) |
@@ -29,7 +29,7 @@ Everything on this page is **free** for every department. Multi-lesson courses, 
 |---|---|
 | **My Training** | Everyone. |
 | **Transcript**, **Courses**, **Academy** | Everyone. |
-| **Course library**, **Standards** | LMS authors (*Manage Courses*) and graders (*Grade Assessments*), while the LMS is switched on. |
+| **Manage Courses**, **Standards** | LMS authors (*Manage Courses*) and graders (*Grade Assessments*), while the LMS is switched on. |
 | **Requirements** | On the LMS pages, for LMS managers and readers. |
 | **Manage Trainings** | Anyone who may create, assign or delete trainings. |
 | **Records** | *Assign Training* holders department-wide, and group admins for their group. |
@@ -190,6 +190,10 @@ A manager who is not assigned sees **Preview quiz**; nothing is submitted.
 ## Leave of absence
 
 **Trainings → Leave of Absence** (*Assign Training*): record a member's leave with **Member**, **First day**, **Last day**, **Kind** (**Light duty**, **Medical**, **Military**, **Parental**, **Other**) and a **Note**. While a leave period runs, that member's training due dates and reminders pause; afterwards they move on by the length of the leave. The member sees *You are on leave* on their trainings.
+
+**Off duty** is ticked by default; choosing **Light duty** unticks it, and you can tick it back. While an off-duty leave runs, the member is off [shift](../shifts.md) rosters and staffing automation, and counts as away for [approval chains](../signatures/approval-chains.md#delegates). Leave it unticked for light duty, when the member still works. The **Shifts** column of the list shows *Off duty* or *Still works*.
+
+Approved [Shifts time off](../time-off.md) whose type pauses training appears here by itself, for whole days only, as *Time off*, with no type or reason. It cannot be changed or deleted here (*From Shifts time off; change it there*); cancelling or ending it early in Shifts updates it. Time off whose type does not pause training is not listed and does not move due dates.
 
 ## Archive, copy and delete
 

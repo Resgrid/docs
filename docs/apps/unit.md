@@ -61,6 +61,9 @@ Resgrid Unit is a cross-platform application designed for **vehicle and apparatu
 - **Assign/unassign** department personnel to each role (e.g., Driver, Officer, Firefighter)
 - Displays fill count (e.g., "2/4 Roles Filled")
 
+### Crew
+With the [Shifts workspace](../web-app/shifts.md#shifts-workspace) on, the **Crew** screen lists who is rostered on the active unit today, **On now** and **Later today**, and how each is on (standing roster, signed up, trade, unit crew and so on). When the department does not count unit crews as on duty, the screen says so. It refreshes when the roster changes and shows the last roster read when offline.
+
 ### Active Call Management
 - **Active Call sidebar card** shows the currently selected call with View, Directions, and Deselect actions
 - Tap to open a bottom sheet to switch the active call

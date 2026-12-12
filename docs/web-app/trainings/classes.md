@@ -101,6 +101,8 @@ The kiosk view (**Class sign-in**) is a full-screen page for a screen or tablet 
 
 **Sign off the roster** (instructors and class managers). *Signing off writes a training record for every attendee (none for the absent) and keeps the roster for its retention. Members nobody marked are absent unless they signed in.* The result line says how many attended and were absent, and how many records were written or replaced. **Sign off again** after a correction rewrites the records without duplicating them.
 
+The sign-off is a [level 2 signature](../signatures/index.md#signature-levels): Resgrid asks for your second factor first (as for other signatures), then signs the roster as it stands — the class, its times, every enrolled attendee's attendance and hours, and the instructors — before any record is written. If the check is not completed, nothing is written. Each sign-off is a new signature, listed with its content code on the session's signatures, and a later change to the roster shows as *Content changed*.
+
 The signed roster keeps the date, content summary, trainers and qualifications, and each attendee with their job title, the form the **Class rosters** report prints. *No timecard takes training time in this department yet (Workforce Pro)*: offering training time to timecards is planned for the [Workforce Pro add-on](../workforce-pro/index.md) and is not built yet.
 
 Once the class has started, a holder of *Record Training Completions* can also record the linked course or training as completed for the attendees from the **Record completion** panel on the session page ([Recording completions](./recording-completions.md#from-a-class-roster)).

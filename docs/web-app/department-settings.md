@@ -42,7 +42,7 @@ The list is grouped:
 
 | Group | Types |
 |---|---|
-| Fire and rescue | Volunteer Fire · Career Fire · Combination Fire · Wildland Fire · Search and Rescue · HAZMAT |
+| Fire and rescue | Volunteer Fire · Career Fire · Combination Fire · Wildland Fire · Search and Rescue · HAZMAT · Lifeguard and Aquatic Safety |
 | EMS and health care | EMS · Private Ambulance and Interfacility Transport · Hospital and Health System · Community Paramedicine and Mobile Integrated Health · Crisis and Mental Health Response |
 | Emergency management and community response | Emergency Management · Public Safety · CERT · Disaster Response · Relief Organization · Multi-Discipline Response |
 | Security and events | Security · Event and Venue Operations |
@@ -57,6 +57,8 @@ A department whose type came from an older sign-up list keeps it; the page shows
 ### Personnel staffing reset / status reset
 
 Automatically reset everyone's **staffing** (e.g. to *Available*) or **status** (e.g. to *Standing By*) at a time of day on chosen weekdays — typical for volunteer departments where people forget to clear *Unavailable*.
+
+To set staffing when each member's shift starts and ends instead, use [Staffing Automation](/web-app/shifts/#set-staffing-from-the-schedule). Running both can undo the shift changes.
 
 ### Department address and map centre
 
@@ -206,6 +208,7 @@ Every new call gets a number, shown in front of its name on the call list, the c
 | **Numbering year starts** | The month and day your numbering year starts, and which year names it. January 1 (the default) is the calendar year. See [Fiscal year numbering](#fiscal-year-numbering). |
 | **Next call number** | The number the next call logged now receives, and when the sequence starts again. |
 | **Raise next sequence to** | Optional. The sequence the next call receives. See [Raising the next number](#raising-the-next-number). |
+| **Renumber this year** | A button that renumbers the calls logged since the current numbering year started. See [Renumbering this year's calls](#renumbering-this-years-calls). Not shown for a pattern with no date. |
 
 The numbers are saved with the other Call Settings when you press **Update**.
 
@@ -257,8 +260,26 @@ Choose which year names it:
 - The year start only applies to patterns that start again each year. A pattern with `{MM}` or `{DD}` always writes the calendar date and starts again each month or day.
 - Call numbering and [record numbering](records/settings#numbering) each have their own year start, so dispatch can follow the calendar year while incident reports follow a fiscal year.
 - February 29 can't be used as a start day, since not every year has one.
-- Changing the year start never renumbers calls. If the new year's name matches numbers already issued (for example, moving to a November year named by the year it starts in, part way through the same calendar year), the sequence continues from the highest of those numbers instead of starting again, so no number is issued twice.
+- Changing the year start never renumbers calls by itself. Calls already logged since the new year started keep their old numbers until you [renumber this year's calls](#renumbering-this-years-calls); the page says how many there are.
+- If the new year's name matches numbers already issued (for example, moving to a November year named by the year it starts in, part way through the same calendar year), the sequence continues from the highest of those numbers instead of starting again, so no number is issued twice. The page warns when this happens and names the highest of those numbers. To start again at 1, name the year by the year it ends in.
 - A raised next number typed before the year start changes in the same save is not applied. Save the year start first, then raise the number for the new sequence.
+
+**Example: moving to a November 1 fiscal year in December.** A department on the default `{YY}-{SEQ}` reached `26-1384` by December 8, 2026 and wants its fiscal year, which started November 1, to be `27`, starting at `27-01`:
+
+1. Set **Numbering year starts** to **November** **1**, **Named by the year it ends in**.
+2. Set **Sequence digits** to **2**.
+3. Press **Update**. **Next call number** shows `27-01`, and the page says how many calls logged since November 1 still have `26-` numbers.
+4. Press **Renumber calls logged since November 1, 2026** and confirm. Those calls become `27-01`, `27-02` … in the order they were logged, and the next call continues after them.
+
+#### Renumbering this year's calls
+
+**Renumber calls logged since …** on Call Settings gives every call logged since the current numbering year started (the fiscal year when you set a year start, otherwise January 1) a new number with the saved pattern, in the order the calls were logged. Use it after changing the year start, the year's name or the pattern, so the calls already logged this year match the new numbering.
+
+- Each sequence starts again at its raised next number, if you set one, otherwise at 1.
+- Deleted calls keep their numbers, and no call is given a number a deleted call holds.
+- Numbers that were already paged, printed or shared with other agencies will no longer match the calls. Resgrid asks you to confirm, and renumbering can't be undone.
+- The change is recorded in the audit log, with how many calls changed.
+- A pattern with `{MM}` or `{DD}` renumbers the calendar year. A pattern with no date has no year to renumber, so the button is not shown.
 
 #### Raising the next number
 

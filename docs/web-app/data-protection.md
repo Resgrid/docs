@@ -21,7 +21,7 @@ ADP is one control inside a HIPAA / privacy / ePCR compliance program that your 
 
 | Protected (encrypted) | Stays plaintext |
 |---|---|
-| Call names, natures, notes, addresses; call notes and attachments; contact details and notes; member sensitive data (personal info, emergency contacts); Records narratives, participants and restricted fields; checklist answers and evidence; work-order text and files; inventory holders and notes; protocol case answers and step notes on calls; wellness and health record details ([details](#protocols-training-e-sign-and-wellness)). | System identifiers, call numbers, priorities, statuses, timestamps, unit names and department structure — the platform needs these to route and display work. |
+| Call names, natures, notes, addresses; call notes and attachments; contact details and notes; member sensitive data (personal info, emergency contacts); Records narratives, participants and restricted fields; checklist answers and evidence; work-order text and files; inventory holders and notes; protocol case answers and step notes on calls; wellness and health record details ([details](#protocols-training-e-sign-and-wellness)); Shifts time-off reasons, decision notes and documents ([details](#shifts-time-off)). | System identifiers, call numbers, priorities, statuses, timestamps, unit names and department structure — the platform needs these to route and display work. |
 
 ### While protected
 
@@ -87,6 +87,14 @@ What members see while ADP is on:
 - **Documents**: a protected document stays in Documents. It cannot be moved into a protocol, and its text cannot be read for protocol search.
 - **Workflows**: the [protocol, training and e-Sign triggers](workflows#protocols-training-e-sign-and-knowledge-triggers) never carry protected values, so they need no redaction.
 
+## Shifts time off
+
+In an enrolled department, the private parts of [Shifts time off](time-off.md) are protected: the reason a member gives, the notes approvers add to a decision, and the names and contents of attached documents. Everything the schedule runs on stays readable: the member, the type, the dates and hours, the state, who decided and when.
+
+- **Reading** the protected parts needs **View protected personnel data** (34) and a fresh verification, on top of being allowed to see the request's details (the member, their approvers and *Approve time off* holders). Until then the reason and notes read `REDACTED` and documents do not open.
+- **If protection cannot be applied** when the request is saved, the request is not kept and the member is asked to try again; the same goes for an attached document. A decision is still recorded, but its note is dropped.
+- **Notices and workflows** never carry the type, reason or note, so they need no redaction.
+
 ## Imports and ADP
 
 [Import & Migration](import-and-migration/overview) works in an enrolled department. Protected fields in an import — a person's ID number, department notes and home address, and a certification's number, area and issuer — are written through the same protection layer as the Resgrid screens, so they are encrypted from the moment they are saved, never stored in plaintext first. Uploaded files are always stored encrypted, and with ADP they are kept only **72 hours** after a successful import by default (instead of 7 days). Resgrid support never sees protected values through Import & Migration, whatever support access you grant. An import and an ADP migration window never run at the same time: each waits for the other to finish.
@@ -111,4 +119,5 @@ What members see while ADP is on:
 | Grant | `IProtectedGrantContext` / `__ResgridProtectedGrant` form field carries the step-up grant on writes |
 | Protected Workflows | Toggle and two-person rule on `DepartmentProtectedDataEgressPolicies`; releases and the disclosure chain in `WorkflowProtectedReleases` / `ProtectedWorkflowDisclosures`; broker workload purpose `protected-workflow` |
 | Protocols, e-Sign, wellness | Catalog 37 (exposure log) and 38 (health records), Personnel family; catalog 39: `CallProtocols.CaseJson`, `AnswersJson`, `OverrideReason`, `RemovedReason` and `CallProtocolStepNotes.Note` (Calls family, M0403), and the outside signer names of Records signatures (`SignatureRequestSigners.ExternalName`, `SignatureRecords.ExternalSignerName`, `SignatureCaptures.PrintedNameEncrypted` / `WitnessNameEncrypted`, Records family). Model calls for knowledge and AI drafting are refused whenever the department's state is anything but *Disabled*. |
+| Shifts time off | Catalog 41, Personnel family: `TimeOffRequests.Reason`, `TimeOffDecisions.Note`, `TimeOffRequestFiles.FileName` / `Content` (M0442) |
 | Design | `int-Coordination/docs/architecture/department-protected-data-implementation-plan.md` |

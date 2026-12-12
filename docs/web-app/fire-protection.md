@@ -32,6 +32,10 @@ An impairment records fire protection systems that are out of service. **Impairm
 | **Threshold** | Hours out of service in any rolling 24 hours that require a fire watch or another recorded measure (preset **10 hours**). |
 | **Precautions** | Hot work prohibited, extra extinguishers, standby hose, occupants notified, area patrolled, valves tagged, combustibles limited. |
 
+:::warning Not legal advice
+The 10-hour threshold follows NFPA 25 and is a suggestion, not legal advice. Your adopted code, authority having jurisdiction (AHJ) or insurer may set a different number: confirm it with them and change the threshold on each impairment if it differs.
+:::
+
 ![Editing a planned impairment: coordinator, tag number, planned times, threshold, precautions and the systems out of service](/img/web-app/fire-protection/impairment-edit.png)
 
 Each row under **Systems out of service** is one system: choose its type, give the name used on site and, when the system is tracked in Inventory, pick its asset. Rows left empty are ignored.
@@ -63,6 +67,10 @@ A fire watch has a **watch type**, one or more **watchers**, optional **checkpoi
 | Post hot work | 60 min | 180 min | every 15 min | NFPA 51B (2019) asks for at least 60 minutes after hot work ends; insurers such as FM Global add 3 hours of monitoring. |
 | Impairment | open-ended | — | every 60 min | Runs until a person closes it (normally when the impairment is restored). |
 | Standby | 120 min | — | every 30 min | Special hazards, construction, failed detection. |
+
+:::warning Not legal advice
+Preset watch and monitoring times are suggestions taken from published standards and insurer guidance, not legal advice. Confirm them with your adopted code, authority having jurisdiction (AHJ) and insurer, and adjust each watch type before you rely on it.
+:::
 
 Each type also sets the **grace** (how late a round can be before it counts as missed), the **minutes between escalation steps**, the **escalation ladder** and whether every labelled checkpoint must be **scanned** on each round.
 

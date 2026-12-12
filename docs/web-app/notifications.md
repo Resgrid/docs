@@ -107,7 +107,7 @@ Protocols, Training and the LMS, certifications backed by training, dispatch cas
 | Approval waiting / escalated | An approval step's turn starts (a delegate stands in for an approver on leave), or it escalates. | The approvers or the escalation target, never the submitter |
 | Approval decided | Approved, rejected with the reason, or expired. | The submitter |
 
-[Wellness and exposure tracking](workforce-pro/wellness.md#notifications) sends its own restricted notices the same way.
+[Wellness and exposure tracking](workforce-pro/wellness.md#notifications) sends its own restricted notices the same way. [Shifts time off](time-off.md#notifications) does too: a request waiting for a decision, an escalation, and approved, denied or cancelled time off. Its notices never include the type or reason.
 
 **Delivery.** Each notice goes out as push and e-mail (and text, for members who turned text notifications on and verified their number), through the member's own channel switches. It is written in the language of the member's profile and shows dates in the department's time zone. Members who are deleted, disabled or hidden never get them. Members whose current staffing level is muted under **Department Settings → Supress (Mute) For These Staffing Levels** (with **Enable Staffing Supress** on) get none of them. There are no quiet hours.
 
@@ -129,6 +129,63 @@ Protocols, Training and the LMS, certifications backed by training, dispatch cas
 
 See [Protocols](/web-app/protocols/), [Training](/web-app/trainings/) and [e-Sign](/web-app/signatures/) for the pages behind each setting.
 
+## Shift notices {#shift-notices}
+
+[Shifts](shifts.md#shift-notifications) tells members about changes to the shifts they work: a new or changed shift, being added to or taken off a day, a decision on their sign-up, trades, sign-ups and trades waiting for their approval, and a reminder before a day they work. A new shift is announced to the members of its groups and its roster, never the whole department, and a save that changes nothing sends nothing.
+
+- **Members choose** on **My notifications** in the Shifts workspace: one switch each for shift changes, assignments, sign-up decisions, trades, approval requests and reminders, and a daily digest when the department allows it. The **Notification Options** switches on **Edit Profile** still apply.
+- **Department admins set** the digest, quiet hours, approver roles, the reminder and its lead time, and whether shift notices reach members whose staffing level would otherwise mute them, on **Settings → Notifications** in the Shifts workspace ([Notification settings](shifts.md#notification-settings)).
+- **Urgent changes** to a day that starts within 24 hours are sent at once, whatever the member's switches, quiet hours or digest.
+- A shift push opens the shift day in the Responder app.
+
+## Shift offers and recalls {#shift-offers-and-recalls}
+
+[Callbacks](shifts.md#callbacks) and [emergency recalls](shifts.md#emergency-recall) send their own messages. Members answer them from the message itself.
+
+| Message | When | How it is sent |
+|---|---|---|
+| **Open shift offered** | A callback offers the member a seat. Text: *Resgrid: open shift (seat and time). Reply YES to take it, NO to pass. Open until (time).* | The callback's channels: push, text message, voice call, email |
+| **Shift confirmed** / **Shift taken** | The member's accept got the seat, or someone else accepted first. | Push, text message and email, never voice |
+| **Emergency recall** | A recall asks the member to come in. Text: *Resgrid RECALL: (message) Reply YES (and minutes) if coming, NO if not.* | Push on the critical channel with the emergency sound, text message, voice call, email |
+| **Deployment availability** | A deployment poll. Text: *Resgrid deployment: (message) Reply YES if you can go, NO if not.* | Push, text message, voice call, email |
+| **Stand down** / **Deployment poll closed** | The recall or poll was closed with a stand-down. | Like the notices above, to members who answered Coming or Available |
+| **Vacancy still open** / **Offer log check failed** | A seat is still unfilled close to its start; the offer log failed its check. | Like the notices above, to department admins (and the seat group's admins for an unfilled seat) |
+
+**Who can be reached.** Resgrid only uses a channel the member can get:
+
+- **Push**: the member's **Notification Options → Push** switch. A recall also uses **Call Options → Push**.
+- **Text message**: a **verified** mobile number (a number from before verification does not count) and the member's text notification option, which is set under **Notification Options → Text** on **Add Person** or on the member's **Edit Profile** page (paid plans). A recall also uses **Call Options → Text**.
+- **Voice call**: **Telephone (Voice) Options → Enabled**, to the member's verified mobile number, or to their verified home number when only **Call Home** is chosen.
+- **Email**: an address that is not waiting for verification, and **Notification Options → Email**. A recall also uses **Call Options → Email**.
+
+Callback offers keep [quiet hours and the caps](shifts.md#quiet-hours-and-caps). An emergency recall ignores both.
+
+**Text message replies.** A member answers by replying to the text message, from their verified mobile number:
+
+| Answer | Words (English) |
+|---|---|
+| Yes, take it, coming | *yes*, *y*, *yeah*, *yep*, *yup*, *ok*, *okay*, *sure*, *accept*, *take*, *1*; *coming*, *omw*, *enroute*, *responding*, *on my way*, *en route*, *on the way*, *I'm coming* |
+| No, pass, can't come | *no*, *n*, *nope*, *nah*, *pass*, *decline*, *2*; *can't*, *cannot*, *not coming*, *unable*, *unavailable*, *not available* |
+
+- English works in every language. Members whose profile language is Arabic, German, Greek, Spanish, French, Italian, Polish, Swedish or Ukrainian can also answer in it. Case and accents do not matter.
+- A number after yes is an ETA for a recall: *YES 15* is coming in 15 minutes, *YES 1h* in 60. ETAs run from 0 to 720 minutes.
+- A message of more than 8 words is never read as an answer.
+- With several open offers, recalls, polls or RSVPs, Resgrid lists them, numbered, and the member picks one.
+- Only the answer is kept, never the message text.
+- **STOP** (or **UNSUBSCRIBE**) always works, before anything else. It turns off every text message option on the member's profile (calls, messages and notifications), so no offer or recall is sent to them by text after that.
+
+**Voice calls.** The call reads the message, then asks for a key:
+
+| Call | 1 | 2 | 9 |
+|---|---|---|---|
+| Shift offer | Take the seat | Pass | Repeat |
+| Emergency recall | Coming, then enter the minutes until you arrive and press # | Can't come | Repeat |
+| Deployment poll | Can go | Can't go | Repeat |
+
+On a recall, *Coming* is recorded as soon as 1 is pressed; the minutes are added after. Whether an offer was won or lost is never told by voice.
+
+**Email** links to **My offers** or the recall's answer page. The member signs in to answer.
+
 ## Setup examples
 
 | Department type | How to set it up |
@@ -144,6 +201,8 @@ See [Protocols](/web-app/protocols/), [Training](/web-app/trainings/) and [e-Sig
 `NotificationsController`; routes `/User/Notifications/{Index,New,Delete}`; model `DepartmentNotification` (event type, threshold, target group/role/users, channels); evaluated by the notification worker on status/staffing/unit/inventory/checklist events. Status values in a rule (`BeforeData`, `CurrentData`) are tokens (`StatusMatch`): a status value, `b` + a base type for a meaning (e.g. `b20` Maintenance), or `-1` for any; the editor loads them from the Custom Statuses JSON endpoints with `includeMeanings=true`.
 
 The [member notices](#member-notices) are `EventTypes` marked `[NotMapped]` (so the event picker leaves them out), sent through `CommunicationService.SendNotificationAsync`: 57–59 protocol acknowledgments and bulletins (push codes `PA:`, `PB:`), 61–63 learning requirements (`LR:`), 64–65 classes (`CL:`), 66–67 signatures (`SG:`), 68–69 wellness (`EI:`, `DS:`), 70–71 skills and task books (`SK:`), 73–74 approvals (`AP:`), 76 dispatch case reviews (`PQ:`), 77–78 certifications backed by training (`CR:`), 79–81 hours submissions, reviews and recorded completions (`LS:`, `LV:`, `LC:`). Protocol review requests use `PR:`. Workers: 84 protocol reviews, 85 reviewer daily summary, 86 acknowledgment reminders, 90 signature reminders, 93 learning requirements, 94 certification requirements, 95 class reminders, 96 skill notices, 97 approval escalations.
+
+[Shift notices](#shift-notices) go through `IShiftNotificationService`: department setting 158 `ShiftNotificationPolicy`, member choices in `ShiftNotificationPreferences`, and notices held for quiet hours or a digest in `ShiftNotificationQueue` (M0454). Push code `SH:{shiftDayId}` (Android channel and iOS category *notifications*; no code when a notice has no day). Worker 107 sends held and digest notices every 5 minutes and the lead reminder; worker 6 sends the 24-hour reminder.
 
 ### Interactions with Other Modules
 | Module | Interaction |

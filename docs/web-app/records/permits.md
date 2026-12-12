@@ -32,6 +32,8 @@ Feature flag: `Records.Prevention.Permits` (requires occupancies). Menu: **Recor
 
 **Submit application** moves it to *Applied*. From the details page an officer **changes state** — *Under review → Issued* (or *Denied* with a decision reason), later *Expired* or *Revoked* — and can **record a fee** (amount, paid on, invoice reference) and, for types that require it, **record plan review** cycles (cycle number, outcome, reviewer notes, reviewed on).
 
+**Issuing is a signature.** *Issued* is not in the state list: on an approved permit, a prevention administrator signs the **Issue permit** panel on the details page at [level 2](../signatures/) (a fresh second-factor check, or a passkey). The signature covers the permit's identity, type, occupancy, description, conditions, work area, operator, authorizing individual and who approved it; Resgrid then issues it with the **effective on** and **expires on** dates saved on the permit (set them on **Edit** first), or the type's validity from the issue date. The mobile API takes the same signature: a request to issue that carries dates is refused, so save the dates on the permit first.
+
 ![Permit details](/img/web-app/prevention/permit-details.png)
 
 The list filters by permit number (part of it, in the department's [format](settings#other-record-numbers), however it is typed), state, type and **expiring soon**; analytics reports issued / denied / expired / revoked counts and average days from applied to issued.

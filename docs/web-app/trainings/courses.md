@@ -1,16 +1,18 @@
 ---
 sidebar_position: 2
-title: Courses and the Course Library
+title: Courses and Manage Courses
 ---
 
-# Courses and the Course Library
+# Courses and Manage Courses
 
 A **course** is a structured, multi-lesson training: modules and lessons of reading, video, documents, protocol versions, tests and course evaluations, played in a course player that remembers where each member left off. Courses are versioned and approved before they are published, and every completion goes on the member's [transcript](/web-app/trainings/transcript/).
+
+The LMS add-on includes no course library and no training content. Your department builds its courses in the course builder, or imports courses it already has: SCORM 1.2/2004 and cmi5 packages, and LTI 1.3 tools from a provider it licenses directly (see [Content standards](/web-app/trainings/standards)). The only content from Resgrid is the free [Resgrid Academy](/web-app/trainings/academy/), on using Resgrid, and a few short [starter templates](#starter-courses) to fill with your own procedures.
 
 | Part | Free or LMS |
 |---|---|
 | **My courses** and the [Resgrid Academy](/web-app/trainings/academy/) (its lessons and role paths, assignable by *Assign Training* holders) | Free for every department. |
-| Department courses: the **Course library**, the course builder, question banks, the grading queue, item analysis, hosted video, group viewing, starter courses | **LMS add-on** ([LMS add-on](/web-app/trainings/lms/)). Members need an [LMS seat](/web-app/trainings/lms/seats/) to be enrolled in a department course. |
+| Department courses: **Manage Courses**, the course builder, question banks, the grading queue, item analysis, hosted video, group viewing, importing courses you already have, starter templates | **LMS add-on** ([LMS add-on](/web-app/trainings/lms/)). Members need an [LMS seat](/web-app/trainings/lms/seats/) to be enrolled in a department course. |
 | **Draft with AI** and flashcards drafted from a source | LMS add-on and Enhanced AI ([Drafting aids](/web-app/trainings/drafting-aids/)). |
 
 Department courses stay dark until the `Training.Lms` feature flag is on for the department; until then only My courses and the Academy show.
@@ -18,7 +20,7 @@ Department courses stay dark until the `Training.Lms` feature flag is on for the
 **Where to find it:**
 
 - **Trainings → Courses**: *My courses* for every member.
-- **Trainings → Course library**: the authoring side (sometimes called the course studio). The section shows for holders of **Manage Courses** (permission 132) and **Grade Assessments** (133); a course owner without those rights opens `/User/Courses/Library` and sees only the courses they own. Its toolbar holds **Question banks**, **Grading queue** (graders), **Video storage**, **Starter courses** and **Draft with AI** (Manage Courses).
+- **Trainings → Manage Courses**: the authoring side (sometimes called the course studio). The section shows for holders of the *Manage Courses* (132) and *Grade Assessments* (133) permissions; a course owner without those rights opens `/User/Courses/Library` and sees only the courses they own. Its toolbar holds **Question banks**, **Grading queue** (graders), **Video storage**, **Import a course**, **Starter templates** and **Draft with AI** (*Manage Courses*).
 
 | Permission | Allows | Default with no saved rule |
 |---|---|---|
@@ -49,11 +51,13 @@ When the last required lesson is done: *Course complete. It is on your transcrip
 
 ![The course player with the outline and a completed reading lesson](/img/web-app/lms/courses-player.png)
 
-## The Course library
+## Manage Courses {#the-course-library}
 
-**Trainings → Course library** lists the department's courses you may edit, assign or report on: **Course**, **Version** in force, **Enrolled**, **Completed**, with **Open** and **Edit the draft**. **Waiting for approval** lists versions in review with **Review**. With *Manage Courses* and an active add-on, **New course** takes a **Title**, **Course code** and **Summary** and opens the builder on the first draft.
+**Trainings → Manage Courses** lists the courses your department builds or imports that you may edit, assign or report on: **Course**, **Version** in force, **Enrolled**, **Completed**, with **Open** and **Edit the draft**. **Waiting for approval** lists versions in review with **Review**. With *Manage Courses* and an active add-on, **New course** takes a **Title**, **Course code** and **Summary** and opens the builder on the first draft. While the list is empty, the page says the LMS includes no course content and points to the three ways to fill it: create a course, copy a starter template, or import one you already have.
 
-![Course library with the toolbar and the course list](/img/web-app/lms/courses-library.png)
+**Import a course** opens **Trainings → Standards**, where you upload a SCORM 1.2/2004 or cmi5 package your department already has, or register an LTI 1.3 tool from a provider it licenses directly. Then add it as a lesson of a course in the builder. See [Content standards](/web-app/trainings/standards).
+
+![Manage Courses with the toolbar and the course list](/img/web-app/lms/courses-library.png)
 
 ## Building a course: the course builder
 
@@ -97,7 +101,7 @@ Questions are drawn and scored on the server; the answer key never reaches the b
 
 ## Question banks
 
-**Course library → Question banks**: pools of questions drawn at random for each attempt. A **Shared** bank is open to every course author; a **Private** bank only to its owner. **Create bank** takes a **Name**, **Tags** and *Shared with every course author*.
+**Manage Courses → Question banks**: pools of questions drawn at random for each attempt. A **Shared** bank is open to every course author; a **Private** bank only to its owner. **Create bank** takes a **Name**, **Tags** and *Shared with every course author*.
 
 Each question has a **Question type** — **Single choice**, **Multiple choice**, **True or false**, **Put in order** or **Short answer (graded by hand)** — **Points**, **Tags**, the **Question**, an optional **Image link (https, optional)**, **Options** with **Correct**, and an **Explanation** (shown after the attempt; the model answer for short answers). **Retire** takes a question out of future draws; attempts that drew it keep their copy.
 
@@ -111,7 +115,7 @@ A draft that was never submitted can be thrown away with **Discard draft**; a ve
 
 ## The course page: catalog, owners, assignment and results
 
-**Open** from the library shows the course:
+**Open** from **Manage Courses** shows the course:
 
 - **Course details**: **Title**, **Course code**, **Tags**, **Summary**, **Members may enrol themselves from the catalog**, and **Who sees it in the catalog** (pick nobody for the whole department).
 - **Assign this course**: **Assign to** **Everyone in the department**, **Members**, **Groups** or **Roles**, with an optional **Due date** (the end of that day in the department's time zone). A version must be published first. The notice says how many were assigned, already had it, or could not be assigned (for example, no LMS seat).
@@ -125,7 +129,7 @@ A draft that was never submitted can be thrown away with **Discard draft**; a ve
 
 ## Grading short answers
 
-**Course library → Grading queue** (*Grade Assessments*) lists short answers waiting for a grader. Each shows the question, the member's answer and the **Model answer**. The grader enters **Points awarded (out of N)** and **Grader's notes**, then **Save grade**. Nobody grades their own attempt. Once every short answer is graded, the attempt's result is final and the member sees it under **Result**.
+**Manage Courses → Grading queue** (*Grade Assessments*) lists short answers waiting for a grader. Each shows the question, the member's answer and the **Model answer**. The grader enters **Points awarded (out of N)** and **Grader's notes**, then **Save grade**. Nobody grades their own attempt. Once every short answer is graded, the attempt's result is final and the member sees it under **Result**.
 
 ## Item analysis, printed tests and course evaluations
 
@@ -148,11 +152,13 @@ Presence completes only the lesson shown, for each member who scanned. Nobody co
 
 ## Video storage
 
-**Course library → Video storage** (*Manage Courses*) shows hosted video against the 100 GB the LMS add-on includes: **Used**, **Included**, **Videos**, and each file's status (*Uploading*, *Waiting to be processed*, *Processing*, *Ready*, *Could not be processed*, *Archived (add-on ended)*). Above the included amount nothing is charged today. If the installation has no video storage configured, uploads are off and YouTube and Vimeo links still work.
+**Manage Courses → Video storage** (*Manage Courses*) shows hosted video against the 100 GB the LMS add-on includes: **Used**, **Included**, **Videos**, and each file's status (*Uploading*, *Waiting to be processed*, *Processing*, *Ready*, *Could not be processed*, *Archived (add-on ended)*). Above the included amount nothing is charged today. If the installation has no video storage configured, uploads are off and YouTube and Vimeo links still work.
 
-## Starter courses
+## Starter templates {#starter-courses}
 
-**Course library → Starter courses** lists courses written by Resgrid to start from (for example *Getting started with Resgrid*, *Incident safety basics*, *Hazardous materials awareness (outline)*, *Driver and emergency vehicle operation basics*). **Copy as a draft** copies one into your department as a draft with its attribution; adapt it and publish it through your normal approval. Starters are Resgrid's own plain-language text, with no standard's text and no accreditation. Copying needs *Manage Courses* and an active add-on.
+**Manage Courses → Starter templates** lists a few short templates written by Resgrid (for example *Getting started with Resgrid*, *Incident safety basics*, *Hazardous materials awareness (outline)*, *Driver and emergency vehicle operation basics*). Each is an outline, a few brief lessons and check questions: a starting point, not a finished training course, and the starters are not a course library. **Copy as a draft** copies one into your department as a draft with its attribution; fill it with your own procedures and publish it through your normal approval. Starters are Resgrid's own plain-language text, with no standard's text and no accreditation. Copying needs *Manage Courses* and an active add-on.
+
+The same page lists **Courses you already have**: the two ways to bring in courses your department already has or licenses itself, set up under **Trainings → Standards**. See [Drafting aids](/web-app/trainings/drafting-aids/#starter-courses).
 
 Starters that fit your department's [operating profile](/web-app/help-setup/#operating-profile) are listed first with the badge **Suggested for your organization**.
 
@@ -166,8 +172,8 @@ Starters that fit your department's [operating profile](/web-app/help-setup/#ope
 
 Rosa Delgado, EMS lieutenant at Cedar Valley Fire & Rescue, holds *Manage Courses*.
 
-1. **Course library → Question banks → Create bank**: *Pediatric Assessment*, shared. Add 25 questions: single choice and true or false, plus two **Short answer (graded by hand)** with a model answer in **Explanation**.
-2. **Course library → New course**: **Title** *Pediatric Assessment Refresher*, **Course code** *EMS-PED-01*. The builder opens.
+1. **Manage Courses → Question banks → Create bank**: *Pediatric Assessment*, shared. Add 25 questions: single choice and true or false, plus two **Short answer (graded by hand)** with a model answer in **Explanation**.
+2. **Manage Courses → New course**: **Title** *Pediatric Assessment Refresher*, **Course code** *EMS-PED-01*. The builder opens.
 3. **Version settings**: **Hours credited** 2, **Training category** *EMS continuing education*, **CE provider** and **CE course number** from the county's CE office.
 4. **Add module** *Assessment triangle*. Add a **Reading** lesson and a **Video** lesson (YouTube link, **Watch at least (%)** 90).
 5. **Add module** *Test*. Add an **Assessment** lesson: bank *Pediatric Assessment*, 15 questions per attempt, **Pass mark** 80, **Attempts allowed** 2, **Hours between attempts** 24, **Show answers** *The key, once passed*.
@@ -178,7 +184,7 @@ Rosa Delgado, EMS lieutenant at Cedar Valley Fire & Rescue, holds *Manage Course
 ## Walkthrough: grade a written answer
 
 1. Priya Raman submits the test. Her two short answers show *Waiting for a grader*.
-2. Ben Adair (instructor, *Grade Assessments*) opens **Course library → Grading queue** (badge 2).
+2. Ben Adair (instructor, *Grade Assessments*) opens **Manage Courses → Grading queue** (badge 2).
 3. He reads her answer beside the **Model answer**, enters **Points awarded** 4 of 5 and a note, **Save grade**, and grades the second answer.
 4. Her attempt now has its final score; Priya sees it under **Result** with the grader's notes.
 
@@ -201,7 +207,7 @@ Rosa Delgado, EMS lieutenant at Cedar Valley Fire & Rescue, holds *Manage Course
 | **SAR** | A new-member course: navigation reading, radio video, a printable test for the field. |
 | **Industrial / HAZMAT** | Hazmat awareness from the starter outline, adapted to site procedures; major versions reassign the course when procedures change. |
 | **Law enforcement / security** | Post orders and use-of-force refreshers with attestation and time limits. |
-| **Business** | Onboarding courses copied from *Getting started with Resgrid*, assigned to every new hire through a [learning path](./paths-and-requirements.md). |
+| **Business** | Onboarding courses built from the *Getting started with Resgrid* starter template, assigned to every new hire through a [learning path](./paths-and-requirements.md). |
 
 ## Technical reference
 

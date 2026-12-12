@@ -305,6 +305,15 @@ A desk push opens its item (on a phone as its own screen, on a tablet picked bes
 
 The Dispatch app has **its own sound set**, so a dispatcher can tell it apart from the Responder or Unit app on the same device: the modern call, status, message and alert sounds in a distinct dispatch tone, plus five desk sounds: **work offered**, **work waiting too long**, **new message** in a conversation you hold, **break reminder** and **break over**. The other apps keep their sounds.
 
+### On duty and desk rosters {#on-duty-and-desk-rosters}
+
+With the [Shifts workspace](../web-app/shifts.md#shifts-workspace) on, the side menu has two more screens:
+
+- **On duty**: who is on duty now from every roster (shifts, unit crews and dispatchers), by group, and who starts later today.
+- **Desk rosters** (under Dispatcher Desk): who dispatches on each shift of a day, one day at a time (**Previous day**, **Today**, **Next day**), with *N of M dispatchers* and how many more are needed. Dispatchers **Sign up** and **Withdraw** on shifts that allow it; shift managers **Assign** and **Remove** dispatchers. A shift that has ended can no longer change. It is the same roster as a shift day's [Dispatchers on duty](../web-app/dispatcher-desk#on-a-shift-day) box.
+
+Both refresh by themselves when the roster changes and say so when the roster cannot be read, rather than showing an empty list.
+
 ### Additional Screens
 - **Calls list** — searchable paginated list of all calls
 - **Personnel list** — all department personnel with status information

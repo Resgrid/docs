@@ -15,7 +15,7 @@ A signature binds to the content, never to the live record. If the document chan
 - **Signing by link** (an e-mail or text message with a one-time code) comes with the paid add-on that owns the document — Business Operations, Readiness Pro or the LMS — and needs the department's [e-sign settings](./external.md#set-up-signing-by-link). Records inspections and custody transfers are signed in person only.
 :::
 
-**Where to find it:** there is no menu entry. Signatures are asked for on the page of the document that needs one, and what is waiting for you shows on your **Home** page (**Waiting for your signature**, **Waiting for your approval**) and on **My Training**. The signature pages share one set of tabs: **My signatures**, **Approvals**, **Verify a document**, and, for department admins, **E-sign settings**. You can bookmark `/User/Signatures/Mine`, `/User/Approvals/Index` and `/User/SealedDocuments/Verify`. Every signed-in member can open My signatures, Approvals and Verify a document; what each member may sign or request follows the rules of the module that owns the document.
+**Where to find it:** there is no menu entry. Signatures are asked for on the page of the document that needs one, and what is waiting for you shows on your **Home** page (**Waiting for your signature**, **Waiting for your approval**) and on **My Training**. The signature pages share one set of tabs: **My signatures**, **Approvals**, **Verify a document**, and, for department admins, **E-sign status**. You can bookmark `/User/Signatures/Mine`, `/User/Approvals/Index` and `/User/SealedDocuments/Verify`. Every signed-in member can open My signatures, Approvals and Verify a document; what each member may sign or request follows the rules of the module that owns the document.
 
 The e-Sign screens are available in all 10 Resgrid languages; the non-English text is a first machine-translated pass.
 
@@ -48,7 +48,16 @@ A use has a minimum level that a department can raise (for example, protocols ca
 | **Evidence custody** — transfer to an outside party | The lab, court or outside agency | L4, in person only | Records | [External signers](./external.md) |
 | **Work orders** — vendor acceptance of completed work | The vendor | L4 | Readiness Pro | [Work order signatures](/web-app/work-orders/signatures/) |
 | **Inventory** — equipment issue receipt | The member who received it (L2), or the recipient in person (L4) | L2 or L4 | Readiness Pro | [Work order signatures](/web-app/work-orders/signatures/) |
-| **Approval chains** — purchase requisitions, Incident Action Plans, invoices, Cal OES MARS packages, mutual-aid agreements | The chain's approvers | L2 | The module that owns the item | [Approval chains](./approval-chains.md) |
+| **Approval chains** — purchase requisitions, Incident Action Plans, invoices, Cal OES MARS packages, mutual-aid agreements, time off requests, payroll runs | The chain's approvers | L2 | The module that owns the item | [Approval chains](./approval-chains.md) |
+| **Records** — incident report and operational record approvals | The approver | L2 | Records | [Incident reports](/web-app/records/incident-reports/), [Quality review](/web-app/records/quality-review/) |
+| **Records** — Signature fields on a record | The record's owner or author, a department administrator, or the member amending it | L1 | Records | [Definitions](/web-app/records/definitions/) |
+| **Records** — issuing a permit | A prevention administrator | L2 | Records | [Permits](/web-app/records/permits/) |
+| **Records** — approving investigation findings | A case lead or reviewer other than the findings' author | L2 | Records | [Investigations](/web-app/records/investigations/) |
+| **Records** — disclosure release, when a release approver is named | The release approver | L2 | Records | [Legal holds and disclosures](/web-app/records/legal-holds-and-disclosures/) |
+| **Deployments** — accepting an order connector's source terms | A department administrator | L1 | Records and Business Operations | [Deployment finance](/web-app/business-ops/deployment-finance/) |
+| **Classes** — roster sign-off | The instructor or class manager | L2 | LMS | [Classes](/web-app/trainings/classes/) |
+| **Shifts** — trade approvals | The trade approver | L1 | Shifts (free) | [Shifts](/web-app/shifts/) |
+| **Dispatcher desk** — a dispatcher's own sign-off in the Dispatch app | The dispatcher | L1 | Dispatcher desk | [Dispatcher desk](/web-app/dispatcher-desk/) |
 
 ## The signature panel
 
@@ -188,7 +197,7 @@ If Harold is standing next to Marcus, Marcus can instead choose **Hand device to
 | Methods | `SignatureMethods`: Session, StepUp, Passkey, InPersonOnline, InPersonOffline, ExternalLink |
 | Meanings | `SignatureIntents`: Attest, Approve, Review, Witness, Verify, Evaluate, Certify, Accept |
 | Tables | `SignatureRecords` (M0341), `SealedDocuments` + `SealedDocumentInputs` (M0356), `SignatureRequests` + `SignatureRequestSigners` (M0357), `SignatureCaptures` and external columns (M0358), `ESignProviderAccounts` + `ESignWebhookEvents` (M0359), multi-signer step columns (M0371), approval chains (M0385), mutual-aid agreements (M0386); SQL Server and PostgreSQL |
-| Permissions | No e-Sign permission of its own: each document uses its module's rule (see each page). **E-sign settings** is for department admins. |
+| Permissions | No e-Sign permission of its own: each document uses its module's rule (see each page). **E-sign status** is for department admins. |
 | Department settings | None for e-Sign. Protocols' passkey requirement is **Protocol Library Settings** (setting 134). |
 | Workers | 90 **Signatures** (every 5 minutes: webhook hints, envelope reconcile, expiry, reminders, pending seals, re-timestamps); 97 **Approvals** (every 5 minutes) |
 | Workflow triggers | 218 `DocumentSealed`, 219 `DocumentSealingFailed`, 220 `SignatureRequested`, 221 `SignatureCompleted`, 222 `SignatureDeclined`, 223 `SignatureExpired`, 270 `SignatureStepAssigned`; approvals 236–239 — see [Workflows](/web-app/workflows/) |

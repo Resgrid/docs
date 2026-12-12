@@ -8,7 +8,7 @@ slug: /web-app/trainings/drafting-aids/
 
 With the **Enhanced AI** add-on, training authors can have AI draft quiz questions, course outlines, change summaries, whole draft trainings and courses, and flashcards **from your own content**: the training text you are writing, a published protocol, or an SOP document you upload. A person always reviews the draft. Nothing is assigned, published or shown to members until the author accepts it, edits it and sends it through the normal approval.
 
-The [LMS add-on](/web-app/trainings/lms/) adds course drafts, course flashcards and *Ask this course* on top. The LMS also has a library of **starter courses** that need no AI at all.
+The [LMS add-on](/web-app/trainings/lms/) adds course drafts, course flashcards and *Ask this course* on top. The LMS also has a few short **starter templates** that need no AI at all. The LMS includes no course library or training content: drafts, starters and imports are how your department fills it with its own courses.
 
 <AcademyVideo id="21-ai" />
 
@@ -17,10 +17,10 @@ The [LMS add-on](/web-app/trainings/lms/) adds course drafts, course flashcards 
 | Aid | Where | Needs |
 |---|---|---|
 | **Drafting aids** panel: **Draft quiz questions**, **Draft course outline** | Training editor (**Trainings → Manage Trainings → New** or edit) | Enhanced AI with knowledge answers (`Ai.Knowledge`); Create Training |
-| **Drafting aids** panel: quiz questions, course outline, **Draft change summary** | Course builder (**Trainings → Course library →** a course draft) | Enhanced AI with knowledge answers and the LMS add-on; Manage Courses or the course's edit right |
+| **Drafting aids** panel: quiz questions, course outline, **Draft change summary** | Course builder (**Trainings → Manage Courses →** a course draft) | Enhanced AI with knowledge answers and the LMS add-on; Manage Courses or the course's edit right |
 | **Draft a training** from a protocol | A protocol's page (**Protocols →** a protocol → **Draft a training**) | Enhanced AI with knowledge answers; author or approve protocols, and Create Training. No LMS needed. |
-| **Starter courses** | **Trainings → Course library → Starter courses** | The LMS add-on and Manage Courses. No AI. |
-| **Draft with AI** (a whole course) | **Trainings → Course library → Draft with AI** | Enhanced AI with knowledge answers, the LMS add-on and Manage Courses |
+| **Starter templates** | **Trainings → Manage Courses → Starter templates** | The LMS add-on and Manage Courses. No AI. |
+| **Draft with AI** (a whole course) | **Trainings → Manage Courses → Draft with AI** | Enhanced AI with knowledge answers, the LMS add-on and Manage Courses |
 | Course **Flashcards** | A course's page → **Flashcards** | Enhanced AI with knowledge answers, the LMS add-on and the course's edit right |
 | **Practice cards** and **Ask this course** for learners | The course player | Enhanced AI with knowledge answers and the LMS add-on |
 
@@ -59,9 +59,9 @@ In the **course builder** the same panel adds **Draft change summary**, which fi
 
 ![Drafting a training from a protocol (no AI model set up on this installation)](/img/web-app/lms/lms-protocol-draft-training.png)
 
-## Starter courses
+## Starter templates {#starter-courses}
 
-Starter courses are courses written by Resgrid to start from. *Copy one into your department as a draft, adapt it, and publish it through your normal approval.* They are free to use and adapt and carry no accreditation (*Starters are Resgrid's own plain-language text: no standard's text and no accreditation. Your copy keeps its attribution.*).
+Starter templates are short templates written by Resgrid: an outline, a few brief lessons and check questions that your department copies as a draft and fills with its own procedures. They are not finished training courses, and together they are not a course library. They are free to use and adapt and carry no accreditation (*Starters are Resgrid's own plain-language text: no standard's text and no accreditation. Your copy keeps its attribution.*).
 
 | Starter | What it covers |
 |---|---|
@@ -70,17 +70,26 @@ Starter courses are courses written by Resgrid to start from. *Copy one into you
 | **Hazardous materials awareness (outline)** | An outline to fill with your procedures: recognize, isolate and deny entry, notify, protect yourself. |
 | **Driver and emergency vehicle operation basics** | Vehicle inspection, emergency driving, intersections and backing with a spotter. Pair it with a practical session. |
 
-1. Open **Trainings → Course library → Starter courses**. Starters suggested for your organization type come first (**Suggested for your organization**). Each card shows its modules, lessons, hours and revision.
-2. Select **Copy as a draft**. *Starter course copied as a draft: 6 lessons and 9 questions. Adapt it, then submit it for approval.*
+1. Open **Trainings → Manage Courses → Starter templates**. Starters suggested for your organization type come first (**Suggested for your organization**). Each card shows its modules, short lessons and check questions.
+2. Select **Copy as a draft**. A message says how many lessons and questions were copied into the draft.
 3. The copy opens in the course builder. Replace the generic text with your own procedures, then submit it for approval. See [Courses](/web-app/trainings/courses).
 
-The **Partner content** cards (*Accredited continuing education stays with the partner who holds the accreditation. Resgrid launches it and records the completion.*) point to partner CE over LTI 1.3 and partner SCORM or cmi5 packages. Register those under [Content standards](/web-app/trainings/standards).
+### Courses you already have
 
-![Starter courses](/img/web-app/lms/lms-studio-starters.png)
+Below the starters, **Courses you already have** (*Resgrid provides no partner or accredited course content. Courses your department already has from another learning system, or licenses directly from a content provider, are imported and played here; any accreditation stays with that provider, and Resgrid records the completion.*) shows two cards, each with a **Set up under Standards** button:
+
+| Card | For | **Set up under Standards** opens |
+|---|---|---|
+| **Courses from your own content provider (LTI 1.3)** | Continuing-education or e-learning courses your department licenses directly from a provider, registered as an LTI 1.3 tool and launched from a lesson, with the score reported to the transcript. | **Trainings → Standards → LTI tools** |
+| **Course packages you already have (SCORM / cmi5)** | Packages exported from another learning system or bought from a provider, uploaded as SCORM 1.2/2004 or cmi5 and played in a sandboxed player. | **Trainings → Standards → Content packages** |
+
+Resgrid provides and sells no partner or accredited content. Any licence for a provider's courses is between your department and that provider. The buttons show for members with *Manage Courses* while the add-on is active. See [Content standards](/web-app/trainings/standards).
+
+![Starter templates and Courses you already have](/img/web-app/lms/lms-studio-starters.png)
 
 ## Draft a course with AI
 
-1. Open **Trainings → Course library → Draft with AI**. *Turn a published protocol or an SOP document into a draft course. Every lesson cites its source; nothing is published.*
+1. Open **Trainings → Manage Courses → Draft with AI**. *Turn a published protocol or an SOP document into a draft course. Every lesson cites its source; nothing is published.*
 2. Under **Draft from** choose:
    - **A published protocol**, then the **Protocol**. *The version in force is used. Protocols marked "no AI" and licensed content are not listed.*
    - **An SOP document (PDF, DOCX or TXT)**, then the file. *Up to 10 MB. Only the text is read; the file is not kept.* A scanned PDF with no text layer cannot be used.
@@ -134,7 +143,7 @@ Both need Enhanced AI with knowledge answers and an active LMS add-on, and neith
 | **Search and rescue** | Upload the team's navigation SOP (DOCX) and get a draft course with a five-question check. |
 | **Industrial / HAZMAT** | Copy the *Hazardous materials awareness (outline)* starter and fill it with the site's procedures; flashcards for the response checklist. |
 | **Law enforcement / security** | Draft quiz questions for policy trainings in the training editor; no LMS needed. |
-| **EU / ADP departments** | Departments using Advanced Data Protection keep all content local, so the aids stay off; starter courses still work. |
+| **EU / ADP departments** | Departments using Advanced Data Protection keep all content local, so the aids stay off; starter templates still work. |
 
 ## Technical reference
 

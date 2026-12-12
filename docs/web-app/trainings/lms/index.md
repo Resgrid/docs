@@ -8,13 +8,15 @@ slug: /web-app/trainings/lms/
 
 The free [Training](/web-app/trainings/) module is enough to *run* training: write a training, add a quiz, assign it, let members take it on the web or in the apps, and keep one transcript that feeds certifications. The **LMS add-on** builds on top of it for departments that need to *manage training at scale and prove compliance*: multi-lesson courses with question banks and hosted video, learning paths and requirements that can enforce certifications, the compliance matrix and formal reports, class sessions, skill sheets and task books, external learners, e-learning standards (SCORM, cmi5, xAPI, LTI) and AI course drafting with Enhanced AI.
 
+The LMS add-on is the software only: it includes no course library and no training content, and no partner or accredited content. Your department builds its courses in the course builder or imports courses it already has: SCORM 1.2/2004 and cmi5 packages, and LTI 1.3 tools from a provider it licenses directly (see [Content standards](/web-app/trainings/standards)). The only content from Resgrid is the free [Resgrid Academy](/web-app/trainings/academy/), on using Resgrid, and a few short [starter templates](/web-app/trainings/drafting-aids/#starter-courses) to fill with your own procedures.
+
 The add-on never replaces Training. Existing trainings keep working and can be used as lessons inside courses, nothing is migrated when you buy it, and nothing is deleted when it ends. The [Resgrid Academy](/web-app/trainings/academy/) runs on the same course player and is free for every department, with or without the add-on.
 
 The LMS is being rolled out. It appears for a department once Resgrid switches on the `Training.Lms` rollout flag for it. Until then the LMS pages are hidden and only the free Training module and the Academy show.
 
 The LMS screens, notices and e-mails are available in the 10 product languages. The non-English text is a first machine-translated pass.
 
-**Where to find it:** **Left menu → Trainings** (or the name your department gave the module). The LMS adds sections to the strip under the page title: **Course library** and **Standards** (for course managers and graders), **Requirements**, **Programs**, **Classes** and **Skills**, and **External learners** (for those who manage training). Members see their courses under **Courses** and the Academy under **Academy**. The add-on is bought under **Subscription and Billing → LMS**, and seats are switched on the **Personnel** pages.
+**Where to find it:** **Left menu → Trainings** (or the name your department gave the module). The LMS adds sections to the strip under the page title: **Manage Courses** and **Standards** (for course managers and graders), **Requirements**, **Programs**, **Classes** and **Skills**, and **External learners** (for those who manage training). Members see their courses under **Courses** and the Academy under **Academy**. The add-on is bought under **Subscription and Billing → LMS**, and seats are switched on the **Personnel** pages.
 
 ![The Trainings section strip with the LMS sections](/img/web-app/lms/lms-training-sections.png)
 
@@ -22,7 +24,7 @@ The LMS screens, notices and e-mails are available in the 10 product languages. 
 
 | Area | Free Training | With the LMS add-on |
 |---|---|---|
-| Content | Single-page trainings with text, attachments and video links | Multi-module [courses](/web-app/trainings/courses) whose lessons are reading, video, documents, protocol versions, SCORM or cmi5 packages, LTI tools, assessments and course evaluations; versions with approval; [starter courses](/web-app/trainings/drafting-aids/#starter-courses) |
+| Content | Single-page trainings with text, attachments and video links | Multi-module [courses](/web-app/trainings/courses) whose lessons are reading, video, documents, protocol versions, SCORM or cmi5 packages, LTI tools, assessments and course evaluations; versions with approval; [starter templates](/web-app/trainings/drafting-aids/#starter-courses). No course content is included: you build your own courses or import ones you already have. |
 | Video | YouTube, Vimeo and links | Hosted video uploads with captions, 100 GB included per department; group viewing with per-member QR attendance |
 | Assessments | Quiz with a pass mark, retakes and attempt history | Question banks, a grading queue for free-text answers, item analysis |
 | Assignment | Users, groups, roles, due dates, extensions, exemptions, leave, one simple repeat | [Learning paths and requirements](/web-app/trainings/paths-and-requirements), role onboarding, at-risk and overdue notices, training-backed certification enforcement, the compliance matrix |
@@ -62,7 +64,7 @@ Cedar Valley has 62 members. The training officer, Dana Whitlock, wants courses 
 1. The managing member opens **Subscription and Billing → LMS**, enters **2** packs (50 seats), checks the preview *2 packs (50 seats): $158 a month.* and selects **Buy LMS**. See [LMS packs](/web-app/trainings/lms/packs/).
 2. Dana opens **Personnel**, picks the group **Station 1** in the **LMS seats** panel and selects **Enable group**, then does the same for **Station 2**. See [LMS seats](/web-app/trainings/lms/seats/).
 3. Under **Department → Security**, Dana gives **Manage Courses** to the instructor role (Ben Adair) and **Grade Assessments** to Rosa Delgado, the EMS lieutenant. See [Permissions](#permissions).
-4. Dana opens **Trainings → Course library → Starter courses**, copies *Incident safety basics* as a draft, adapts it and submits it for approval. See [Starter courses](/web-app/trainings/drafting-aids/#starter-courses) and [Courses](/web-app/trainings/courses).
+4. Dana opens **Trainings → Manage Courses → Starter templates**, copies *Incident safety basics* as a draft, fills it with Cedar Valley's own procedures and submits it for approval. See [Starter templates](/web-app/trainings/drafting-aids/#starter-courses) and [Courses](/web-app/trainings/courses).
 5. Under **Trainings → Academy**, Dana assigns the **Member / Responder** role path to the new probationary firefighter, Sam Kowalczyk. See [Resgrid Academy](/web-app/trainings/academy/).
 6. Under **Trainings → Requirements**, Dana adds an annual SCBA refresher requirement for the firefighter role. See [Paths and requirements](/web-app/trainings/paths-and-requirements).
 7. **Trainings → Records → Settings** now shows **LMS packs and seats**: 2 packs, *48 of 50 seats in use* and next month's price.
@@ -73,7 +75,7 @@ Set these under **Department → Security** (see [Security & Permissions](/web-a
 
 | Permission (label on the Security page) | Id | With no saved rule | What it allows in the LMS |
 |---|---|---|---|
-| **Manage Courses** | 132 | Department admins only | Build courses and question banks, upload course video, submit and publish course versions (approval is signed with an identity check), assign courses and see results. Also the Standards pages, starter courses and AI course drafts. |
+| **Manage Courses** | 132 | Department admins only | Build courses and question banks, upload course video, submit and publish course versions (approval is signed with an identity check), assign courses and see results. Also the Standards pages, starter templates and AI course drafts. |
 | **Grade Assessments** | 133 | Department admins only | The grading queue for free-text answers, attempt answers and item analysis. Nobody grades their own attempt. |
 | **Who can Assign Trainings and see Reports** (Assign Training) | 126 | Follows **Who can Create Trainings** | Assign Academy lessons and role paths. Together with Manage Courses, it also lets a member run classes and manage external learners. |
 | **Record Training Completions** | 135 | Department admins only | Record that members completed a training or course they took together. See [Recording completions](/web-app/trainings/recording-completions). |
@@ -88,8 +90,8 @@ Set these under **Department → Security** (see [Security & Permissions](/web-a
 |---|---|---|---|---|
 | My courses, course player | **Trainings → Courses** | `/User/Courses/My`, `/User/Courses/Play/{id}` | Department courses: yes (see lapse rules); Academy lessons: no | [Courses](/web-app/trainings/courses) |
 | Resgrid Academy | **Trainings → Academy** | `/User/Courses/Academy`, `/User/Courses/AcademyPath/{path}` | No | [Resgrid Academy](/web-app/trainings/academy/) |
-| Course library, builder, banks, grading, item analysis, video storage, group viewing | **Trainings → Course library** | `/User/Courses/Library`, `/User/Courses/Grading` | Yes | [Courses](/web-app/trainings/courses) |
-| Starter courses, Draft with AI, flashcards | **Course library → Starter courses / Draft with AI** | `/User/LmsStudio/Starters`, `/User/LmsStudio/Draft`, `/User/LmsStudio/Flashcards/{courseId}` | Yes (drafts and flashcards also need Enhanced AI) | [Drafting aids](/web-app/trainings/drafting-aids/) |
+| Manage Courses, builder, banks, grading, item analysis, video storage, group viewing | **Trainings → Manage Courses** | `/User/Courses/Library`, `/User/Courses/Grading` | Yes | [Courses](/web-app/trainings/courses) |
+| Starter templates, Courses you already have, Draft with AI, flashcards | **Manage Courses → Starter templates / Draft with AI** | `/User/LmsStudio/Starters`, `/User/LmsStudio/Draft`, `/User/LmsStudio/Flashcards/{courseId}` | Yes (drafts and flashcards also need Enhanced AI) | [Drafting aids](/web-app/trainings/drafting-aids/) |
 | Content packages, LTI tools, xAPI | **Trainings → Standards** | `/User/LmsStandards/Index`, `/Tools`, `/Xapi` | Yes | [Content standards](/web-app/trainings/standards) |
 | Requirements, compliance matrix, learning paths, recommendations, enforcement | **Trainings → Requirements** | `/User/LmsRequirements/Index`, `/Compliance`, `/Paths`, `/Recommendations`, `/Enforcement` | Yes | [Paths and requirements](/web-app/trainings/paths-and-requirements) |
 | Overview, annual plans, competencies, training requests, reports, certification cycles, certification requirements, settings | **Trainings → Programs** | `/User/LmsPrograms/Index`, `/Plans`, `/Frameworks`, `/Requests`, `/Reports`, `/Cycles`, `/CertificationRequirements`, `/Settings` | Yes | [Programs and plans](/web-app/trainings/programs-and-plans), [Certifications from training](/web-app/trainings/certifications-from-training) |
@@ -128,7 +130,7 @@ The billing page and **Trainings → Records → Settings** show *The LMS add-on
 9. **Issued certificates keep verifying.** The public verify page and QR code of every certificate issued while the add-on was active keep working.
 10. **The Academy and free Training are not affected.**
 
-![The course library after the add-on ended](/img/web-app/lms/lms-lapsed-notice.png)
+![Manage Courses after the add-on ended](/img/web-app/lms/lms-lapsed-notice.png)
 
 ### Coming back
 
@@ -173,11 +175,11 @@ External learners have no Resgrid account and get e-mail only: their account e-m
 
 | Organization | How they use the LMS |
 |---|---|
-| **Volunteer fire department** (25 members) | One pack. Academy role paths for new members, two adapted starter courses, an annual refresher requirement. Dispatch volunteers who only take Academy lessons need no seat, but one pack covers everyone anyway. |
+| **Volunteer fire department** (25 members) | One pack. Academy role paths for new members, two starter templates filled with its own procedures, an annual refresher requirement. Dispatch volunteers who only take Academy lessons need no seat, but one pack covers everyone anyway. |
 | **Career fire / EMS** | Packs for every operational member; requirements with training-backed enforcement for EMT and driver certifications; ISO FSRS and NCCP reports; class sessions with QR sign-in for drills; skill sheets signed off by evaluators. |
-| **Regional training center or county academy** | Classes and courses opened to external learners from partner departments through the learner portal; public CPR classes with fees invoiced through Business Ops; partner CE launched over LTI. |
+| **Regional training center or county academy** | Classes and courses opened to external learners from partner departments through the learner portal; public CPR classes with fees invoiced through Business Ops; CE courses the center licenses from its own provider, launched over LTI. |
 | **Search and rescue** | Task books for field positions, skill sheets for rope and navigation, external learners for mutual-aid partners who join joint exercises. |
-| **Industrial / HAZMAT response team** | Requirements tied to OSHA-style annual refreshers, a SCORM package bought from a content provider, compliance matrix exported for audits. |
+| **Industrial / HAZMAT response team** | Requirements tied to OSHA-style annual refreshers, a SCORM package the team bought from its own content provider, compliance matrix exported for audits. |
 | **Security / facilities** | A small number of packs for the response team; onboarding requirements per role; contractors trained as external learners without becoming members. |
 | **EU departments** | Billed in EUR through Paddle. External learners see a privacy page that names your department as responsible for their data and can download or delete their data at any time. |
 

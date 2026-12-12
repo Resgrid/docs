@@ -124,6 +124,9 @@ Aggregated summary of call statistics:
 - **Show priority counts**: Breakdown by call priority
 - **Max priorities to show**: Limit how many priority levels appear
 
+#### Shift Roster Widget
+Shows the shifts on now and the next shift: who is on each, how many are on duty, the open slots and the roles still needed, in the department's time zone. It refreshes when the roster changes. Available only while the department's [Shifts workspace](../web-app/shifts.md#shifts-workspace) is on.
+
 ### Widget Configuration Screen
 Each widget has a dedicated configuration tab accessible from the Configure screen:
 - **Visible columns** toggles for table-based widgets

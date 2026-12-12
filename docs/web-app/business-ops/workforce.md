@@ -54,6 +54,10 @@ The Labor & Costing home shows three panels — **Employer**, **Field costing** 
 
 **Labor & Costing → Compensation** (from a worker's page or the *Compensation* tab): **employee profiles**, **role defaults** and a **department default**. Estimates use the employee profile, then the role default, then the department default; the payroll system's approved cost always wins.
 
+:::tip Workforce Pro time and pay
+If your department also has [Workforce Pro time and pay](../workforce-pro/time-and-pay.md), set member rates there, on **Time and Pay → Members**. Business Ops costs with the same rates and with the hours of every locked timecard, so nothing is entered twice, and this page shows a notice with a link to **Members**. The compensation profiles here are for departments that cost their work and bids without Workforce Pro, and for role and department defaults.
+:::
+
 ![Compensation profile](/img/web-app/workforce/compensation-profile.png)
 
 | Panel | Fields |

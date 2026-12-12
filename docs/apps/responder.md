@@ -89,8 +89,12 @@ Resgrid Responder is a cross-platform application designed for **individual firs
 ### Calendar & Shifts
 - View **department calendar events** with daily and upcoming views
 - **RSVP** to calendar events (sign up or cancel attendance)
-- View **shift schedules** and today's shifts
+- View **shift schedules** and today's shifts, by **Month** or, with the [Shifts workspace](../web-app/shifts.md#shifts-workspace) on, by **Week**: each date lists its shift days (with tours that continue from the day before), staffing, open needs and who is on the roster
+- Dates and times follow the department's time zone, not the phone's, and weeks start on your locale's first day. Calendar marks differ by shape as well as color: a check for your days, a ring for open days, a dot for full days
 - **Sign up for shift days**
+- **Day board** (shift supervisors, Shifts workspace on): **Open day board** on a shift day to add, move and remove members, choosing **This day only** or **From this day on**. Labor rule findings show and a reason is asked for when a rule needs one. Read-only when the day has passed, when you cannot change it, or when you are offline. See [Board](../web-app/shifts.md#board)
+- A shift push (a change to a day you work, or a reminder) opens that shift day
+- Shift screens refresh by themselves when the roster changes. Offline, they show the last roster read and when it was read. On a tablet the calendar shows the month beside the chosen day
 
 ### Contacts, Notes & Protocols
 - **Contact directory** with detail views and notes per contact
@@ -138,6 +142,7 @@ With the [Workforce Pro add-on](../web-app/workforce-pro/index.md) and its featu
 - **Tasks**: **My tasks** with the same four lanes as the web (assigned to me, my roles, groups and units, created by me, Record work). Claim, start, block, complete (with a photo from the camera or library), comment and create tasks work offline and are sent when the device reconnects. Task managers with a seat can create tasks for others, and see the **Board** on tablets. A task whose category asks for a signature is completed on the web. See [Tasks](../web-app/workforce-pro/tasks.md#omni).
 - **My reviews**: the review lanes with their counts; checklist runs open on the run sheet with **Acknowledge**, **Approve** and **Return** (online only), and clean runs can be acknowledged together. The submitter starts a correction run from the sheet. See [Supervisor review](../web-app/workforce-pro/supervisor-review.md#omni).
 - **Shift logs**: **My crew's log** with the activity counts, the open tasks carried over and the entries. **Add entry** works offline; signing, acknowledging the handover and finalizing need a connection. See [Shift logs](../web-app/workforce-pro/shift-logs.md#omni).
+- **Bids**: **My bid rounds** with your place and whether it is your turn. On your turn, pick vacation days (the calendar shows places left and full days) or one of the offered shifts, relief groups or positions, or **Finish my turn**. A push tells you when your turn starts and opens the round. Picking needs a connection; a pick retried after a dropped connection is recorded once. Running rounds and the seniority list are on the web. See [Bids and seniority](../web-app/workforce-pro/shift-bids.md#bidding).
 
 Everything stays readable after the add-on lapses; nothing can be changed.
 

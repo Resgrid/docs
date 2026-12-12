@@ -36,7 +36,7 @@ Some visibility permissions have a **Group only** option that restricts what a m
 | Who can create trainings | Dept admins | Training module authoring. |
 | Who can add documents / create calendar entries / create notes | Everyone | Content creation in those modules. |
 | Who can add log entries / delete log entries | Everyone / Dept admins | Legacy Logs module (until Records activation). |
-| Who can create shifts | Dept admins | Shift creation and editing. |
+| Who can create shifts | Dept admins | Shift creation and editing. **Everyone** lets members create sign-up shifts only; editing, staffing and approvals stay with admins, the chosen roles and group admins. |
 | Who can view personal info | Everyone | Email addresses, phone numbers and other PII of other members. |
 | Who can see the location of personnel / units | Everyone | Map markers and app locations; use *Group only* to limit to the viewer's group. |
 | Who can send messages | Everyone | In-system mail. |
@@ -91,6 +91,72 @@ Id 131 is not used.
 |---|---|
 | [e-Sign](/web-app/signatures/) | Asking for a signature follows your right to the item being signed (a time report, a bid, a skill evaluation …). Each signer signs their own step. The e-signature provider connection, approval chains and mutual aid agreements are department admins only; approvers are the members or roles named on a chain step, and anyone can set a delegate for their own approvals. |
 | [Wellness and exposure tracking](workforce-pro/wellness.md) | Roles chosen in **Wellness settings** (wellness officer, designated officer). Department admins manage the settings but cannot read the logs unless they hold one of those roles. Changes also need the [Workforce Pro add-on](workforce-pro/index.md), and a record about a member can be changed only while that member holds a seat. Department admins switch [Workforce Pro seats](workforce-pro/seats.md). |
+
+### Public conditions and people counts {#public-conditions}
+
+| Permission | Default | Controls |
+|---|---|---|
+| **Update public conditions** (140) | Department + group admins, **Group only** on | Set each location's level (flag), hazards and public note on the [Public Conditions page](public-conditions.md) and publish its notices. With **Group only**, group admins and role holders update their own station's location only and publish notices for it; without it they update every location and publish notices for the whole page. *Everyone* is offered (for example every lifeguard may set their own tower's flag with **Group only** on). The page's settings, locations and link stay with department admins. |
+| **Record people counts** (141) | Department + group admins, **Group only** on | Enter head counts (the people in an area now) on the [People Counts page](people-counts.md). With **Group only**, group admins and role holders count their own station's or venue's areas only; without it they count every area. *Everyone* is offered (for example every usher counts their own hall with **Group only** on). Areas, capacities and API keys stay with department admins; counting systems send counts with an [API key](#api-keys) instead. |
+
+### Time off {#time-off}
+
+[Shifts time off](time-off.md) is decided by each member's policy approvers (department admins, the admins of the member's group where the policy allows, and the policy's approver roles) or by the department's approval chain. This permission is for deciding outside them.
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Approve time off** (142) | Dept admins | Approve or deny any member's time off even when the policy's approvers or the approval chain would decide it (each such decision is marked *Outside chain* and audited as *Time Off Decided Outside Chain*), record time off for a member (a sick call), cancel approved time off before it starts and end it early. Holders see the type, reason and documents of the requests they may decide, and are told when a request waits past the policy's escalation time. Levels: *Department Admins*, *Department and Group Admins*, *Department Admins and Select Roles* or *Department, Group Admins and Select Roles*; *Everyone* is not offered. With **Group only**, a holder decides only for members of their own group. Read at every decision, so a change applies at once. Time-off types, policies and blackout dates stay with department admins. |
+
+### Trade ledger {#trade-ledger}
+
+Every member sees their own [trade ledger](shifts.md#trade-ledger). The trade rules stay with department admins.
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Manage trade ledger** (146) | Department + group admins, **Group only** on | See every member's trade balances and open hours, forgive hours on a member's behalf, record and reverse adjustments. With **Group only**, a holder sees and acts for members of their own group only. Audited as *Shift Trade Ledger Adjusted*. |
+
+### Shift roster sharing {#shift-roster-sharing}
+
+Every member can make a calendar link for their own shifts. Sharing the roster beyond that needs this permission. See [Sharing the roster](shifts.md#sharing-the-roster).
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Share shift rosters** (152) | Dept admins | Make, replace and turn off department calendar feeds, live roster links and station displays. With **Group only**, a holder shares only their own group and the groups they administer. *Everyone* is never offered. Audited as *Shift Calendar Feed Token Changed*, *Roster Share Link Created*, *Roster Share Link Revoked* and *Station Display Changed*. |
+
+### Activity points {#activity-points}
+
+[Activity points](shift-packs.md#activity-points) for volunteer service credit. Members read their own points when the program allows it.
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Manage activity points** (154) | Dept admins | Set up the points program, sync credits, add manual credits, decide correction requests, and read every member's points and the annual service-credit report. *Everyone* is never offered. Audited as *Activity Points Program Changed*, *Activity Points Manual Credit* and *Activity Points Correction Decided*. |
+
+### Time and pay {#time-and-pay}
+
+[Workforce Pro time and pay](workforce-pro/time-and-pay.md). Each permission also needs the acting member's own Workforce Pro seat. Everyone is never offered.
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Manage pay setup** (143) | Dept admins | Pay codes, pay calendars, pay and compliance rule sets, leave banks and accrual rules, payroll export profiles, and each member's pay setup and rate (the rates Business Ops also costs with). Rates and payroll employee IDs are protected data. Audited as *Workforce Pay Setup Changed* and *Workforce Member Pay Changed*. |
+| **Approve timecards** (144) | Department + group admins, **Group only** on | Approve or return submitted timecards, add and change lines, correct time clock punches, override a compliance finding with a reason, adjust leave balances. Never one's own card unless a department admin. Audited as *Workforce Timecard Decided*, *Workforce Time Punch Corrected* and *Workforce Accrual Adjusted*. |
+| **Lock and export payroll** (145) | Dept admins | Lock a pay period's approved timecards, reopen a locked card that was not exported, create and download payroll export batches. Audited as *Workforce Timecard Decided* and *Workforce Payroll Exported*. |
+
+### Labor analytics {#labor-analytics}
+
+[Workforce Pro labor analytics](workforce-pro/labor-analytics.md). Estimated costs (hours × base rate × pay-code multiplier, never pay) are shown only to holders of this permission and of **Manage pay setup**; **Lock and export payroll** holders read the views in hours for the whole department, and **Approve timecards** holders in hours for the groups they approve. Changes also need the acting member's own Workforce Pro seat. *Everyone* is never offered.
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **View labor analytics** (155) | Dept admins | Read every labor analytics view with estimated costs (overtime and its forecast, budgets, estimated leave liability, forecasts, equalization, funding), enter budgets and funding sources, tag hours to sources, keep shared reports and export. Budget amounts are protected data. Audited as *Labor Budget Changed*, *Labor Funding Source Changed*, *Labor Funding Tags Changed*, *Labor Saved Report Changed* and *Labor Report Exported*. |
+
+### Bids and seniority {#shift-bids}
+
+[Workforce Pro bids and seniority](workforce-pro/shift-bids.md). Each action also needs the acting member's own Workforce Pro seat. *Everyone* is never offered, and there is no group lock. Members bid in the rounds they are part of without the permission or a seat.
+
+| Permission (id) | Default | Controls |
+|---|---|---|
+| **Manage bids and seniority** (153) | Dept admins | Edit the seniority list (dates, ranks, list numbers), the ranks and their order, and the tie-breaks; set up, open, pause, resume, close and cancel bid rounds; skip a bidder, extend a turn, finish a turn or record a pick for a bidder, and void a pick. Levels: *Department Admins*, *Department and Group Admins*, *Department Admins and Select Roles* or *Department, Group Admins and Select Roles*. Audited as *Workforce Seniority Changed*, *Workforce Bid Round Changed*, *Workforce Bid Round Opened*, *Workforce Bid Round Closed* and *Workforce Bid Pick Overridden*. |
+| **Manage callback lists** (156) | Dept admins | Create, edit, archive and restore the [Hiring Assistant](workforce-pro/hiring-assistant.md) ranking lists; set tiers and exemptions, move members, reset a list and correct a charge (never one of the holder's own); read every list's ranking, charges, replays and metrics. Forced hire also needs it, together with *Manage vacancies* on the vacancy. Levels: *Department Admins*, *Department and Group Admins*, *Department Admins and Select Roles* or *Department, Group Admins and Select Roles*; no group lock (lists are department-wide). Audited as *Callback List Changed*, *Callback List Reset*, *Callback Charge Corrected*, *Forced Hire Assigned* and *Callback Order Overridden*. |
 
 ### Inventory, checklists, work orders
 
@@ -214,7 +280,7 @@ How an integration uses a key, the endpoints each scope opens and the error code
 | Department | Recommended permission changes |
 |---|---|
 | **Volunteer fire** | Create calls → *Admins + Officers*; Delete calls → Dept admins; View personal info → Everyone (members need each other's numbers); 2FA for admins. |
-| **Career fire / EMS** | Create/close calls → *Admins + Dispatcher role*; View personal info → *Admins + Officers*; personnel locations *Group only*; MFA for all; session timeout 720. |
+| **Career fire / EMS** | Create/close calls → *Admins + Dispatcher role*; View personal info → *Admins + Officers*; personnel locations *Group only*; MFA for all; session timeout 720; Approve time off → *Admins + Battalion Chief role* (captains decide their own crew's time off as group admins). |
 | **SAR / CERT** | Create calls → Team leaders; Add documents → Everyone; View unit locations → Everyone. |
 | **Emergency management** | Create calls → EOC manager + Operations role; Manage workflows → IT role; data classification CUI; IP ranges for the EOC network if desired. |
 | **Security company** | View users / units → *Group only* (clients must not see each other); View contacts → *Admins + Site leads*; SSO with the corporate IdP; Require SSO. |

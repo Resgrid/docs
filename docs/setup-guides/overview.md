@@ -21,6 +21,7 @@ Nothing in Resgrid is locked to one kind of organization. The organization type 
 | County / city emergency management, EOC | [Emergency management](emergency-management) | Calls as activations, groups per section/ESF, records (EOC pack, ICS forms), weather alerts, links, resource orders |
 | Incident management team, wildland / all-hazards | [Incident management team](incident-management-team) | Command definitions, records (ICS 201–225, OF/SF forms), deployments, IC app |
 | CERT / community response / auxiliary | [CERT & community response](cert-community-response) | Personnel, calendar, trainings, messages, records (CERT pack), simple dispatch |
+| Beach, open-water, waterfront or pool lifeguard agency | [Lifeguard & aquatic safety](lifeguard-and-aquatic-safety) | Towers as units, beaches as station groups, dispatch, custom statuses (tower), shifts and rosters, records (lifeguard pack, USLA statistics), weather alerts, certifications (aquatic), checklists |
 | Private security, campus / healthcare security, facilities | [Security & facilities](security-and-facilities) | Calls by client site, custom statuses, patrol routes, indoor maps, records (patrol log / incident report), checklists |
 | Industrial fire brigade, plant emergency response team | [Industrial emergency response](industrial-emergency-response) | Dispatch, units, hazmat protocols, checklists, work orders with safety holds, inventory (serialized), records (industrial pack), indoor maps |
 | Delivery, courier, field service, bus / transit operator | [Delivery, transit & field service](delivery-transit-field-service) | Units as vehicles, routes, calls as jobs, records (delivery run / route EOD), hardware GPS tracking |
@@ -28,6 +29,8 @@ Nothing in Resgrid is locked to one kind of organization. The organization type 
 | Wildland fire contractor, private fire protection, private ambulance / event medical, rescue or safety contractor | [Contract services provider](contract-services-provider) | Certifications, rate schedules, contracts, bids → deployments, daily time reports, contractor billing, invoicing, online payments, field costing |
 
 Running a **dispatcher desk** (dispatchers on shifts, or on their phones, taking pending calls, texts and phone calls in the Dispatch app)? [Dispatcher Desk Walkthroughs](dispatcher-desk-scenarios) covers eight kinds of organization step by step.
+
+Filling open seats or calling off-duty members back? [Callbacks and Emergency Recall](callbacks-and-emergency-recall) sets up callback offers and emergency recalls step by step: permissions, the delivery policy, members' verified numbers, a test callback and a recall drill.
 
 ## The order that works for everyone
 

@@ -128,7 +128,7 @@ From a published checklist choose **Schedules → New schedule**.
 | **Local times** | Up to eight `HH:mm` times per day, comma separated. A skipped clock time (DST) moves forward; a repeated time occurs once. |
 | **Days for weekly checks** | Which weekdays a weekly check opens. |
 | **Day of month / Starting month** | For monthly or rarer checks. Short months use their last day; the starting month anchors quarterly, six-monthly and annual checks. |
-| **Workshift for checks each shift** | For *Each shift* checks, uses the recorded start of a [Workshift](workshifts). Otherwise the local times apply daily. |
+| **Workshift for checks each shift** | For *Each shift* checks, uses the recorded start of a [static shift (workshift)](shifts#static-shifts). Otherwise the local times apply daily. |
 | **Completion window (minutes)** | How long the crew has once a check opens. After the window closes the check counts as **Missed**. |
 | **Assigned to** | *Automatic routing* sends the check to whoever holds the target (the unit's crew, the station's members, the person). Or pick a specific **Person**, **Personnel role**, **Group or station** or **Unit crew**. |
 | **Start / End date, Paused, Enabled** | Control the life of the schedule. Pausing cancels unstarted checks. |

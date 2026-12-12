@@ -130,7 +130,7 @@ An agency **release** does not mean the resource has returned home. Setting a li
 | **Credential kind / Header name / Credential** | Encrypted at rest and never shown again. Leave the credential blank to keep the stored one. |
 | **Read authority granted** | Write authority is not granted in this release. Nothing is ever written back. |
 | **Poll interval (minutes) / Requests per hour** | Request limits. |
-| **Source terms** | **Acknowledge the source's terms** before the connector can be enabled. |
+| **Source terms** | **Acknowledge the source's terms** before the connector can be enabled. A department administrator accepts them by signing the panel on the connector at [level 1](/web-app/signatures/) (signed-in session); the signature covers the connector, its provider, the feed root and the terms reference, and pointing the connector at another feed root needs a new acceptance. |
 | **Inbound push endpoint / Inbound token** | For sources that push. The token is shown once; **Issue a new inbound token** replaces it. |
 
 Every read lands as a new snapshot. **Reconciliation** lists where the source and your record disagree (for example, *Source released the order, but a fill is not yet returned* or *Request exists in the source but not locally*). A coordinator decides what to do; nothing is applied automatically. **Read feed now** polls on demand, and the **Run log** shows each poll's outcome and counts. Deleting a connector keeps the orders it imported and their snapshots. Feed fixtures were built from published IROC, CIFFC and EMAC documentation, not from live integrations, so verify the feed against your ordering system.
@@ -163,7 +163,7 @@ Each report takes the department's next time report number: a plain count shown 
 |---|---|
 | **Header** | Incident, resource order, request, cost code and point of hire, copied from the deployment. Two flags feed the billing policy: **No clear 8** (overtime carries into the next shift) and **Unsafe conditions stand-down**. |
 | **Time entries** | Subject (person, unit or equipment), **entry type** (*Deployment*, *Standby*, *Travel*), start and end (incident-local), paid and unpaid break minutes, km, notes. A subject cannot appear twice on the same report, and only one report exists per day. |
-| **Signatures** | **Sign as contractor**, and the **customer signer name**: the agency representative who signed the paper DTR. |
+| **Signatures** | The contractor signs the report with an e-signature in the signature panel (a fresh second-factor check). The customer signs in person on this device, by link where the add-on allows it, or, when they signed the paper DTR, a member records their name under **Signed on paper** with their own attestation. See [External signatures](/web-app/signatures/external#signed-on-paper). Names typed before this change still show. |
 | **Expenses** | Expenses attached to this day. |
 | **Actions** | **Save**; **Save and submit** (entries lock once approved); **Approve** (needs *Approve time reports*); **Void** with a reason (kept for the record, dropped from billing); **PDF**; **File PDF on deployment** (stores the PDF under Files). |
 

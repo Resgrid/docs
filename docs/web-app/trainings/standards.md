@@ -11,7 +11,9 @@ Departments often buy e-learning from content providers (continuing-education co
 - **LTI 1.3 tools**: register a provider's tool, then add an LTI lesson that opens the provider's course in a new window and, with score passback, completes when the provider reports the result.
 - **xAPI**: send your members' course and lesson results to your own Learning Record Store (LRS).
 
-Content standards are part of the [LMS add-on](/web-app/trainings/lms/).
+The packages and LTI tools are your department's own: exported from another learning system it used, or licensed directly from a provider it chooses. Resgrid supplies no packages, no LTI content and no partner or accredited courses. Any licence, and any accreditation, stays between your department and that provider; Resgrid plays the content and records the completion.
+
+Content standards are part of the [LMS add-on](/web-app/trainings/lms/). **Import a course** on **Trainings → Manage Courses**, and the **Set up under Standards** buttons under **Courses you already have** on the [starter templates](/web-app/trainings/drafting-aids/#starter-courses) page, open these pages.
 
 **Where to find it:** **Trainings → Standards**, with three tabs: **Content packages**, **LTI tools** and **xAPI**. The section shows for course managers and graders; the pages are for department admins and members with **Manage Courses** (132). Changes need an active LMS add-on; without it the pages show *Content standards are part of the LMS add-on. Activate it to upload packages, register LTI tools and send xAPI statements.* After a lapse everything stays visible and lessons already assigned keep playing, but packages, tools and xAPI settings cannot be changed. The pages are hidden while the `Training.Lms` rollout flag is off.
 
@@ -43,7 +45,7 @@ Packages are stored in the LMS media store. If your Resgrid server has none conf
 
 ### Use the package in a course
 
-1. Open the course under **Trainings → Course library** and edit its draft version.
+1. Open the course under **Trainings → Manage Courses** and edit its draft version.
 2. Under **Add a lesson:** choose **SCORM package** or **cmi5 package**.
 3. Pick the **Content package**. *The lesson completes when the package reports it (SCORM status or the cmi5 moveOn rule); the member cannot mark it complete.*
 4. Save the lesson, then submit and publish the version as usual (see [Courses](/web-app/trainings/courses)).
@@ -65,7 +67,7 @@ An LTI provider gives you its tool's endpoints; you give the provider Resgrid's 
 
    | Field | What to enter |
    |---|---|
-   | **Name** | How the tool is shown to authors and members, e.g. *Partner CE (cardiac)*. |
+   | **Name** | How the tool is shown to authors and members, e.g. *Cardiac CE*. |
    | **Login initiation URL** | The tool's OIDC login initiation endpoint (https). |
    | **Launch (target link) URL** | The tool's launch endpoint (https). |
    | **Tool key set URL** | The tool's JWKS URL, used to verify its score passback requests. |
@@ -101,7 +103,7 @@ The first tool you save creates the department's signing key (RS256). **Rotate s
 3. Set the **Pass mark (%)**. With score passback the lesson completes at the pass mark (0 = when the tool reports it finished); otherwise when the tool is opened.
 4. Save, submit and publish.
 
-The member sees *This lesson is provided by Partner CE (cardiac) and opens in a new window.* and selects **Open the course**. With passback: *Your result comes back from the provider when you finish; refresh this page to see it.* The launch is checked like any lesson (add-on, lapse rules, lesson order) and its login hint is single-use and valid for 5 minutes.
+The member sees *This lesson is provided by Cardiac CE and opens in a new window.* and selects **Open the course**. With passback: *Your result comes back from the provider when you finish; refresh this page to see it.* The launch is checked like any lesson (add-on, lapse rules, lesson order) and its login hint is single-use and valid for 5 minutes.
 
 ## Send xAPI statements to your LRS
 
@@ -121,7 +123,7 @@ The same pseudonymous member ID is used at every LTI tool and LRS (the LTI subje
 
 | Organization | How they use the standards |
 |---|---|
-| **EMS agency** | Registers its CE provider's LTI 1.3 tool; a cardiac course lesson completes with the passed-back score and the hours land on the transcript. |
+| **EMS agency** | Registers the LTI 1.3 tool of a CE provider it licenses directly; a cardiac course lesson completes with the passed-back score and the hours land on the transcript. |
 | **Fire department** | Uploads a SCORM 2004 HAZMAT refresher bought from a vendor and adds a Resgrid assessment lesson for the CE credit. |
 | **Industrial / HAZMAT team** | Moves its existing SCORM 1.2 safety modules out of a corporate LMS and sends results to the company LRS over xAPI. |
 | **Law enforcement / security** | Plays a vendor's cmi5 de-escalation module; supervisors read results in the course report. |

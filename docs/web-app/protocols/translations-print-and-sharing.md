@@ -94,12 +94,13 @@ The address is `/public/protocols/` followed by a long random code; `/embed` aft
 
 ## Template library
 
-**Templates** holds starter sets written by Resgrid. Clone them as drafts in your language, adapt them, then review and publish them as your own. Sets suited to your organization type are shown first under *Suggested for your organization*.
+**Templates** holds starter sets written by Resgrid, plus the NASEMSO National Model EMS Clinical Guidelines. Clone them as drafts, adapt them, then review and publish them as your own. Resgrid's sets come in your language. Sets suited to your organization type are shown first under *Suggested for your organization*.
 
 | Set | Protocols | Licence |
 |---|---|---|
 | **Fire suppression SOG starter set** | Mayday, personnel accountability, rapid intervention crew, two in two out, emergency traffic and evacuation, rehabilitation | CC BY 4.0 |
 | **EMS clinical guideline structure (no clinical text)** | Section structure for universal patient care, cardiac arrest, respiratory distress, suspected stroke, trauma triage and destination | CC0 1.0 |
+| **NASEMSO National Model EMS Clinical Guidelines v3.0** | All 70 guidelines of the March 2022 edition, as published and in English only: universal care, cardiovascular, general medical, resuscitation, pediatric, OB/GYN, respiratory, trauma, toxins and environmental | NASEMSO terms (see below) |
 | **Search and rescue starter set** | Missing person intake, search urgency, initial response to a lost person, team check-in and check-out | CC BY 4.0 |
 | **Industrial hazard procedures starter set** | Chemical release and shelter in place, confined space rescue standby, lockout/tagout during an emergency, hot work fire watch | CC BY 4.0 |
 | **Law enforcement policy starter set** | Use-of-force policy acknowledgment, duty to intervene and report, evidence handling and chain of custody | CC BY 4.0 |
@@ -113,6 +114,16 @@ The address is `/public/protocols/` followed by a long random code; `/embed` aft
 4. Open each draft, adapt it to your department, then submit it for review.
 
 *Templates are starting points. Check every one against your own policies, law, staffing and medical direction before you publish it. The EMS set has no clinical text: your medical director writes it.*
+
+### NASEMSO clinical guidelines
+
+The **NASEMSO National Model EMS Clinical Guidelines v3.0** set holds the guidelines of the National Association of State EMS Officials (NASEMSO) Medical Directors Council, March 2022 edition. NASEMSO invites system medical directors and other leaders to harvest the content and adopt it in whole or in part. NASEMSO has not reviewed or endorsed the Resgrid copy.
+
+- **As published.** The text, doses and tables are the source's own, word for word. Each guideline opens with a warning that gives the source, the federal funding disclaimer and the dose notice, and it closes with its page range and revision date in the source document.
+- **Doses are static text.** Nothing calculates a dose. Confirm every medication, dose and step with your medical director and your state or local scope of practice before you publish a guideline.
+- **English only.** The set is never machine-translated, whatever your language. Translate it yourself with [content translations](#translations) after your medical director approves the wording.
+- **Not included.** The guidelines' references, the document's appendices, the pain scales owned by others (Adult Nonverbal Pain Scale, Wong-Baker FACES®, FLACC, FPS-R) and the external hemorrhage control graphic. A caution in the guideline points to the source document.
+- **Sharing.** A department can't contribute the set to the [community exchange](./community-exchange.md) under the NASEMSO terms, because the exchange only offers Creative Commons licences.
 
 ![Template library with the starter sets suggested for a fire and EMS department first](/img/web-app/protocols/protocol-templates.png)
 

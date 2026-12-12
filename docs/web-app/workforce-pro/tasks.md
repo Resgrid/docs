@@ -167,7 +167,7 @@ Notices follow each member's [notification settings](../notifications.md) (push,
 | **Times of day** | 24-hour times, comma separated (`08:00, 17:00`). Not used for Every shift. |
 | **Days of the week** | For Weekly. None ticked means every day. |
 | **Day of the month**, **Month** | For monthly and rarer schedules. |
-| **Shift** | For Every shift: a [static shift](../workshifts.md) or a [shift](../shifts.md). A task opens when each day of that shift starts. |
+| **Shift** | For Every shift: a [static shift](../shifts.md#static-shifts) or a [shift](../shifts.md). A task opens when each day of that shift starts. |
 | **Time zone**, **Starts on**, **Ends on** | When the schedule runs. |
 | **Due after (minutes)** | How long after each occurrence starts the task is due (up to 30 days). |
 

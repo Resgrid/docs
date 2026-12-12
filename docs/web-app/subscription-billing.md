@@ -107,7 +107,7 @@ When the add-on lapses nothing is deleted: every Business Ops page stays readabl
 
 ![The LMS add-on page from Subscription and Billing](/img/web-app/lms/lms-billing-subscription-card.png)
 
-**Subscription and Billing → LMS** (*Courses, formal training reports and verifiable certificates*) opens the billing page of the [LMS add-on](/web-app/trainings/lms/): courses with question banks and hosted video, requirements and the compliance matrix, programs, classes, skills, external learners, SCORM / cmi5 / LTI / xAPI and the formal training reports. The free Training module and the [Resgrid Academy](/web-app/trainings/academy/) need no add-on.
+**Subscription and Billing → LMS** (*Build or import your own courses, with formal training reports and verifiable certificates*) opens the billing page of the [LMS add-on](/web-app/trainings/lms/): the course builder with question banks and hosted video, requirements and the compliance matrix, programs, classes, skills, external learners, SCORM / cmi5 / LTI / xAPI and the formal training reports. The LMS is the software only: no course content is included, and your department builds its own courses or imports ones it already has. The free Training module and the [Resgrid Academy](/web-app/trainings/academy/) need no add-on.
 
 - It is sold in **packs of 25 seats**, billed **monthly**, with graduated prices: packs 1–4 at **US$79 / €99**, packs 5–20 at **US$49 / €59**, packs 21 and up at **US$29 / €35** per pack per month. Each pack is billed at its own tier's price. There is no trial and no annual term.
 - It needs a **paid Resgrid plan**. Cancelling the plan also cancels paid add-ons.

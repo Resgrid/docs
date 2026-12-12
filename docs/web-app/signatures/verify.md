@@ -10,7 +10,7 @@ Documents that leave Resgrid — a training certificate, a protocol PDF, a signe
 
 Sealing is part of the modules that produce the documents and costs nothing extra. It must be set up by the operator of the installation; until it is, documents are recorded as **sealing pending** and are sealed later.
 
-**Where to find it:** **Verify a document** is a tab of the signature pages (`/User/SealedDocuments/Verify`) and is open to every signed-in member. Sealed PDFs are downloaded from the document's own page (**Sealed PDF**, **PDF**, **Download the sealed document**). Department admins see the installation's sealing status under **E-sign settings**.
+**Where to find it:** **Verify a document** is a tab of the signature pages (`/User/SealedDocuments/Verify`) and is open to every signed-in member. Sealed PDFs are downloaded from the document's own page (**Sealed PDF**, **PDF**, **Download the sealed document**). Department admins see the installation's sealing status under **E-sign status**.
 
 ## What Resgrid seals
 
@@ -70,7 +70,7 @@ Other messages: *The document carries no signatures.*, *The validation service d
 
 <!-- SHOT: /img/web-app/signatures/esign-verify-result.png | Verify a document result: issued by Resgrid for this department, one valid PAdES-BASELINE-LT signature with its timestamp | /User/SealedDocuments/Verify (after uploading) | Cedar Valley Fire & Rescue; uploaded the sealed training certificate of Priya Raman for "EMT Refresher 2026"; result TOTAL_PASSED, timestamped -->
 
-Outside parties — a court, an auditor, another agency — do not need a Resgrid login: they can open the sealed PDF in any PDF reader and check its signature and timestamp there. Whether a reader shows a green check depends on whether the installation's certificate is on that reader's trust list; if not, the reader shows the signature's validity as unknown, but still detects a changed file. (Where the LMS add-on is enabled, course certificates can also carry a verification code with its own public page — see [Trainings](/web-app/trainings/).)
+Outside parties — a court, an auditor, another agency — do not need a Resgrid login: they can open the sealed PDF in any PDF reader and check its signature and timestamp there. Whether a reader shows a green check depends on whether the installation's certificate is on that reader's trust list; if not, the reader shows the signature's validity as unknown, but still detects a changed file. Resgrid's hosted service seals with a certificate from Resgrid's own certificate authority, which PDF readers do not trust out of the box, so Adobe Reader shows the seal's signer as not verified until the reader trusts that certificate. The public page **Trust Resgrid document seals** (`/verify/seal` on the site's web address, no login) shows the site's seal certificate with its SHA-256 fingerprint, offers it for download and lists the Acrobat steps to trust it; a note with a link to it sits next to the **Sealed PDF** button of a signature panel and of a request's **Details**, the approval's **Download the sealed document** link and the upload form of **Verify a document**. (Where the LMS add-on is enabled, course certificates can also carry a verification code with its own public page — see [Trainings](/web-app/trainings/).)
 
 ## What a seal proves — and what it does not
 
@@ -84,7 +84,7 @@ Outside parties — a court, an auditor, another agency — do not need a Resgri
 
 ## Self-hosted configuration
 
-Sealing needs four parts, all blank by default. **E-sign settings** shows each as *Yes* or *No*: **Sealing service (EU DSS)**, **Timestamp authority**, **Signing certificate**, **Sealed document storage**. With any one missing, nothing is sealed and documents wait as *sealing pending*.
+Sealing needs four parts, all blank by default. **E-sign status** shows each as *Yes* or *No*: **Sealing service (EU DSS)**, **Timestamp authority**, **Signing certificate**, **Sealed document storage**. With any one missing, nothing is sealed and documents wait as *sealing pending*.
 
 | Setting (`RESGRID__SealingConfig__…`) | Default | Meaning |
 |---|---|---|
@@ -92,12 +92,22 @@ Sealing needs four parts, all blank by default. **E-sign settings** shows each a
 | `SidecarApiKey` | blank | Optional key sent as `X-Resgrid-Sealing-Key` to a proxy in front of the sidecar. |
 | `SidecarTimeoutSeconds` | 60 | Timeout for sealing and validation calls. |
 | `TsaUrl` | blank | The RFC 3161 timestamp authority. The sidecar takes its timestamp source from its own configuration — set the same TSA there; Resgrid requires this field and refuses any sealed result without a timestamp. |
-| `CertificateSource` | blank | `pkcs12` (a .p12/.pfx file: development and self-hosting) or `remote` (an HSM or CA remote signer integration). Blank = nothing is sealed. |
+| `CertificateSource` | blank | `pkcs12` (a .p12/.pfx file: Resgrid's hosted service, development and self-hosting) or `remote` (a remote signing service that speaks the Cloud Signature Consortium API v2.0, set with the `Csc…` settings below). Blank = nothing is sealed. |
 | `Pkcs12Path` / `Pkcs12Base64` / `Pkcs12Password` | blank | For `pkcs12`: the file path, or the file as base64 (for a Kubernetes secret), and its password. The file holds the key, the certificate and its chain. |
+| `CscBaseUrl` | blank | For `remote`: the CSC API v2 base address including its version path, for example `https://rssp.example.com/csc/v2`. Resgrid calls `credentials/info`, `credentials/authorize` and `signatures/signHash` under it. Blank = the remote signer is not configured and nothing is sealed. |
+| `CscCredentialId` | blank | For `remote`: the `credentialID` of the seal key and certificate at the service. Its certificate chain is read once when the container starts; restart after the service renews the certificate. |
+| `CscClientId` / `CscClientSecret` | blank | For `remote`: OAuth 2.0 client credentials. Resgrid requests an access token with the client-credentials grant and reuses it until it expires. |
+| `CscTokenUrl` | blank | For `remote`: the token endpoint. Blank = `(CscBaseUrl)/oauth2/token`. |
+| `CscTokenScope` | blank | For `remote`: an optional OAuth 2.0 scope for the token request (for example `service`). |
+| `CscBearerToken` | blank | For `remote`: a long-lived access token issued by the service, used instead of the client credentials when `CscClientId` is blank. |
+| `CscCredentialPin` | blank | For `remote`: the credential's PIN, sent to `credentials/authorize` when the credential needs explicit authorization. A credential that needs a one-time password or a person's interactive OAuth approval cannot seal unattended; Resgrid refuses it and documents stay *sealing pending*. |
+| `CscTimeoutSeconds` | 30 | For `remote`: timeout of each call to the service. |
 | `S3Endpoint`, `S3AccessKey`, `S3SecretKey` | blank | An S3-compatible store (for example the bundled RustFS). Blank = no store: sealing stays pending, because a sealed file must be kept to be served again. |
 | `S3Bucket` | `resgrid-sealed` | A bucket of its own, so its retention is independent of imports, search and map packs. |
 | `S3Region`, `S3UseSsl`, `S3ForcePathStyle` | `us-east-1`, true, true | Store connection options. |
 | `S3Prefix` | `sealed` | Objects are stored under `sealed/(department id)/(subject kind)/(id)-(hash prefix).pdf`. |
+
+Resgrid's hosted service uses `pkcs12` with a seal certificate issued by Resgrid's own certificate authority, one per region. With `remote`, Resgrid sends the service only the SHA-256 hash of each document's signed data and gets a fresh authorization (SAD) for every seal; the PIN, client secret and bearer token are secrets, so set them from a secret store rather than a plain configuration file. If the service refuses, times out or returns a signature that does not match its certificate, the document stays *sealing pending* and worker 90 retries; Resgrid never falls back to another key.
 
 Use a document-signing certificate your recipients' PDF readers trust if outside parties must see a green check; a self-issued certificate still seals and still detects changes. Restart the web and worker containers after changing configuration. Signing by link is configured separately — see [External signers](./external.md#self-hosted-configuration) — and [Features and upgrades](/self-hosted/features-and-upgrades/) for optional components in general.
 
@@ -118,12 +128,12 @@ Use a document-signing certificate your recipients' PDF readers trust if outside
 | Item | Value |
 |---|---|
 | Pages | `SealedDocumentsController` (Areas/User): `GET Verify`, `POST Verify` (PDF up to 25 MB), `GET Download/{id}` (department admins, the member who produced it, or — for protocol versions — the version's readers), `GET ProtocolVersion?protocolId=&versionId=`; `SignaturesController.SealedPdf/{id}` (members who may act on the request's document). Responses carry `X-Resgrid-Seal: sealed` or `pending`. |
-| Public route | None for sealed documents (Verify a document needs sign-in). LMS certificate codes: `/verify/certificate/(code)` (`CertificateVerifyController`, LMS). |
+| Public route | None for sealed documents (Verify a document needs sign-in). The seal trust page: `/verify/seal` and the seal certificate (public part, DER) at `/verify/seal/certificate` (`SealCertificateController`). LMS certificate codes: `/verify/certificate/(code)` (`CertificateVerifyController`, LMS). |
 | Tables | `SealedDocuments`, `SealedDocumentInputs` (M0356) |
 | Statuses | `SealedDocumentStatuses`: Pending, Sealed, Failed, StoredAsIs; roles: Sealed, ProviderCompleted, ProviderAuditCertificate, SealedExternalPdf |
 | Levels | `PadesLevels`: BaselineT, BaselineLT, BaselineLTA (`SealingPolicy.LevelFor`: LTA above 10 years' retention; LT for long-term subjects or any retention) |
 | Policy | `SealingPolicy`: 40 attempts, backoff 2^n minutes capped at 12 hours, 25 MB input limit, re-timestamp every 2 years |
-| Services | `IDocumentSealingService` (`SealHtmlAsync`, `SealPdfAsync`, `VerifyAsync`, `GetAvailability`), EU DSS sidecar client, signing key provider |
+| Services | `IDocumentSealingService` (`SealHtmlAsync`, `SealPdfAsync`, `VerifyAsync`, `GetAvailability`), EU DSS sidecar client, signing key provider (PKCS#12, or `CscRemoteHashSigner` for the CSC API v2 `remote` source) |
 | Config | `SealingConfig` (above) |
 | Worker | 90 **Signatures**: pending seals with backoff, B-LTA re-timestamps |
 | Workflow triggers | 218 `DocumentSealed`, 219 `DocumentSealingFailed` (not raised for Records documents and disclosures, which have their own events) |

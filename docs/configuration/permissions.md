@@ -61,7 +61,7 @@ When **Department Admins and Select Roles** is selected, you can specify which p
 | Create Calendar Entry    | Everyone      | Who can create calendar events                                  |
 | Create Note              | Everyone      | Who can create department notes                                 |
 | Create Log               | Everyone      | Who can create log entries                                      |
-| Create Shift             | Dept Admins   | Who can create and manage shifts                                |
+| Create Shift             | Dept Admins   | Who can create and manage shifts. **Everyone** lets members create sign-up shifts only; managing shifts comes from admins, the chosen roles or group admins |
 | Create Message           | Everyone      | Who can send internal messages                                  |
 
 ### Inventory
@@ -95,6 +95,21 @@ When **Department Admins and Select Roles** is selected, you can specify which p
 | Manage Record Imports (73)    | Dept Admins (fixed) | Reserved for importing third-party incident history into Records; not used by the current release |
 
 Both are fixed to department administrators and the managing user: they do not appear in the permissions list and cannot be granted to other members or roles.
+
+### Shifts
+
+| Permission | Default (no saved rule) | Description |
+| ---------- | ----------------------- | ----------- |
+| Approve time off (142) | Dept Admins | Who can decide any member's [time off](../web-app/time-off.md), record time off for a member and cancel approved time off. With **Group only**, for members of their own group |
+| Manage trade ledger (146) | Dept and Group Admins, group only | Who can see every member's [trade ledger](../web-app/shifts.md#trade-ledger), record adjustments and forgive hours on a member's behalf |
+| Manage rotations (147) | Dept Admins | Who can build [rotation patterns](../web-app/shifts.md#rotations), apply a shift's rotation, record day exceptions and relief days, set a shift's positions and set role coverage. With **Group only**, for shifts that include their own group, and not patterns or role coverage. Members always see crews and a day's seats |
+| Manage labor rules (148) | Dept Admins | Who can add, change, activate and retire [labor and rest rule sets](../web-app/shifts.md#labor-rules) and record or withdraw a member's working-time opt-out. Rule sets are department-wide, so there is no group lock |
+| Override labor rules (149) | Dept Admins | Who can go ahead with a sign-up, assignment, trade or vacancy fill that a **Block** [labor rule](../web-app/shifts.md#labor-rules) refuses, giving a reason that is recorded and audited. Rules that only need a reason do not need it. With **Group only**, for members of their own group |
+| Manage vacancies (150) | Dept and Group Admins, group only | Who can open, cancel and fill [vacancies](../web-app/shifts.md#callbacks), start and stop callbacks and change the callback delivery policy. With **Group only**, for their own group's vacancies |
+| Start recall (151) | Dept Admins | Who can start and close an [emergency recall](../web-app/shifts.md#emergency-recall) or a deployment availability poll |
+| Share shift rosters (152) | Dept Admins | Who can make [department calendar feeds, live roster links and station displays](../web-app/shifts.md#sharing-the-roster) of the shift roster, and replace or turn them off. *Everyone* is never offered. With **Group only**, a holder shares only their own group and the groups they administer, and must pick them. Every member can still make a calendar link for their own shifts |
+| Manage bids and seniority (153) | Dept Admins | Who can edit the [seniority list](../web-app/workforce-pro/shift-bids.md#seniority-list), ranks and tie-breaks, and set up and run [bid rounds](../web-app/workforce-pro/shift-bids.md#rounds): open, pause, close or cancel them, skip a bidder, extend a turn, pick for a bidder and void a pick. Also needs the acting member's own Workforce Pro seat. *Everyone* is never offered. Members bid in the rounds they are part of without it |
+| Manage callback lists (156) | Dept Admins | Who can create and edit the [Hiring Assistant](../web-app/workforce-pro/hiring-assistant.md) ranking lists, set tiers and exemptions, move members, reset a list, correct a charge (never their own) and read every list's ranking, charges, replays and metrics. Forced hire needs it together with *Manage vacancies*. Also needs the acting member's own Workforce Pro seat to change anything. *Everyone* is never offered. Every member sees their own place under My lists without it |
 
 ## Lock to Group
 

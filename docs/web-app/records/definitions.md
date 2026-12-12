@@ -47,6 +47,7 @@ Every pack is available to every department, whatever [organization type](../dep
 | **Industrial Operations and Process Safety Pack** | Operator / Control-Room Shift Handover · Incident / Near Miss | Industrial |
 | **Exercise, Drill and AAR/IP Pack** | After-Action Report / Improvement Plan (links to Work Orders, Checklists, training) | Exercise |
 | **Mutual Aid and Deployment Pack** | Deployment (External Order) | Mutual aid |
+| **Lifeguard and Aquatic Safety Pack** | Daily Tower / Beach Activity Log (conditions, flags, hourly attendance counts, USLA activity counts) · Water Rescue Report · Lifeguard Medical Aid · Lost / Found Person · Boat Rescue / Vessel Assist · Drowning / Fatal or Near-Fatal Incident | Lifeguard |
 | **Incident Support (ICS Logistics, Finance and Administration)** | ICS 202, 203, 204, 205, 205A, 206, 207, 208, 209, 210, 211, 213, 213RR, 214, 215, 215A, 217A, 218, 219, 220, 221, 225, 260; OF-286, OF-288, OF-294, OF-296, OF-297, OF-315; SF-261; Incident Action Plan package; ICS Canada variants | Incident support / Incident business |
 
 Records of the **Deployment (External Order)** type are created and changed only from [Business Ops → Deployments](../business-ops/deployment-finance#external-orders); opening *new* or *edit* for one in Records sends you there, and opening one shows its read-only [deployment report](deployments).
@@ -79,6 +80,7 @@ Templates marked **Preview** are usable but still being validated with departmen
 The schema is a JSON document of **sections**, each holding **fields** with a key, label, type and optional rules. The **Fields** table below the editor reflects the last saved draft.
 
 | Field types | ShortText, LongText, Number, Boolean, Date, DateTime, Select, MultiSelect, Person, Unit, Contact, Address, Coordinates, Attachment, Signature, Reference |
+| Signature fields | A Signature field in a section that does not repeat shows a **Sign** panel on the record's details page: the record's owner or author, a department administrator, or a member amending it signs at [level 1](../signatures/) (signed-in session). The signature is bound to the record's current revision (or its draft) and checksum, so a later revision shows as *Content changed*. Signing does not change the record |
 |---|---|
 | Section kinds | Plain sections and **repeating** row groups (checkpoints, involved persons, violations …) with a row limit |
 | Rules | *Show when*, *Require when*, value ranges, restricted classification per field |
@@ -106,6 +108,7 @@ The schema is a JSON document of **sections**, each holding **fields** with a ke
 | **Security company** | Security Patrol Log (Quick entry, prefix PAT, sequence per site) and Security Incident Report (Review required, restricted involved-persons rows). |
 | **Delivery / transit / field service** | Delivery Run Report, Bus/Route End-of-Day, Job/Service Completion; permitted subjects *contact* and *unit*. |
 | **Industrial** | Shift Handover (Quick entry, one per unit per shift) and Incident / Near Miss (Approval preset, HSE role as approver). |
+| **Lifeguard agency** | Daily Tower / Beach Activity Log (Quick entry, one per tower per day) as the tally for the [USLA annual statistics](../../setup-guides/lifeguard-and-aquatic-safety#usla-annual-statistics); Water Rescue Report and Lifeguard Medical Aid (Review required, victim and patient details restricted or protected); Lost / Found Person; Boat Rescue; Drowning (Approval preset). |
 
 ## Technical reference
 

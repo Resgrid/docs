@@ -103,7 +103,7 @@ The report shows:
 - **Shift Days** — every shift day in the period with its time, hours, people and staffing; approved days show who approved them, when, and how the approved staffing differs from the shift (*+added / -left off*). **Open** jumps to the day on Shift Staffing.
 - **Detail by Person** — each person's shift days with the group or unit they filled. A shift that crosses the start or end of the period counts only the part inside it (marked \*).
 
-**Download CSV** gives the detail rows (ID, name, group, shift, type, group/unit, start, end, hours, staffing) for a spreadsheet or payroll import. The report and the CSV only list members the signed-in user may see.
+**Download CSV** gives the detail rows (ID, name, group, shift, type, group/unit, start, end, hours, staffing) for a spreadsheet or payroll import. The report and the CSV only list members the signed-in user may see. **Download Excel** gives the same rows as a workbook, with a **Worked for** column naming the scheduled member on a traded day.
 
 ![On-Shift Hours report](/img/web-app/reports/on-shift-hours.png)
 
@@ -229,6 +229,14 @@ Real-time snapshot of active calls and assigned resources:
 ### ERT management report {#ert-management-report}
 
 **Readiness Pro.** A one-page summary for an industrial emergency response team over the last 30 days: readiness checks due, done and missed; open and overdue work orders and preventive maintenance on time; impairments started, restored and open, impaired systems, impairments needing a measure, fire watches, rounds recorded and missed; and equipment service due soon, overdue and failed. It carries **counts only** — no names, targets or narratives — so it can be emailed: subscribe to report type *ERT management report* under **Profile → Reporting**, or download it from **Readiness → Fire protection**. A dash means the figure is not available to you or the module is not turned on.
+
+### USLA annual statistics {#usla-annual-statistics}
+
+**Records, lifeguard agencies.** The annual statistics in the categories of the United States Lifesaving Association, summed from the finalized *Daily Tower / Beach Activity Logs* of the [Lifeguard and Aquatic Safety pack](records/definitions.md), with a check against the individual rescue, medical aid, lost person, boat rescue and drowning reports. Open it from **Records → Saved reports → USLA annual statistics**, or subscribe to report type *USLA annual statistics* under **Profile → Reporting**: a delivery in January covers the year just ended, any other month the current year to date. Counts only. See [Lifeguard & aquatic safety](../setup-guides/lifeguard-and-aquatic-safety#usla-annual-statistics).
+
+### Beach attendance and activity {#beach-attendance-and-activity}
+
+**Records, lifeguard agencies.** Attendance, rescues and preventive actions from the same daily logs for any period up to two years (by default the season): per beach, by day, week or month, by hour of day and day of the week (from the hourly attendance counts), by flag flown and hazard noted, with rates per 100,000 attendance, plus the water rescue reports broken down by cause, activity and conditions, the time from call to water on the reports linked to a call, and the same dates a year earlier side by side. Open it from **Records → Saved reports → Beach attendance and activity**; CSV and PDF with *Export records*. Counts only. See [Reports & exports](records/reports-and-exports.md#beach-attendance-and-activity).
 
 ## Report Parameters
 
