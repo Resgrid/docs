@@ -42,7 +42,7 @@ The list is grouped:
 
 | Group | Types |
 |---|---|
-| Fire and rescue | Volunteer Fire · Career Fire · Combination Fire · Wildland Fire · Search and Rescue · HAZMAT |
+| Fire and rescue | Volunteer Fire · Career Fire · Combination Fire · Wildland Fire · Search and Rescue · HAZMAT · Lifeguard and Aquatic Safety |
 | EMS and health care | EMS · Private Ambulance and Interfacility Transport · Hospital and Health System · Community Paramedicine and Mobile Integrated Health · Crisis and Mental Health Response |
 | Emergency management and community response | Emergency Management · Public Safety · CERT · Disaster Response · Relief Organization · Multi-Discipline Response |
 | Security and events | Security · Event and Venue Operations |
@@ -58,6 +58,8 @@ A department whose type came from an older sign-up list keeps it; the page shows
 
 Automatically reset everyone's **staffing** (e.g. to *Available*) or **status** (e.g. to *Standing By*) at a time of day on chosen weekdays — typical for volunteer departments where people forget to clear *Unavailable*.
 
+To set staffing when each member's shift starts and ends instead, use [Staffing Automation](/web-app/shifts/#set-staffing-from-the-schedule). Running both can undo the shift changes.
+
 ### Department address and map centre
 
 The department's own address (a station or district office) is used to locate the district and as a fallback map centre. **Default map centre GPS coordinates** pin where every map opens; leave blank to derive it from the address.
@@ -70,7 +72,7 @@ The department's own address (a station or district office) is used to locate th
 
 ## Module settings
 
-`/User/Department/ModuleSettings` — switch modules on or off for the whole department: Messaging, Mapping, Shifts, Logs / Records, Reports, Documents, Calendar, Notes, Training, Inventory, **Checklists**, **Maintenance** (work orders), **Business Operations** (invoicing, contractor billing, Cal OES MARS, workforce — the pages also need the [Business Ops add-on](business-ops/overview)). Switching a module off hides it from the menu and the apps; data is kept.
+`/User/Department/ModuleSettings` — switch modules on or off for the whole department: Messaging, Mapping, Shifts, Logs / Records, Reports, Documents, Calendar, Notes, Training, Inventory, **Checklists**, **Maintenance** (work orders), **Business Ops** (invoicing, contractor billing, Cal OES MARS, Labor & Costing — the pages also need the [Business Ops add-on](business-ops/overview)). Switching a module off hides it from the menu and the apps; data is kept.
 
 ![Module settings](/img/web-app/department/module-settings.png)
 
@@ -80,7 +82,7 @@ The department's own address (a station or district office) is used to locate th
 
 | Section | Names |
 |---|---|
-| **Modules** | Calls, Personnel, Units, Contacts, Mapping, Shifts, Records, Logs, Reports, Documents, Calendar, Notes, Trainings, Inventory, Readiness, Work Orders, Checklists, Workforce & Business. Shown in the navigation, as the title of the module's main page and in the apps' menus; sentences elsewhere that mention a module keep Resgrid's wording. |
+| **Modules** | Calls, Personnel, Units, Contacts, Mapping, Shifts, Records, Logs, Reports, Documents, Calendar, Notes, Trainings, Inventory, Readiness, Work Orders, Checklists, Business Ops. Shown in the navigation, as the title of the module's main page and in the apps' menus; sentences elsewhere that mention a module keep Resgrid's wording. |
 | **Record types** | Run, Training, Work, Meeting, Coroner, Callback, Unit activity, NERIS incident report — the built-in Records and Logs types, wherever a type is chosen, listed, printed or exported. To add a type of your own, such as Public Education, create a [record definition](records/settings). |
 
 A name is up to 50 characters; invisible characters are removed and runs of spaces become one. A longer name is not saved and stays in its box for correcting (*Your other names were saved.*). Department administrators only. The apps read the names through `GET /api/v4/Config/GetTerminology`. [Import & Migration](import-and-migration/configure#names) can set them too, together with the rest of a migration's configuration.
@@ -95,7 +97,7 @@ A name is up to 50 characters; invisible characters are removed and runs of spac
 |---|---|
 | **Group dispatch** | **Use shift for group dispatch** — dispatching a group sends only to the people signed up for today's shift. **Set status for shift personnel on dispatch** — automatically set them to a chosen status (default *Responding to scene*). |
 | **Unit dispatch** | **Also dispatch to assigned personnel** (the crew staffed on the unit) and/or **Also dispatch to entire group** (the unit's station). **Personnel on unit set unit status** — when a unit reports a status, its crew are set to *On unit*. |
-| **Default call statuses** | The status personnel / units are set to when **dispatched** and when **released** from a call; per-unit-type overrides for types with custom statuses. The release status only moves units still working the call: a unit already back in service, out of service, unavailable or on a break (by its status's [base type](../configuration/custom-statuses)), or working another open call, keeps its status. **Close call when last unit clears** closes an active call on its own when its last dispatched unit reports back in service or out of service; see [Closing a call automatically](dispatch-calls#closing-a-call-automatically). **Transport destination checks** asks for a reason when a unit's Transporting or At Hospital status goes to a destination other than its call's, and notes the change on the call; see [Transport destinations](dispatch-calls#transport-destinations). Destination suggestions are not set here but on [Mapping → Manage POIs → Destination Rules](destinations#the-setting). The unit statuses are chosen by meaning; see [Unit status on dispatch and release](#unit-status-on-dispatch-and-release). |
+| **Default call statuses** | The status personnel / units are set to when **dispatched** and when **released** from a call; per-unit-type overrides for types with custom statuses. The release status only moves units still working the call: a unit already back in service, out of service, unavailable or on a break (by its status's [base type](custom-statuses)), or working another open call, keeps its status. **Close call when last unit clears** closes an active call on its own when its last dispatched unit reports back in service or out of service; see [Closing a call automatically](dispatch-calls#closing-a-call-automatically). **Transport destination checks** asks for a reason when a unit's Transporting or At Hospital status goes to a destination other than its call's, and notes the change on the call; see [Transport destinations](dispatch-calls#transport-destinations). Destination suggestions are not set here but on [Mapping → Manage POIs → Destination Rules](destinations#the-setting). The unit statuses are chosen by meaning; see [Unit status on dispatch and release](#unit-status-on-dispatch-and-release). |
 | **Rest period** | Deprioritise a unit or person for N minutes after a dispatch so the same resources are not sent back-to-back. |
 | **New call form fields** | Which built-in fields and sections the call forms show, and which must be filled in before a call can be created; see [New call form fields](#new-call-form-fields). |
 | **Unit status timers** | Highlight a unit on the Big Board when it has sat in a status too long (e.g. dispatched > 4 min without departing). Dispatchers can acknowledge, mute or annotate the alert from the Big Board's Unit Alerts widget — see [Big Board](../apps/big-board). **Reason when acknowledging** makes that note required: *Optional* (default), *Required for alerts*, or *Required for warnings and alerts*. Timers key on a status's [meaning](custom-statuses#status-meanings): a status with no meaning is never timed, so the page warns when units are dispatched to one, or when a status set in use has options without a meaning. |
@@ -112,9 +114,9 @@ Choose which fields and sections the call forms show (**Visible**) and which mus
 
 | Field | Hide | Require | Notes |
 |---|---|---|---|
-| **Address**, **GPS Coordinates**, **what3words** | Yes | Yes | The location section shows while any of the three does. A pin is needed to satisfy *GPS Coordinates*; an address alone does not. |
-| **Plus Code** | Yes | No | Only finds the location and is not saved on the call: require *GPS Coordinates* instead. |
-| **Destination** | Yes | Yes | Covers both kinds of destination: a destination point of interest or a [destination location](dispatch-calls#locations-destinations-and-routes) (address, coordinates, what3words). Either one satisfies *Required*; hidden, both are left off. |
+| **Address**, **GPS Coordinates**, **what3words** | Yes | Yes | The location section shows while any of these, or *Plus Code*, does. A pin is needed to satisfy *GPS Coordinates*; an address alone does not. |
+| **Plus Code** | Yes | No | The location's [plus code](dispatch-calls#plus-codes) box on New Call, Update Call, Add Archived Call and in the apps. It only finds the location (the call pin) and is not saved on the call: require *GPS Coordinates* instead. |
+| **Destination** | Yes | Yes | Covers both kinds of destination: a destination point of interest or a [destination location](dispatch-calls#locations-destinations-and-routes) (address, coordinates, what3words, or a plus code that finds the point). Either one satisfies *Required*; hidden, both are left off. |
 | **Indoor Location** | Yes | Yes | |
 | **Map Page** | Yes | Yes | |
 | **Note** | Yes | Yes | An empty editor does not count as a note. |
@@ -186,10 +188,11 @@ One department's unit status set had no meanings. Its units showed as *Available
 
 | Setting | What it does |
 |---|---|
-| **Dispatch import email** | Your department's *all-call* address, shown on the page. Anything mailed to it becomes a call dispatched to everyone with call notifications on, unless the dispatcher desk's [email call mode](dispatcher-desk#email-call-mode) saves it as pending for a dispatcher to review first. Forward your CAD pages here. See [Call import](../configuration/call-import). |
-| **Email type** | The parser for your dispatch center's email: Generic, Resgrid, Generic Page, Connect, Four Part Pipe, Active911, R&R, OttawaCounty, OttawaKingstonToronto, Parkland Cty / Cty2, CAL FIRE ECC / SCU, Brockport, Hancock Cty, Carencro, Grand Blanc, Union Fire, Lowestoft, Spotted Dog, PortJervis, Yellowhead, plus Generic with AI enrichment for departments with Enhanced AI. Generic reads any email: subject as name, body as nature. See [Email types](../configuration/call-import#email-types). |
+| **Dispatch import email** | Your department's *all-call* address, shown on the page. Anything mailed to it becomes a call dispatched to everyone with call notifications on, unless the dispatcher desk's [email call mode](dispatcher-desk#email-call-mode) saves it as pending for a dispatcher to review first. Forward your CAD pages here. See [Call import](call-import). |
+| **Email type** | The parser for your dispatch center's email: Generic, Resgrid, Generic Page, Connect, Four Part Pipe, Active911, R&R, OttawaCounty, OttawaKingstonToronto, Parkland Cty / Cty2, CAL FIRE ECC / SCU, Brockport, Hancock Cty, Carencro, Grand Blanc, Union Fire, Lowestoft, Spotted Dog, PortJervis, Yellowhead, Labeled fields (your CAD's own labels), plus Generic with AI enrichment for departments with Enhanced AI. Generic reads any email: subject as name, body as nature. See [Email types](call-import#email-types). |
+| **Updates from your CAD** | A link to its own page: when your CAD sends another email for a call it already sent, update that call (address, priority, notes and more) instead of creating a new one; close or cancel it on a close email; and the labels for the Labeled fields type. See [Updates from your CAD](call-import#updates-from-your-cad). |
 | **Prune calls / minutes to keep open** | Auto-close email/text/audio-imported calls after N minutes (checked hourly). |
-| **Mail server** | Not on this page. Resgrid does not poll an outside mailbox; have your CAD or mail server forward dispatches to the dispatch import email instead. See [Call import](../configuration/call-import). |
+| **Mail server** | Not on this page. Resgrid does not poll an outside mailbox; have your CAD or mail server forward dispatches to the dispatch import email instead. See [Call import](call-import). |
 | **Call numbering** | How new calls are numbered, and the next number. See [Call numbering](#call-numbering). |
 
 ### Call numbering
@@ -205,6 +208,7 @@ Every new call gets a number, shown in front of its name on the call list, the c
 | **Numbering year starts** | The month and day your numbering year starts, and which year names it. January 1 (the default) is the calendar year. See [Fiscal year numbering](#fiscal-year-numbering). |
 | **Next call number** | The number the next call logged now receives, and when the sequence starts again. |
 | **Raise next sequence to** | Optional. The sequence the next call receives. See [Raising the next number](#raising-the-next-number). |
+| **Renumber this year** | A button that renumbers the calls logged since the current numbering year started. See [Renumbering this year's calls](#renumbering-this-years-calls). Not shown for a pattern with no date. |
 
 The numbers are saved with the other Call Settings when you press **Update**.
 
@@ -256,8 +260,26 @@ Choose which year names it:
 - The year start only applies to patterns that start again each year. A pattern with `{MM}` or `{DD}` always writes the calendar date and starts again each month or day.
 - Call numbering and [record numbering](records/settings#numbering) each have their own year start, so dispatch can follow the calendar year while incident reports follow a fiscal year.
 - February 29 can't be used as a start day, since not every year has one.
-- Changing the year start never renumbers calls. If the new year's name matches numbers already issued (for example, moving to a November year named by the year it starts in, part way through the same calendar year), the sequence continues from the highest of those numbers instead of starting again, so no number is issued twice.
+- Changing the year start never renumbers calls by itself. Calls already logged since the new year started keep their old numbers until you [renumber this year's calls](#renumbering-this-years-calls); the page says how many there are.
+- If the new year's name matches numbers already issued (for example, moving to a November year named by the year it starts in, part way through the same calendar year), the sequence continues from the highest of those numbers instead of starting again, so no number is issued twice. The page warns when this happens and names the highest of those numbers. To start again at 1, name the year by the year it ends in.
 - A raised next number typed before the year start changes in the same save is not applied. Save the year start first, then raise the number for the new sequence.
+
+**Example: moving to a November 1 fiscal year in December.** A department on the default `{YY}-{SEQ}` reached `26-1384` by December 8, 2026 and wants its fiscal year, which started November 1, to be `27`, starting at `27-01`:
+
+1. Set **Numbering year starts** to **November** **1**, **Named by the year it ends in**.
+2. Set **Sequence digits** to **2**.
+3. Press **Update**. **Next call number** shows `27-01`, and the page says how many calls logged since November 1 still have `26-` numbers.
+4. Press **Renumber calls logged since November 1, 2026** and confirm. Those calls become `27-01`, `27-02` … in the order they were logged, and the next call continues after them.
+
+#### Renumbering this year's calls
+
+**Renumber calls logged since …** on Call Settings gives every call logged since the current numbering year started (the fiscal year when you set a year start, otherwise January 1) a new number with the saved pattern, in the order the calls were logged. Use it after changing the year start, the year's name or the pattern, so the calls already logged this year match the new numbering.
+
+- Each sequence starts again at its raised next number, if you set one, otherwise at 1.
+- Deleted calls keep their numbers, and no call is given a number a deleted call holds.
+- Numbers that were already paged, printed or shared with other agencies will no longer match the calls. Resgrid asks you to confirm, and renumbering can't be undone.
+- The change is recorded in the audit log, with how many calls changed.
+- A pattern with `{MM}` or `{DD}` renumbers the calendar year. A pattern with no date has no year to renumber, so the button is not shown.
 
 #### Raising the next number
 
@@ -312,7 +334,7 @@ A department moving to Resgrid part way through a year can carry on its numberin
 
 | Section | What you can rename | Where the name shows |
 |---|---|---|
-| **Modules** | Calls, Personnel, Units, Contacts, Mapping, Shifts, Records, Logs, Reports, Documents, Calendar, Notes, Trainings, Inventory, Readiness, Work Orders, Checklists, Workforce & Business | The left menu and the title of the module's main page |
+| **Modules** | Calls, Personnel, Units, Contacts, Mapping, Shifts, Records, Logs, Reports, Documents, Calendar, Notes, Trainings, Inventory, Readiness, Work Orders, Checklists, Business Ops | The left menu and the title of the module's main page |
 | **Record types** | Run, Training, Work, Meeting, Coroner, Callback, Unit activity, NERIS incident report | Everywhere a record or log type is chosen, listed, printed or exported: the Records queue and **New** menu, record pages and prints, Records Settings, analytics, list exports, legacy Logs and log reports, the **Reports** menu on a call, record reminders and notifications, and Field Records in the apps |
 
 ![Records list and type filter after the rename](/img/web-app/department/terminology-records.png)
@@ -327,7 +349,7 @@ For example, a department can call Run **Incident**, Work **Shift On Duty** and 
 
 ## Text messaging
 
-`/User/Department/TextSettings` — the department's **SMS number** (provision one by country and area code, plan permitting), **text-to-call** (inbound texts create calls) with its format parser, **text commands** (members text `responding`, `available` …), source numbers for outbound SMS. See [Text messaging configuration](../configuration/text-messaging).
+`/User/Department/TextSettings` — the department's **SMS number** (provision one by country and area code, plan permitting), **text-to-call** (inbound texts create calls) with its format parser, **text commands** (members text `responding`, `available` …), source numbers for outbound SMS. See [Text messaging configuration](text-messaging).
 
 The page also links to two related pages, each on the Department menu as well once it is offered to your department:
 
@@ -346,7 +368,7 @@ With the [dispatcher desk](dispatcher-desk#texts-and-calls-to-the-desk) taking t
 
 `/User/Department/ShiftSettings` — **Allow signups for multiple groups** (members can sign up for shifts at stations other than their own).
 
-The **dispatcher desk** has its own settings page under **Shifts → Dispatcher Desk Settings**: whether work is routed to the dispatchers on duty in the Dispatch app, what is sent to them, offer timeouts, overflow when everyone is busy, what emailed calls become, and breaks and coverage. See [Dispatcher Desk → Desk settings](dispatcher-desk#desk-settings).
+The **dispatcher desk** has its own settings page under **Shifts → Dispatcher Desk → Dispatcher Desk Settings**: whether work is routed to the dispatchers on duty in the Dispatch app, what is sent to them, offer timeouts, overflow when everyone is busy, what emailed calls become, and breaks and coverage. See [Dispatcher Desk → Desk settings](dispatcher-desk#desk-settings).
 
 ## Mapping & Big Board settings
 
@@ -479,7 +501,7 @@ Step 2 of the journey asks you to confirm the address and time zone on [General 
 | Controller | `DepartmentController` |
 | Routes | `/User/Department/{Settings,Profile,ModuleSettings,DispatchSettings,CallSettings,TextSettings,UnitSettings,ShiftSettings,MappingSettings,Api,Invites,OperatingProfile,DeleteDepartment,ClearDepartmentCache}`; `/User/Department/SetupWizard` redirects to `/User/AdminAssist/SetupWizard` (see [Help & Setup](help-setup#technical-reference)) |
 | Policy | `Department_Update` (administrators); managing-user checks for billing, ADP and deletion |
-| Storage | `Department` row (organization type in `Department.DepartmentType`, text from `DepartmentTypeCatalog`) + `DepartmentSettings` rows keyed by `DepartmentSettingTypes` (e.g. 32 = ModuleSettings, 58–60 = run-card dispatch, 70–77 = Records settings, 115 = CallNumberingConfig: `Pattern`, `SequenceWidth` and the numbering year start `YearStartMonth` / `YearStartDay` / `YearLabel`, 117 = DocumentNumberingConfig: numbering year start and one pattern per document kind, 118 = DepartmentTerminology: the department's own names as `{Key, Text}` pairs, e.g. `module.units` / `record-type.run`, 128 = DispatcherDeskConfig: the [dispatcher desk](dispatcher-desk#technical-reference), edited on Shifts → Dispatcher Desk Settings). Custom document sequences live in `DocumentNumberSequences` (M0268). Call number sequences live in `CallNumberSequences`: one row per department and sequence (the text the pattern writes around `{SEQ}`), holding the last number issued and any raised next number |
+| Storage | `Department` row (organization type in `Department.DepartmentType`, text from `DepartmentTypeCatalog`) + `DepartmentSettings` rows keyed by `DepartmentSettingTypes` (e.g. 32 = ModuleSettings, 58–60 = run-card dispatch, 70–77 = Records settings, 115 = CallNumberingConfig: `Pattern`, `SequenceWidth` and the numbering year start `YearStartMonth` / `YearStartDay` / `YearLabel`, 117 = DocumentNumberingConfig: numbering year start and one pattern per document kind, 118 = DepartmentTerminology: the department's own names as `{Key, Text}` pairs, e.g. `module.units` / `record-type.run`, 128 = DispatcherDeskConfig: the [dispatcher desk](dispatcher-desk#technical-reference), edited on Shifts → Dispatcher Desk → Dispatcher Desk Settings). Custom document sequences live in `DocumentNumberSequences` (M0268). Call number sequences live in `CallNumberSequences`: one row per department and sequence (the text the pattern writes around `{SEQ}`), holding the last number issued and any raised next number |
 | Unit dispatch / release status | Settings 50 (`UnitCallDispatchStatusToSet`) and 51 (`UnitCallReleaseStatusToSet`), read as a `StatusTarget`: -1 or unset = Default, -2 = leave unchanged, 1000 + an `ActionBaseTypes` value = that meaning (e.g. 1006 Dispatched, 1023 In Quarters), 0–999 = a built-in `UnitStateTypes` value saved before meanings (read by its meaning on custom sets). Resolved per unit by `StatusTargetResolver.ResolveUnit` (first active option by order; default chains Dispatched → Responding → En Route and Cleared → Available → In Quarters). Per-unit-type overrides are a separate setting and take precedence |
 | Cache | Settings cached up to a day; **Clear department cache** enqueues a cache-clear event |
 | Data endpoints | `GetStationsForGrid`, `GetRecipientsForGrid`, `GetDepartmentTypes` (organization type values), `GetCallEmailTypes`, `GetCallTextTypes`, `GetAvailableNumbers?country=&areaCode=`, `ProvisionNumber`, `GetSubscriptionLimitWarning`, `GetPrinterNetPrinters?key=` |

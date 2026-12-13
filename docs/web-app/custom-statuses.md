@@ -95,6 +95,30 @@ The **Meaning** (base type) tells Resgrid what a status *means*, whatever you ca
 A status for a unit that is heading back but can already take a new call (for example *radiofonisch* in Belgian EMS, or *Available returning*) should use **Available**, not **Returning**. Returning counts as committed, so run cards and the nearest-units board treat the unit as busy.
 :::
 
+### Base types and call automation {#base-types-and-call-automation}
+
+Resgrid reads a unit status by its base type (meaning) whenever it closes calls, releases units, or links statuses to calls. Always assign a base type to every unit status your crews use — an option left on **None** is ignored by call automation and never counts as clearing a call.
+
+| What happens | Base types that count | Operational impact |
+|---|---|---|
+| **Release statuses leave the unit alone** | Available, Cleared, Completed, On Patrol, In Quarters (back in service); Unavailable, Not Responding, Maintenance (out of service); On Break | When a call closes or a unit is released, Resgrid only changes units still actively working the call — an out-of-service or already-cleared unit is never accidentally placed back in service. |
+| **Unit has finished with the call** | Available, Cleared, Completed, On Patrol, In Quarters; Unavailable, Not Responding, Maintenance | With [Close call when last unit clears](dispatch-calls#closing-a-call-automatically) enabled, the call closes automatically when its final unit transitions into one of these statuses. |
+| **Unit cleared (status-to-call linking)** | Available, In Quarters, Completed, On Patrol, Cleared, Returning; Unavailable, Not Responding, Maintenance | Prevents subsequent statuses from attaching to the finished call (see [Which call a status belongs to](dispatch-calls#which-call-a-status-belongs-to)). Personnel statuses follow the same rule. |
+| **Going to the call's destination** | Transporting, At Hospital | The Unit and Dispatch apps automatically pre-select the call's assigned destination POI (for example a hospital) and flag destination changes (see [Transport destinations](dispatch-calls#transport-destinations)). |
+| **Still working the call** | Responding, Dispatched, En Route, On Scene, Made Contact, Investigating, At Patient, Transporting, At Hospital, Staging, Standby, Searching, Loading, Delivering, Returning | Keeps the call open and receives the release status when the call closes. |
+
+### Next statuses (status flow) {#next-statuses}
+
+Each personnel or unit status option can restrict which buttons appear next in the Responder and Unit apps so crews move smoothly through a logical workflow without scrolling past irrelevant statuses.
+
+1. Save your custom status set first, then open **Edit** on a status option.
+2. Tick the **Next statuses** that logically follow it (for example: *Responding* → *On Scene*, *Staging*; *On Scene* → *Transporting*, *Returning*, *Out of Service*; *Transporting* → *At Hospital*).
+3. Click **Save**.
+
+**Impact on your team:** While a member or unit is in a status with Next Statuses configured, the Responder and Unit apps highlight the current status with a red outline and **Current** tag and show only those configured follow-up buttons. A **Show all statuses** link always remains underneath for exceptions (such as a breakdown en route). Leave every box unchecked to display all statuses. Dispatchers in the web app and Dispatch app can always set any status regardless of sequence. Staffing levels do not have a sequence.
+
+To require a 2-second press-and-hold confirmation on mobile status buttons (preventing accidental pocket taps), turn on **Hold to Set Status** under **Department → Settings → Call & Dispatch Settings** ([Department Settings](department-settings)).
+
 <a id="status-meanings"></a>
 
 ## Status meanings
@@ -110,6 +134,8 @@ An option's **Meaning** (stored as its base type) is what the option is, whateve
 - colors unit and personnel pins on the map and in the apps ([icons by status and priority](mapping#icons-by-status-and-priority)). A status with no meaning set takes the color its name suggests, or shows a gray pin when the name suggests none. The [Map Icon Legend](mapping#map-icon-legend) lists each of your statuses under the color it takes, so a status listed under gray still needs a meaning.
 
 The built-in statuses and staffing levels already have a meaning. An option you add has none until you pick one. Resgrid treats an option with no meaning as **unknown**: it is neither available nor busy, dispatch and release never pick it, and a rule that targets a meaning doesn't match it.
+
+### Staffing level meanings {#staffing-meanings}
 
 Personnel and unit statuses use the base types in the table above. Staffing levels have their own meanings:
 

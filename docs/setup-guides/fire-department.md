@@ -1,147 +1,175 @@
 ---
-sidebar_position: 2
-title: Fire Department
+sidebar_position: 3
+title: Career & Combination Fire Department
 ---
 
-# Setting Up a Fire Department
+# Empty-to-Live Guide: Career & Combination Fire Department
 
-This recipe covers volunteer, combination and career fire departments — from a single-station volunteer company to a multi-battalion career department. Differences between the two ends are called out as you go.
+This step-by-step guide takes a brand-new, empty Resgrid department and builds a complete operational setup for a **career or combination fire department** — covering 24/48, 48/96, or Kelly platoon rotations, multi-station battalions, automatic run-card dispatch, apparatus tablets, Incident Command boards, daily readiness checks, NERIS reporting, and optional Workforce Pro & Business Ops modules.
 
-## What you will end up with
+*(Running an all-volunteer or paid-on-call company without career platoons? Use [Volunteer Fire Department](volunteer-fire-department) instead.)*
 
-- Calls arriving from your dispatch centre (email or SMS page) or created by your own dispatcher, alerting the right stations, roles and units by push, SMS, email and voice.
-- Live status of every member and apparatus on the dashboard, the Big Board and the apps.
-- Run cards that fill the assignment automatically.
-- Daily apparatus and SCBA checks, with failures turning into work orders.
-- Run, training and work records with NERIS incident reports (US).
-- Hydrants, occupancies, inspections and permits if you run prevention.
+---
 
-## 1 — Department settings
+## How Resgrid Maps to a Career / Combination Fire Department
 
-| Setting | Value |
-|---|---|
-| Time zone / 24-hour time | Your zone; most fire departments use 24-hour time. |
-| Department address | Station 1 or the administration office. |
-| Default map centre | The middle of your first-due area. |
-| Staffing reset | Volunteer: **On**, daily 06:00 → *Available* (clears forgotten *Unavailable* flags). Career: off. |
-| Modern notification sounds | On. |
-| Modules | All on except *Maintenance* until you have Readiness Pro. |
-
-## 2 — Types
-
-| Type | Values |
-|---|---|
-| **Unit types** | Engine, Ladder / Truck, Rescue, Tender / Tanker, Brush, Command, Utility, Ambulance (if you run EMS). |
-| **Call types** | Structure fire, Vehicle fire, Brush / wildland fire, Fire alarm, MVA, MVA with entrapment, Medical, Hazmat, Gas leak, Water rescue, Public assist, Mutual aid, Standby. |
-| **Call priorities** | Low (routine, no sound at night), Medium, High, Emergency (full alert, overrides quiet hours). Keep the four defaults and set colours. |
-| **Certification types** | Firefighter I, Firefighter II, Driver/Operator, Fire Officer I, EMT, EMR, Hazmat Ops, CPR. |
-| **Document categories** | SOG/SOP, Bylaws, Apparatus manuals, Training, Forms. |
-| **Note categories** | Standing orders, Road closures, Hydrants OOS, Minutes. |
-
-## 3 — Groups & stations
-
-- One **Station** group per firehouse with the street address; draw the **geofence** for its first-due area.
-- Multi-station: an **Organisational** group per battalion or district as the parent.
-- Make each station's captain a **group admin**.
-
-## 4 — Roles
-
-Firefighter, Interior firefighter, Driver/Operator, Officer, Chief officer, EMT/EMR, Support/Fire police, Probationary. Roles are what run cards and dispatch-by-role use — keep them about *capability*, not rank (ranks are separate).
-
-## 5 — Custom statuses
-
-Load the **Fire** template under Custom Statuses and trim:
-
-- **Personnel**: Standing by · Responding to station · Responding to scene · On scene · Available at station · Not responding · Off duty.
-- **Staffing**: Available · Unavailable · On call · On shift.
-- **Units** (Engine/Ladder/Rescue/Tender/Brush): In quarters · Responding · On scene · Available · Returning · Out of service.
-
-## 6 — Units
-
-Create every apparatus with its type and station, and add **unit roles** — Engine: Driver, Officer, Firefighter ×2 (mark Driver and Officer *required*). Utility and command vehicles: a single Officer/Driver role.
-
-## 7 — Personnel
-
-Use **Department Settings → Invites** to invite everyone by email. Ask members to:
-
-1. Install **Responder**, sign in, verify email and mobile number.
-2. Set notification preferences (push for calls; SMS as backup).
-3. Fill in their home address (ETA and closest-member logic).
-
-Assign roles and stations; enter certifications with expiry dates.
-
-## 8 — Security & permissions
-
-| Permission | Volunteer | Career |
+| Your Fire Department Term | Where It Lives in Resgrid | What It Does |
 |---|---|---|
-| Create calls | Admins + Officers | Admins + Dispatcher role |
-| Close / delete calls | Officers / Dept admins | Dispatcher / Dept admins |
-| View personal info | Everyone | Admins + Officers |
-| Create shifts | Dept admins | Dept admins |
-| Manage checklists / work orders | Admins + Apparatus officer role | Same |
-| 2FA for admins | Dept admins | All admins |
+| **Fire Station / Battalion** | **Station & Organizational Groups** (`Groups`) | Holds each station's physical address, first-due geofence, parent battalion, and station captain (Group Admin). |
+| **Qualification / Seat Skill** | **Personnel Roles** (`Personnel → Manage Roles`) | Capability-based tags (*Interior Firefighter*, *Driver/Operator*, *Paramedic*, *Company Officer*, *Chief Officer*) used by run cards and dispatch-by-role. |
+| **Apparatus** | **Units** (`Units`) | Engines, Ladders, Rescues, Battalions, Tenders, and Medics with crew seat roles and apparatus-mounted **Unit** tablets. |
+| **A / B / C Platoons** | **Shifts & Shift Rotations** (`Shifts`) | Manages assigned platoon calendars, shift trades, overtime callbacks, and *Use shift for group dispatch* paging. |
+| **Box Alarms / Run Cards** | **Run Cards** (`Calls → Run Cards`) | Recommends or auto-dispatches units by station geofence or closest driving ETA, with multi-alarm escalation and move-up coverage. |
+| **Fireground Command Board** | **Incident Command (IC) App** | Organizes assigned apparatus into ICS Divisions/Groups, monitors PAR check-in timers, tracks tactical objectives, and logs command transfers. |
 
-## 9 — Dispatch
+---
 
-- **Call import**: forward CAD pages to the dispatch import email; choose the matching **email format** (Active911, IAmResponding, county-specific formats, or Generic).
-- **Text messaging**: provision a number if members will text `responding` / `available`.
-- **Dispatch settings**: *Also dispatch to entire group* on unit dispatch (volunteer); *Use shift for group dispatch* (career); default statuses dispatched → *Responding*, released → *Available*.
-- **Run cards** (`Dispatch.RunCards`): *Structure fire* (High + Structure fire): L1 Engine ×2, Ladder ×1, Rescue ×1, Chief officer ×1; L2 adds Engine ×1, Tender ×1. *Brush fire*: Brush ×2, Engine ×1. *Medical*: Rescue ×1 + EMT ×2. Station-based mode; auto-dispatch **off** for volunteers until confident, **on** for career.
-- **Check-in timers**: PAR 20 min on Structure fire; Rehab 45 min.
-- **Protocols**: structure-fire and gas-leak protocols with questions and attachments.
+## Step 1 — Core Department Foundation & Security
 
-### Dispatcher desk
+### 1.1 Configure Department Settings
 
-If your members handle non-emergency work themselves (residents' texts, service calls, standbys), the free [dispatcher desk](../web-app/dispatcher-desk) offers it to whoever is covering the desk in the Dispatch app, on a phone or a console.
+Open **Cedar Valley Fire & Rescue (top-right department menu) → Department Settings** ([Department Settings](../web-app/department-settings)).
 
-- **Volunteer**: sign-up *Desk* shifts with **This shift takes dispatchers**; volunteers sign in from home on their phones; keep **Emailed calls** on **Dispatch immediately** so county pages still go straight out. See [Volunteer fire walkthrough](dispatcher-desk-scenarios#volunteer-fire).
-- **Career**: dispatch-only A–D shifts with a desk supervisor, **Minimum on desk** 2 and staggered lunches with **Plan breaks**. See [Career fire / EMS walkthrough](dispatcher-desk-scenarios#career-fire-ems).
+![Department Settings showing Organization Type, Time Zone, 24-Hour Time, Disable Auto-Available, and Staffing/Status Reset controls](/img/web-app/department/settings.png)
 
-## 10 — Readiness: checklists, work orders, inventory
+| Setting | Recommended Value | What It Does & How It Impacts Your Department |
+|---|---|---|
+| **Organization Type** | *Career Fire* or *Combination Fire* | Tailors Admin Assist module suggestions and workflow templates without locking out any feature. |
+| **Time Zone & 24-Hour Time** | Local time zone + **24-Hour On** | Ensures platoon transitions, shift logs, call timestamps, and NERIS exports match CAD time. |
+| **Disable Auto-Available** | **On** | Keeps on-scene crews and apparatus from being automatically flipped back to *Available* after 1 hour during extended working fires. |
+| **Personnel Staffing Reset** | **Off** (Career) — or use **Shift Staffing Automation** | Career crews transition automatically via shift schedules instead of a fixed daily reset. (Combination departments can leave a morning reset *only* if volunteers don't use shift automation.) |
+| **Require Password Resets by Email** | **On** | Prevents admins from manually setting or seeing member passwords; sends secure one-time reset links instead. |
+| **Default Map Center** | Center of your jurisdiction | Centers Web Mapping, Dispatch, Unit tablets, IC, and Big Board displays on your district. |
 
-- **Checklists** (free): from templates — *Fire apparatus daily* (Unit, each shift or daily 07:00, window 120 min, critical items brakes/lights/pump), *Fire apparatus weekly*, *SCBA weekly* (Serialized equipment, witness required), *Station facility monthly*.
-- **Work orders** (Readiness Pro): enable Maintenance; preventive schedules per apparatus (annual pump test, ladder test, oil change every 250 hours by meter); *Create a work order on failure* on the daily checklist; operations policy with a $500 approval threshold.
-- **Inventory**: SCBA packs, cylinders, TICs, radios and gas meters as serialized assets; foam, absorbent, medical supplies as bulk with reorder points; turnout gear kits issued to members.
+### 1.2 Enable Your Modules & Run the Setup Wizard
 
-## 11 — Records
+Open **Department Menu → Admin Assist → Setup Wizard** ([Setup Wizard & Report](../web-app/help-setup)) to walk through module selection and track readiness checks from **Setup Report**.
 
-- Enable `Records.System` and **activate**. Locked types cover Run, Training, Work, Meeting. Preset: *Quick entry* for volunteers, *Review required* for career (officer reviews).
-- **NERIS** (US): enter entity ID and credentials, map every call type in the crosswalk, auto-submit after the first few are checked.
-- **Prevention**: hydrants (import from the water utility), occupancies for target hazards, inspection programs if you have a bureau, permits (burn, fireworks), CRR activities for accreditation.
-- **Analytics**: set turnout target 80 s and travel target 240 s (NFPA 1710) or your standard of cover.
+![Admin Assist Setup Wizard guiding administrators through Department Profile, Modules, People, Dispatch Essentials, and Verification](/img/web-app/help/setup-wizard.png)
 
-## 12 — Communication and engagement
+### 1.3 Configure Role-Based Security & Permissions
 
-- **Shifts**: signup *duty crew* shifts (volunteer) or assigned platoon shifts (career).
-- **Calendar**: trainings with RSVP; business meetings.
-- **Trainings**: annual refreshers with quizzes.
-- **Notifications**: *Driver/Operator available < 2* → officers; *Unit out of service* → chief.
-- **Workflows**: *High/Emergency call* → email chief + Discord; *Certification expiring* → member + training officer.
-- **Communication tests**: monthly all-call page test.
-- **Chat**: department and station channels; incident channels are automatic.
+Open **Department Menu → Security & Permissions** ([Security & Permissions](../web-app/security-permissions)):
 
-## 13 — Workforce & Business Ops
+| Permission | Career / Combination Recommendation | Operational Impact |
+|---|---|---|
+| **Create / Close Calls** | *Department Admins, Dispatchers, & Chief/Company Officers* | Keeps dispatch authoritative while letting officers open field self-dispatches. |
+| **Delete Calls** | *Department Admins only* | Preserves complete incident history for NERIS/NFIRS and public records requests. |
+| **View Personal Info** | *Department Admins & Officers* | Protects home addresses and personal phone numbers on large rosters. |
+| **Manage Checklists & Work Orders** | *Admins + Apparatus Officer / Fleet Mechanics* | Delegates daily truck-check review and repair tracking without granting full admin access. |
+| **Two-Factor Authentication (2FA)** | Required for all Admins & Dispatchers | Enforced under **Security → Security Policy** to protect personnel and incident records. |
 
-- **Certifications** (free): add FF1/FF2, Driver/Operator, Hazmat Ops, FO1, NREMT/state EMT and BLS from the template gallery plus NFPA 1911 pump and aerial tests for apparatus; role requirements *Firefighter* = FF1 + Hazmat Ops + (EMT **or** Paramedic), *Engineer* = DO-Pumper; start in **Warn only**, notify 60/30/14/7 days, move to **Enforce** after a year.
-- **Deployment Finance** (free): every strike team or mutual-aid assignment as a deployment (*Cost recovery*), created by recording the resource order under **Deployments → External orders** (accepted fills seat the roster); crews file daily time reports in the Responder / Unit apps, an officer approves them, the DTR PDFs and time CSV go into the reimbursement package.
-- **Cal OES MARS** (Business Ops, California): agency profile verified each January, F-5 drafted from units, Salary Survey and Administrative Rate submissions, agreements per classification, one F-42 per request after each assignment, expense claims for lodging and meals, reconcile every MARS invoice.
-- **Invoicing** (Business Ops): a rate card for cost recovery — *Hazmat response* (hourly unit, hazmat units, 2-hour minimum), *False alarm fee*, *Standby* — billing profiles for businesses and property managers; online payments if the treasury allows.
-- **Field costing** (Business Ops): resource cost profiles for apparatus, role-default compensation per rank; a cost run after each deployment to compare with the reimbursement.
+---
 
-See the [Workforce & Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+## Step 2 — Stations, Battalions, Types, Roles & Custom Statuses
 
-## Using Resgrid Relay
+### 2.1 Build Battalions & Stations with First-Due Geofences
 
-Relay connects the equipment your county already uses to Resgrid. **Tone detect** listens to a scanner for each station's paging tones and creates a call with the voice dispatch attached; **SMTP dispatch** turns CAD email sent to addresses on your own domain into calls for the department or one station; a **radio bridge** puts your fireground channel on Resgrid PTT so officers on the apps hear and talk with crews; and **dispatch tone-out** reads each new call aloud on a PTT channel. Give each station one call-creating source: tone detect where the county does not email that station, SMTP dispatch where it does. Both covering the same station means each page creates its own call. See [Relay for fire departments](../apps/relay/use-cases.md#fire-departments).
+Open **Department Menu → Stations & Groups → New Group** ([Groups & Stations](../web-app/groups-stations)):
+1. For multi-battalion agencies, create **Organizational** groups for each Battalion first.
+2. Create one **Station** group per firehouse (e.g., *Station 1 - Headquarters*, *Station 2 - Westside*), enter the street address, assign its parent Battalion, and designate each Station Captain as **Group Admin**.
+3. Open **Geofence** on every station and draw its first-due box polygon — this drives station-based run cards and district analytics.
 
-## First-week checklist
+### 2.2 Configure Types, Priorities & Capability Roles
 
-- [ ] Every member verified email + mobile and installed Responder
-- [ ] Every apparatus created with roles; Unit app on each tablet
-- [ ] A test call dispatched to a test group and received on all channels
-- [ ] Run card test/simulate matches expectations
-- [ ] Daily apparatus checklist scheduled and running
-- [ ] Records activated; one Run record finalized end-to-end
-- [ ] Security permissions reviewed; 2FA on for admins
-- [ ] Certification types added and role requirements set (Warn only)
-- [ ] One external order recorded under Deployments → External orders, with a test time report approved on its deployment
+1. Open **Department Menu → Types** ([Types Configuration](../web-app/types-configuration)):
+   - **Unit Types:** *Engine*, *Ladder / Truck*, *Rescue*, *Medic / Ambulance*, *Tender / Tanker*, *Brush*, *Command / Battalion*, *Utility*. Assign each unit type a **Class** (Engine, Ladder, Ambulance, etc.) so run cards and NERIS exports categorize apparatus cleanly.
+   - **Call Types:** *Structure Fire*, *Vehicle Fire*, *Brush / Wildland Fire*, *Fire Alarm*, *Medical Emergency*, *Vehicle Accident*, *Hazardous Materials*, *Technical Rescue*, *Mutual Aid*, *Public Service*.
+   - **Call Priorities:** Configure *Emergency* (Critical Alert / bypasses Do Not Disturb), *Urgent*, *Priority*, and *Routine* (quiet tone).
+   - **Certification Types:** *Firefighter I/II*, *Driver/Operator - Pumper & Aerial*, *Fire Officer I/II*, *Hazmat Ops*, *EMT / Paramedic*, *CPR/ACLS*, plus apparatus *NFPA 1911 Annual Pump & Aerial Tests*.
+2. Open **Personnel → Manage Roles** ([Personnel & Roles](../web-app/personnel)):
+   - Create capability roles (*Chief Officer*, *Company Officer*, *Driver/Operator*, *Interior Firefighter*, *Paramedic*, *EMT*, *Dispatcher*). Drag them into display order and upload role map icons so Battalion Chiefs stand out immediately on the district map.
+
+### 2.3 Configure Custom Statuses with Base Types & Next Statuses
+
+Open **Department Menu → Custom Statuses** ([Custom Statuses](../web-app/custom-statuses)) and load the **Fire** template. Verify every single option has an explicit **Meaning (Base Type)** and optional **Next Statuses** sequence:
+
+- **Personnel Statuses:** *Available* (`Available`), *Responding to Station* (`Responding`), *Responding to Scene* (`Responding`), *On Scene* (`On Scene`), *Returning* (`Returning`), *Not Responding* (`Not Responding`).
+- **Personnel Staffing:** *On Shift* (`On Shift`), *Available* (`Available`), *On Call* (`On Call`), *Delayed* (`Delayed`), *Committed* (`Committed`), *Off Duty* (`Unavailable`).
+- **Apparatus / Unit Statuses:**
+  - *In Quarters* (**Meaning: `In Quarters`** — closest-unit run cards measure from the station address and add in-quarters turnout time)
+  - *Available* (**Meaning: `Available`** — available while mobile on the road)
+  - *Responding* (**Meaning: `Responding`**, Destination: *Calls*)
+  - *On Scene* (**Meaning: `On Scene`**, Next Statuses: *Returning*, *Available*)
+  - *Transporting* / *At Hospital* (for cross-staffed Medics — enables hospital destination suggestions!)
+  - *Returning* (**Meaning: `Returning`**)
+  - *Out of Service* (**Meaning: `Maintenance`** or **`Unavailable`** — closing a call will **never** overwrite an out-of-service apparatus back to Available)
+
+![Custom Statuses page showing personnel, staffing, and apparatus status sets configured with base meanings](/img/web-app/custom-statuses/index.png)
+
+---
+
+## Step 3 — Apparatus, Roster & Five-App Rollout
+
+### 3.1 Create Apparatus with Required Crew Seats
+
+Open **Units → New Unit** ([Units](../web-app/units)) for every frontline and reserve apparatus:
+- Assign Unit Type, Station, and Status Set.
+- Add **Unit Roles** (e.g., *Officer*, *Driver/Operator*, *Firefighter 1*, *Firefighter 2* on Engines; *Paramedic*, *EMT* on Medics) and mark *Officer* and *Driver/Operator* **Required** so shift supervisors immediately spot understaffed trucks.
+- Optionally bind vehicle telematics under **Units → Tracking** ([Hardware GPS Tracking](../web-app/unit-tracking)) if your fleet uses hardware GPS devices.
+
+### 3.2 Onboard Personnel & Roll Out the Five Resgrid Apps
+
+Invite staff via **Department Menu → Invites** or bulk-import via [Import & Migration](../web-app/import-and-migration/overview), then deploy the right app to every role:
+
+1. **Every Firefighter & Paramedic → [Responder](../apps/responder)** on personal phones for status/staffing, shift calendars, shift bids, personal checklists, and critical push pages.
+2. **Every Frontline Apparatus Cab → [Unit](../apps/unit)** on a mounted iPad/Android/Windows tablet with **Active Unit** bound to that truck, **Keep Alive** enabled, and **Shared Device** turned on for clean platoon handoffs.
+3. **Battalion Chiefs & Command Buggies → [Incident Command (IC)](../apps/ic)** on command tablets for drag-and-drop ICS divisions, live PAR accountability timers, incident objectives, tactical command maps, and command transfer.
+4. **Dispatchers / Duty Officers → [Dispatch](../apps/dispatch)** on desktop/tablet workstations for multi-panel dispatching, Pending/Scheduled call queues, Run Card recommendations, and hospital availability updates.
+5. **Every Station Bay & Day Room → [Big Board](../apps/big-board)** on a wall TV displaying live Calls, Units (with status timer alerts), Personnel, Shift Roster, and District Map.
+
+![Resgrid Unit cab tablet showing Engine 1 On Scene with 3 of 3 Roles, active Structure Fire call, Check-In timer, and Next Statuses buttons](/img/apps/unit/console.png)
+
+![Resgrid Incident Command board running Oakridge Command with Division Alpha, Ventilation Group, Medical Group, PAR accountability, and Objectives](/img/apps/ic/command-board.png)
+
+---
+
+## Step 4 — Dispatch, Run Cards, Shifts & Tactical Operations
+
+### 4.1 Dispatch Settings & CAD Integration
+
+Open **Department Menu → Call Settings** and **Department Menu → Dispatch Settings**:
+- **Use Shift for Group Dispatch:** Turn **On** for career stations so paging *Station 1* alerts only the platoon currently on shift (preventing off-duty firefighters from being woken at 03:00). For combination departments, keep volunteer-only stations in a separate group or use role-based paging for callback/all-call tones.
+- **Default Call Statuses:** Dispatched → *Responding*, Released → *Available*.
+- **Unit Status Timers:** Set warning/alert thresholds (e.g., *Responding* > 8 min, *At Hospital* > 30 min) so overdue apparatus automatically highlight on **Big Board** and the **Dispatch** console.
+- **Check-In Timers:** Configure **20-minute PAR timers** on *Structure Fire* calls and **45-minute Rehab timers**.
+- **CAD Import & Relay:** Connect your county CAD email under [Call Import](../web-app/call-import) or bridge radio/tone-out/SMTP with [Resgrid Relay](../apps/relay/use-cases.md#fire-departments).
+
+![Calls Dashboard showing live Apparatus Statuses, MapLibre street map with district pins, and Pending Calls queue](/img/web-app/dispatch/calls-dashboard.png)
+
+### 4.2 Build Multi-Alarm Run Cards
+
+Open **Calls → Run Cards → New** ([Run Cards](../web-app/run-cards)):
+- **Structure Fire (Emergency):** Level 1 = 2 Engines, 1 Ladder, 1 Medic/Rescue, 1 Battalion Chief. Level 2 = +1 Engine, +1 Tender/Truck, +Move-up coverage for vacated stations.
+- **Closest-Unit vs. Station-Based:** Use **Closest Unit** with *Order by Driving ETA* and *In-Quarters Turnout Time* (e.g., 90s) vs. *Mobile Turnout Time* (30s) when apparatus roam the district; use **Station-Based** when strict first-due box order is required.
+- Test every card using **Preview / Simulate** before enabling **Auto-Dispatch**.
+
+### 4.3 Platoon Shifts, Callbacks & Dispatcher Desk
+
+- **Platoon Rotations:** Configure A/B/C (24/48 or 48/96) schedules under [Shifts](../web-app/shifts) and [Rotation Guides](../web-app/shifts-rotation-guides), assign crew rosters to apparatus, and enable shift trades and time-off approvals.
+- **Dispatcher Desk (Included Free):** If your agency answers non-emergency calls, facility alarm tests, or dedicated inbound text/phone lines in-house, enable [Dispatcher Desk](../web-app/dispatcher-desk) with dispatch-only shifts, minimum desk coverage, and staggered break plans ([Career Fire / EMS Walkthrough](dispatcher-desk-scenarios#career-fire-ems)).
+
+![Resgrid Dispatch Console on a workstation showing Active Calls, Units, district Map, Activity Log, Personnel, Notes, and live stats](/img/apps/dispatch/console.png)
+
+---
+
+## Step 5 — Readiness, Prevention, Records, Business Ops & Workforce Pro
+
+- **Checklists & Apparatus Maintenance:** Schedule *Daily Apparatus Check* (each shift, critical failures on brakes/pump/SCBA), *SCBA Weekly* (witness required), and *Station Monthly* under [Checklists](../web-app/checklists). With **Readiness Pro**, link critical failures directly to [Work Orders](../web-app/work-orders) and set preventive maintenance meters (oil every 250 engine hours, annual NFPA 1911 pump/ladder testing) plus serialized asset tracking for SCBA packs, TICs, and radios under [Inventory](../web-app/inventory).
+- **Records, NERIS & Fire Prevention:** Activate [Records](../web-app/records/overview) with the **Review Required** preset so company officers review run reports before finalization. Configure [NERIS Incident Reports](../web-app/records/incident-reports), import hydrants under [Hydrants](../web-app/records/hydrants), build target-hazard pre-plans under [Occupancies](../web-app/records/occupancies), and set NFPA 1710 turnout (80s) and travel (240s) benchmarks in [Analytics](../web-app/records/analytics).
+- **Business Ops (Certifications, Mutual Aid & Cost Recovery):** Track member certifications and apparatus tests free under [Certifications](../web-app/business-ops/certifications) (start in *Warn Only*, move to *Enforce* once populated). Track mutual-aid/strike-team orders and daily time reports free under [Deployment Finance](../web-app/business-ops/deployment-finance) (plus [Cal OES MARS](../web-app/business-ops/cal-oes-mars) for California agencies and [Invoicing](../web-app/business-ops/invoicing) for hazmat/standby cost recovery).
+- **Workforce Pro (Tasks, Reviews, Shift Logs, Bids & Wellness):** Assign officer seats for [Supervisor Review](../web-app/workforce-pro/supervisor-review) of daily rig checks, per-station [Shift Logs](../web-app/workforce-pro/shift-logs) with signed shift-change handovers, [Hiring Assistant](../web-app/workforce-pro/hiring-assistant) overtime callback lists, [Shift & Vacation Bids](../web-app/workforce-pro/shift-bids), and carcinogen/bloodborne [Wellness & Exposures](/web-app/personnel/my-exposures) tracking.
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Admin Assist → Setup Report** shows zero failing checks (valid map center, all status meanings set, 2FA enforced for admins).
+- [ ] Every frontline truck has required crew roles and a mounted **Unit** tablet bound to that apparatus.
+- [ ] **Big Board** is running in every station bay with **Keep Alive** enabled.
+- [ ] A test Structure Fire call triggers the expected **Run Card**, alerts only on-shift career personnel (plus volunteer groups if combination), and opens cleanly on the Chief's **Incident Command (IC)** tablet.
+- [ ] Closing a test call while a reserve truck is *Out of Service* leaves that truck *Out of Service*.
+- [ ] Daily apparatus checklist runs end-to-end and generates a work order (or corrective task) on a simulated failure.
+- [ ] One **NERIS / Run Record** is drafted, reviewed by an officer, and finalized.
+
+Hit a snag during rollout? See the [Troubleshooting Hub](../troubleshooting/overview).

@@ -155,4 +155,4 @@ Each contact method on a user profile has a tri-state verification value:
 | `false` | Pending | Blocked until verified |
 | `true` | Verified | Allowed |
 
-For more details on how verification affects dispatches, notifications, and messaging, see the [Contact Method Verification](../configuration/contact-verification) configuration guide.
+For more details on how verification affects dispatches, notifications, and messaging, see the [Contact Method Verification](../web-app/contact-verification) configuration guide.

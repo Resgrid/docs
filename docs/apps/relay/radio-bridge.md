@@ -13,7 +13,7 @@ In `radio` mode Relay bridges a two-way radio, cabled to a Windows PC, with a Re
 
 Relay only does one direction at a time (half duplex), so audio is never sent back to where it came from.
 
-The radio bridge runs on Windows only, in the desktop app or the Windows console host. It is a voice mode, so it needs the `RefreshToken` grant ([Connect to Resgrid](connect-to-resgrid.md)) and your department's Push To Talk add-on with a [voice channel](../../configuration/audio.md#voice-channels).
+The radio bridge runs on Windows only, in the desktop app or the Windows console host. It is a voice mode, so it needs the `RefreshToken` grant ([Connect to Resgrid](connect-to-resgrid.md)) and your department's Push To Talk add-on with a [voice channel](../../web-app/voice-audio#voice-channels).
 
 This page covers analog VHF/UHF radios. For Rapid Radios, Diga-Talk+ and other LTE push-to-talk radios, read this page, then [LTE donor radios](lte-donor-radios.md).
 

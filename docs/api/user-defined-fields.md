@@ -148,7 +148,7 @@ POST /api/v4/UserDefinedFields
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | `entityType` | int | Yes | Entity type enum value |
-| `fields` | array | Yes | Array of field definitions (see [Field Input](#field-input)) |
+| `fields` | array | Yes | Array of field definitions (see [Field Data Types](#field-data-types) and [Validation Rules Object](#validation-rules-object)) |
 
 **Response:** `UdfDefinitionResult` — the newly created definition with the incremented version number.
 
@@ -437,6 +437,6 @@ Values are validated server-side and saved atomically with the parent record. Va
 
 ## Related
 
-- [User Defined Fields Configuration](../configuration/user-defined-fields.md) — Admin guide for configuring field definitions, data types, and validation rules
+- [User Defined Fields Configuration](../web-app/user-defined-fields) — Admin guide for configuring field definitions, data types, and validation rules
 - [User Defined Fields (System)](../web-app/user-defined-fields.md) — System usage guide
 - [API Authentication](authentication) — How to authenticate API requests

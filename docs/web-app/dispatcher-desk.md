@@ -19,19 +19,20 @@ The desk also handles **breaks and lunches**. Dispatchers plan their breaks, eve
 
 ## Where to find it
 
-When the desk is available to you, **Shifts** in the left menu becomes a group:
+When the desk is available to you, **Shifts** in the left menu becomes a group with two entries, **Shifts** and **Dispatcher Desk**. The other desk pages open from the buttons at the top of the Dispatcher Desk board (or the **Dispatcher Desk** menu on the Shifts page):
 
 | Page | Menu path | Who can open it |
 |---|---|---|
 | **Shifts** | **Shifts → Shifts** | Everyone who can see shifts, as before. |
-| **Dispatcher Desk** (the live board) | **Shifts → Dispatcher Desk** | Dispatchers, shift managers and department admins. |
-| **Dispatcher Breaks** (break planner and coverage timeline) | **Shifts → Dispatcher Breaks**, or **Break planner** on a shift day | Dispatchers, shift managers and department admins. |
-| **Dispatcher Activity** (report) | **Shifts → Dispatcher Activity**, or the button on the board | Department admins and desk supervisors. |
-| **Dispatcher Desk Settings** | **Shifts → Dispatcher Desk Settings** | Department admins. |
-| **Dispatchers on duty** on a shift | **Shifts → New Shift** (*Dispatchers* tab) or **Edit Shift Details** | Shift managers and department admins. |
+| **Dispatcher Desk** (the live board) | **Shifts → Dispatcher Desk**, or the **Dispatch desk** tab of the [Shifts workspace](shifts#shifts-workspace) | Dispatchers, shift managers and department admins. |
+| **Dispatcher Breaks** (break planner and coverage timeline) | **Shifts → Dispatcher Desk → Dispatcher Breaks**, or **Break planner** on a shift day | Dispatchers, shift managers and department admins. |
+| **Dispatcher Activity** (report) | **Shifts → Dispatcher Desk → Dispatcher Activity** | Department admins and desk supervisors. |
+| **Dispatcher Desk Settings** | **Shifts → Dispatcher Desk → Dispatcher Desk Settings** | Department admins. |
+| **Dispatchers on duty** on a shift | **Dispatchers and other details** in the [shift editor](shifts#creating-shifts) | Shift managers and department admins. |
 | **Dispatchers on duty** on a shift day | The shift day's page | Everyone who can see the shift day. |
-| **On Duty Now** | **On Duty Now** on the Shifts page | Everyone who can see shifts. |
+| **On Duty Now** | The **On duty** tab of the Shifts workspace | Everyone who can see shifts. |
 | **Dispatcher Desk** in the Dispatch app | Side menu → **Dispatcher Desk** | Dispatchers. See [Dispatch app → Dispatcher desk](../apps/dispatch#dispatcher-desk). |
+| **Desk rosters** and **On duty** in the Dispatch app | Side menu → **Desk rosters**, **On duty** | Dispatchers and shift managers, while the Shifts workspace is on. See [Dispatch app → On duty and desk rosters](../apps/dispatch#on-duty-and-desk-rosters). |
 
 The desk pages are listed for dispatchers, members who can create shifts and department admins. Members who are none of these see **Shifts** as a single menu entry, as before.
 
@@ -51,7 +52,7 @@ The **Dispatch app login** permission is set to *Everyone* by default, so every 
 ### Getting started
 
 1. **Decide who dispatches.** Set **Dispatch app login** to your dispatcher role ([Security & Permissions](security-permissions)).
-2. **Turn routing on.** On **Shifts → Dispatcher Desk Settings**, tick **Route work to on-duty dispatchers** and choose what goes to the desk under **Send to the desk** ([Desk settings](#desk-settings)).
+2. **Turn routing on.** On **Shifts → Dispatcher Desk → Dispatcher Desk Settings**, tick **Route work to on-duty dispatchers** and choose what goes to the desk under **Send to the desk** ([Desk settings](#desk-settings)).
 3. **Put dispatchers on duty.** Add a dispatch roster to a shift ([Dispatchers on duty](#dispatchers-on-duty)), or, for teams without shifts, tick **Allow duty without a shift** or clear **Dispatchers must be on a shift**.
 4. **Plan breaks** (optional). Give the shift a break plan and press **Plan breaks** on the day ([Breaks and coverage](#breaks-and-coverage)).
 5. **Sign in.** Each dispatcher opens **Dispatcher Desk** in the Dispatch app and presses **Sign in to the desk**.
@@ -60,7 +61,7 @@ The **Dispatch app login** permission is set to *Everyone* by default, so every 
 
 A dispatcher is **on duty** when both of these are true:
 
-1. They are on a shift's dispatch roster for the shift day running now, and their place on it is approved. A department can relax this (see [Desk settings](#desk-settings)): with **Allow duty without a shift**, dispatchers may sign in without a shift (for an event, a facility or cover); with **Dispatchers must be on a shift** cleared, every dispatcher who signs in is on duty.
+1. They are on a shift's dispatch roster for the shift day running now, their place on it is approved, and they are not on [approved time off](time-off.md) or an off-duty [leave of absence](trainings/index.md#leave-of-absence). A dispatcher on leave stays on the day's dispatch roster marked **Off**: they are not counted toward **Dispatchers needed**, the coverage lane, break planning or shift reminders, and the break timeline draws their shift faded and struck through. A department can relax this (see [Desk settings](#desk-settings)): with **Allow duty without a shift**, dispatchers may sign in without a shift (for an event, a facility or cover); with **Dispatchers must be on a shift** cleared, every dispatcher who signs in is on duty.
 2. They are **signed in** to the desk in the Dispatch app.
 
 Only dispatchers who are on duty, signed in, **Available** and not already holding as much work as they can get offers.
@@ -69,7 +70,7 @@ Only dispatchers who are on duty, signed in, **Available** and not already holdi
 
 Dispatchers can work on a shift of their own (a dispatch center's A, B and C shifts) or beside the responders on the same shift. The roster is kept beside the shift: turning dispatchers on or off never changes the shift's groups, responders or sign-ups.
 
-On **New Shift** (the **Dispatchers** tab: *Dispatchers work the dispatcher desk in the Dispatch app. Choose whether this shift takes dispatchers, how many it needs and how their breaks are planned.*) and **Edit Shift Details**:
+On the shift's **Dispatch and automation** page (the button at the top of the [shift editor](shifts.md#creating-shifts), or the shift's row on the **Shifts** tab), in its **Dispatchers on duty** section. Without the Shifts workspace, the same section is on **New Shift** (the **Dispatchers** tab: *Dispatchers work the dispatcher desk in the Dispatch app. Choose whether this shift takes dispatchers, how many it needs and how their breaks are planned.*) and **Edit Shift Details**:
 
 | Field | What it does |
 |---|---|
@@ -83,7 +84,7 @@ On **New Shift** (the **Dispatchers** tab: *Dispatchers work the dispatcher desk
 
 If routing is still off, the section says *Routing work to dispatchers is turned off. Rosters and breaks still work; a department administrator can turn routing on in the dispatcher desk settings.*
 
-![Edit Shift Details with the Dispatchers on duty section: dispatchers needed, minimum on desk, break plan rows and the dispatch roster with a desk supervisor ticked](/img/web-app/dispatcher-desk/shift-dispatchers.png)
+![The shift's Dispatchers on duty section under Dispatch and automation: This shift takes dispatchers, dispatchers needed, minimum on desk, the break plan and the dispatch roster with On roster and Desk supervisor](/img/web-app/dispatcher-desk/shift-dispatchers.png)
 
 ### On a shift day
 
@@ -96,11 +97,13 @@ A shift day's page has a **Dispatchers on duty** box when the shift takes dispat
 
 Taking a standing (every-day) dispatcher off one day leaves them on the rest of the shift's days. Days that are over can no longer be changed.
 
+The same day rosters are on **Desk rosters** in the Dispatch app, one day at a time, so dispatchers can sign up or withdraw and shift managers can assign or remove dispatchers from a phone or tablet ([Dispatch app](../apps/dispatch#on-duty-and-desk-rosters)).
+
 ![A shift day's Dispatchers on duty box with an assigned supervisor, a signed-up dispatcher awaiting approval, the open positions label and the Break planner button](/img/web-app/dispatcher-desk/shift-day-dispatchers.png)
 
 ## On Duty Now page {#on-duty-page}
 
-**On Duty Now** (the button on the Shifts page and on the desk board) lists the responders on duty and, when anyone is on the desk, a **Dispatchers on duty** box with:
+**On Duty Now** (the **On duty** tab of the Shifts workspace) lists the responders on duty and, when anyone is on the desk, a **Dispatchers on duty** box with:
 
 - each dispatcher on duty or signed in, their device (phone, tablet or desktop) and a **Supervisor** badge;
 - their **Desk state** (Available, Busy, Away with the reason, On break, Offline) and **Off duty** when they are signed in without being on duty;
@@ -133,7 +136,7 @@ The page refreshes itself every minute. For a live view, use the desk board.
 | **Transfer** | The item's holder, or a supervisor | Offers the item to another on-duty dispatcher with an optional note. *No other dispatcher on duty can take it right now.* when nobody can. |
 | **View call** | Anyone | Opens the item's call. |
 
-Dispatchers take and work items in the Dispatch app; the web board is for watching the desk and supervising it. A department admin also sees **Dispatcher Desk Settings** at the top, department admins and desk supervisors see **Dispatcher Activity** (the Shifts menu and the Shifts page show it only to them), and the notice *Routing work to dispatchers is turned off…* while routing is off.
+Dispatchers take and work items in the Dispatch app; the web board is for watching the desk and supervising it. The desk pages sit inside the Shifts workspace under its **Dispatch desk** tab, and **On Duty Now** is the workspace's **On duty** tab. The buttons at the top of the board open the other desk pages: **Dispatcher Breaks** for everyone, **Dispatcher Activity** for department admins and desk supervisors (the **Dispatcher Desk** menu on the Shifts page shows it only to them too), and **Dispatcher Desk Settings** for department admins. **Dispatcher Breaks**, **Dispatcher Activity** and **Dispatcher Desk Settings** return to the board through the **Dispatch desk** tab. While routing is off the board also shows the notice *Routing work to dispatchers is turned off…*.
 
 ### Desk states
 
@@ -145,13 +148,15 @@ Dispatchers take and work items in the Dispatch app; the web board is for watchi
 | **On break** | On a break: no routed work and, by default, no desk alerts. |
 | **Offline** | Not signed in to the desk (*Signed off* in the app). |
 
+When dispatchers sign themselves off in the Dispatch app, Resgrid records the sign-off as a [level 1 signature](./signatures/index.md#signature-levels) bound to that desk session (the dispatcher and the time they signed in). It never holds up the sign-off: held work always goes back to the queue. The automatic sign-off at the end of the shift (**Sign off at the end of the shift**) is not a person's decision and is not signed.
+
 ## Breaks and coverage
 
 A break in Resgrid is a **length, not a time window**. A planned 30-minute lunch at 12:00 can be started at 11:30, and the dispatcher is then due back at 12:00. Each break has a type: **Break**, **Meal**, **Personal** or **Other**.
 
 ### The break planner
 
-**Shifts → Dispatcher Breaks** (or **Break planner** on a shift day) shows one day:
+**Shifts → Dispatcher Desk → Dispatcher Breaks** (or **Break planner** on a shift day) shows one day:
 
 - **Date** and **Shift day** (*All shift days*, or one shift day) with **Show**.
 - A timeline with one row per dispatcher (you first): their duty on each shift, and their breaks, colored **Planned break**, **On break now**, **Break taken** or **Missed**. The **Coverage** lane at the bottom marks **Below minimum** and **Breaks overlap** in 5-minute steps.
@@ -201,7 +206,7 @@ A planned break never started before the dispatcher's duty ends is recorded as *
 
 ## Desk settings
 
-**Shifts → Dispatcher Desk Settings** (department admins) is one page in five parts. Changes take effect when you press **Save settings** (*The dispatcher desk settings were saved.*).
+**Shifts → Dispatcher Desk → Dispatcher Desk Settings** (department admins) is one page in five parts. Changes take effect when you press **Save settings** (*The dispatcher desk settings were saved.*).
 
 ![Dispatcher Desk Settings: the Desk and Routing sections with routing turned on, the kinds of work sent to the desk and the offer timeout](/img/web-app/dispatcher-desk/desk-settings.png)
 
@@ -311,7 +316,7 @@ The **Emailed calls** setting decides what a call emailed to the department's **
 - With **Emails (calls saved as pending)** ticked under **Send to the desk**, each held email is offered to a dispatcher as an **Email** item, with the email and an **Open call** button. Otherwise it waits on **Pending calls** like any pending call.
 - A follow-up email that updates a call still open updates it, and a pending call is never re-dispatched by it.
 - The setting covers the department's dispatch import email only. Groups' and stations' dispatch addresses still dispatch at once, and an [intake channel](intake-channels/overview) always makes pending calls.
-- The **Generic with AI enrichment** email type ([Call import](../configuration/call-import#generic-with-ai-enrichment)) enriches every call whatever this setting says.
+- The **Generic with AI enrichment** email type ([Call import](call-import#generic-with-ai-enrichment)) enriches every call whatever this setting says.
 
 Use **Save as pending** when your dispatch center emails calls that a person should check first (wrong-district calls, duplicate pages) before your members are paged.
 
@@ -319,7 +324,7 @@ Use **Save as pending** when your dispatch center emails calls that a person sho
 
 ### Texts to the department's text-to-call number
 
-When **Text messages** is ticked, a text to the department's [text-to-call number](../configuration/text-messaging) from **someone who is not a member** becomes a desk conversation:
+When **Text messages** is ticked, a text to the department's [text-to-call number](text-messaging) from **someone who is not a member** becomes a desk conversation:
 
 - **Members keep their text commands.** A member texting `responding` or `available` is handled as before.
 - **Dispatch centers keep text-to-call.** Texts from the **Text-to-Call Source Numbers** still create calls.
@@ -331,6 +336,8 @@ When **Text messages** is ticked, a text to the department's [text-to-call numbe
 The dispatcher holding it reads and answers the texts in the Dispatch app, adds notes for the desk (never sent), and uses **Create call** to make a call from it. If nobody is free it [overflows](#overflow) into a pending call.
 
 ### Texts to the Private Inbound Dispatch Number
+
+See [Multilingual dispatch intake](intake-channels/multilingual-dispatch-intake) for language profiles, private voice handoff and location review on eligible private numbers.
 
 A department with the [Private Inbound Dispatch Number](intake-channels/dedicated-number) add-on gets every text to that number as a pending call **and** a text conversation, continued from the main Resgrid number. The desk offers the conversation as a **Text message** item linked to the pending call:
 
@@ -352,7 +359,7 @@ Members calling the number keep the voice menu. Calls to the Private Inbound Dis
 
 ## Activity report
 
-**Shifts → Dispatcher Activity** (department admins and desk supervisors) shows the desk's numbers for a date range: **From** and **To**, at most 92 days (*Up to 92 days.*), the last 7 days by default.
+**Shifts → Dispatcher Desk → Dispatcher Activity** (department admins and desk supervisors) shows the desk's numbers for a date range: **From** and **To**, at most 92 days (*Up to 92 days.*), the last 7 days by default.
 
 | Total | Counts |
 |---|---|
@@ -410,5 +417,5 @@ Step-by-step walkthroughs for each of these are in [Dispatcher Desk Walkthroughs
 | Voice | `DispatcherVoiceController` (`api/Twilio/...`): non-member callers to a department's text-to-call number are held with Twilio `<Enqueue>`; **Answer** rings the dispatcher's callback number (else profile mobile), *Press 1*, then `<Dial><Queue>` bridges. Overflow to voice intake or voicemail. `DispatcherInboundTextHandler` / `DispatcherInboundVoiceHandler` (Twilio and SignalWire) skip members and Text-To-Call source numbers |
 | v4 API | `api/v4/DispatcherDesk` (authenticated + Dispatch app login; supervisor checks per action; every POST answers `DispatcherDeskActionResult`, a refusal is `Success` false with the error name): GET `GetDesk`, `GetQueue`, `GetItem?itemId=`, `GetCoverage?from=&to=&slotMinutes=` (ISO UTC, at most 31 days), `GetBreaks?from=&to=`, `GetShiftDispatchers?shiftId=&shiftDayId=`, `GetStats?from=&to=` (supervisors, at most 92 days), `GetConfig`; POST `SignIn`, `SignOff`, `Heartbeat`, `SetAvailable`, `SetAway`, `SetCallbackNumber`, `RegisterDevice`, `UnregisterDevice`, `AcceptItem`, `DeclineItem`, `ReleaseItem`, `TransferItem`, `CompleteItem`, `LinkCall`, `SendMessage`, `AddNote`, `ConnectVoice`, `CallBack`, `SaveBreak`, `CancelBreak`, `StartBreak`, `EndBreak`, `PlanBreaks`, `SignupForDay`, `WithdrawFromDay`, `AssignToDay`, `RemoveFromDay` |
 | Permissions | Dispatcher = `PermissionTypes.DispatchAppLogin` (`IDispatchAccessService.CanUseDispatchAsync`); no new permission, feature flag, workflow trigger or add-on. Shift managers = `CreateShift` (`IAuthorizationService.GetShiftManagementScopeAsync`) |
-| Apps | Omni capability `calls.dispatcherDesk` (Dispatch variant); routes `/desk` (`?itemId=`, `?breakId=`), `/desk/item/[id]`, `/desk/item/[id]/call`, `/desk/breaks`; feature `packages/features/src/dispatcher-desk`; status bar banner `DeskStatusBar`; desk writes time out after 30 s |
+| Apps | Omni capability `calls.dispatcherDesk` (Dispatch variant); routes `/desk` (`?itemId=`, `?breakId=`), `/desk/item/[id]`, `/desk/item/[id]/call`, `/desk/breaks`, `/desk/rosters` (day rosters) and `/on-duty` (both behind `Shifts.Workspace`); feature `packages/features/src/dispatcher-desk`; status bar banner `DeskStatusBar`; desk writes time out after 30 s |
 | Admin Assist | Setting *Dispatcher desk* (`setting.DispatcherDeskConfig`, Shifts area) |

@@ -1,98 +1,107 @@
 ---
-sidebar_position: 5
-title: Emergency Management
+sidebar_position: 7
+title: Emergency Management / EOC
 ---
 
-# Setting Up an Emergency Management Agency / EOC
+# Empty-to-Live Guide: Emergency Management Agency & EOC
 
-For county, city, tribal, campus or corporate emergency-management offices that activate an **Emergency Operations Centre**, coordinate **Emergency Support Functions**, manage shelters and resource requests, and work with many partner agencies. In Resgrid a *call* is an **activation or event**, groups are **EOC sections and ESFs**, and Records carry the **situation reports, ICS forms and resource requests**.
+This step-by-step guide takes a brand-new, empty Resgrid department and configures it for a **county, municipal, tribal, university, or corporate Emergency Management office and Emergency Operations Center (EOC)** — coordinating multi-agency activations, Emergency Support Functions (ESFs), shelter operations, weather monitoring, resource requests, and FEMA/EMAC cost recovery.
 
-## 1 — Department settings
+---
 
-| Setting | Value |
-|---|---|
-| 24-hour time | On. |
-| Modules | Shifts (for activation rosters), Calendar, Documents, Notes, Records, Inventory (warehouse/caches), Checklists on; Trainings optional. |
-| Data classification (security policy) | CUI if you handle FOUO material; Government/CUI preset. |
-| Staffing reset | Off. |
+## How Resgrid Maps to an Emergency Operations Center (EOC)
 
-## 2 — Types
+| Your Emergency Management Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **EOC Activation / Disaster Event** | **Call** + **Call Templates** (`Calls`, `Templates`) | Tracks monitoring, partial, and full activations, launches an automatic EOC chat channel, and binds ICS forms and resource orders. |
+| **EOC Sections & ESF Desks (ESF-1–15)** | **Organizational Groups** (`Groups`) | Organizes Command, Operations, Planning, Logistics, Finance/Admin, and each ESF desk with section chiefs as Group Admins. |
+| **Primary EOC / Alternate EOC / Warehouse** | **Station Groups** (`Groups`) | Stores physical coordinates, cache inventory locations, and facility readiness checklists. |
+| **Mobile Command / Generator / Comms Trailer** | **Units** (`Units`) | Tracks deployable physical assets (not EOC desks — keep desks as Groups!). |
+| **SitReps, ICS Forms & Damage Assessments** | **Records + Incident Back Office** | Standardizes EOC Duty Logs, ESF Status Reports, Rapid Damage Assessments, and full ICS 202–260 forms numbered per incident. |
+| **Partner Fire / EMS / Law Visibility** | **Department Links** (`Department → Links`) | Connects local partner Resgrid departments so the EOC map displays regional units and active calls in real time. |
 
-| Type | Values |
-|---|---|
-| **Unit types** | Mobile command vehicle, Trailer (generator / comms / shelter), Drone, Vehicle. EOC sections are groups, not units. |
-| **Call types** | EOC activation, Severe weather, Flood, Wildfire, Hazmat, Power outage, Shelter opening, Resource request, Public health, Exercise, Planned event. |
-| **Call priorities** | Monitoring, Partial activation, Full activation, Emergency. |
-| **Certification types** | ICS 100/200/300/400/700/800, G-series courses, Shelter management, Damage assessment, PIO. |
-| **Document categories** | EOP & annexes, ESF checklists, MOUs, Maps, Contact rosters, Sitreps. |
+---
 
-## 3 — Groups, roles, statuses
+## Step 1 — Core Department Foundation & Data Classification
 
-- **Stations**: *Primary EOC*, *Alternate EOC*, *Warehouse* with addresses.
-- **Organisational groups**: Command, Operations, Planning, Logistics, Finance/Admin; one group per ESF (ESF-1 Transportation … ESF-15 External affairs).
-- **Roles**: EOC manager, Section chief, ESF lead, Duty officer, PIO, Liaison, Shelter manager, Damage assessor, Radio operator.
-- **Custom statuses**: personnel — Activated (in EOC) · Activated (remote) · Standing by · Off duty · Deployed to field; staffing — Available · Unavailable · Deployed; units — Available · Deployed · Out of service.
+### 1.1 Configure Department Settings & Security Policy
 
-## 4 — Personnel and partners
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)).
 
-- Invite agency staff **and** partner-agency representatives (they can belong to their own department too and switch).
-- **Contacts**: shelter operators, utilities, hospitals, media, mutual-aid coordinators; categories per ESF.
-- **Distribution lists**: `esf-leads@`, `shelters@`, `pio@` including external addresses.
-- **Department links** to every fire/EMS/law agency that shares a Resgrid department, so the EOC map shows their units.
+![Tri-County Emergency Management dashboard showing Laura Hart, active EOC activation, Setup Wizard, and live status controls](/img/setup-guides/tricounty-em-dashboard.png)
 
-## 5 — Activations (calls)
+| Setting | Recommended Value | What It Does & How It Impacts Your EOC |
+|---|---|---|
+| **Organization Type** | *Emergency Management / EOC* | Aligns Admin Assist setup guidance with EOC/ICS workflows. |
+| **Time Zone & 24-Hour Time** | Local zone + **24-Hour On** | Standardizes operational periods, SitRep cutoffs, and FEMA time logs. |
+| **Disable Auto-Available** | **On** | Keeps activated EOC staff and deployed assets from flipping back to *Available* after 1 hour. |
+| **Personnel Staffing Reset** | **Off** | Activation staffing is managed deliberately by operational period shifts. |
+| **Data Classification & Policy** | *Government / CUI* preset (`Security → Security Policy`) | Enforces MFA, audit retention, and strong session lifetimes for FOUO/CUI emergency data. |
+| **Modules** | Enable Calls, Mapping, Shifts, Calendar, Documents, Notes, Records, Inventory, Checklists, Incident Back Office, Weather Alerts, and Department Links. | Keeps the EOC workspace complete without clutter. |
 
-- Create an **EOC activation** call with priority *Partial* or *Full*; dispatch to the section groups and ESF roles; the incident chat channel becomes the EOC channel.
-- Use **scheduled calls** for planned events (parades, elections) and **call templates** for each activation level.
-- **Check-in timers**: *IC* 60-minute briefing cadence.
-- **Weather alerts**: subscribe every county zone; threshold *Warning* → duty officer; *Watch* → notes.
+---
 
-### Dispatcher desk
+## Step 2 — EOC Sections, ESFs, Roles, Types & Activation Statuses
 
-For an EOC call center, turn on the free [dispatcher desk](../web-app/dispatcher-desk) during activations: dispatch-only sign-up shifts per operational period (with approval), **Allow duty without a shift** for spontaneous volunteers, and a [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) with texts and voice intake so residents can report damage. Each report is offered to a call taker on duty in the Dispatch app. See [Emergency management walkthrough](dispatcher-desk-scenarios#emergency-management).
+### 2.1 Configure Types & Priorities
 
-## 6 — Records (EOC pack and ICS forms)
+Open **Department Menu → Types** ([Types Configuration](../web-app/types-configuration)):
+- **Unit Types:** *Mobile Command Post*, *Comms / Generator Trailer*, *Hazmat Trailer*, *Drone / UAS*, *Support Vehicle*.
+- **Call Types:** *EOC Activation*, *Severe Weather*, *Flood*, *Wildfire*, *Hazmat Release*, *Power Outage*, *Shelter Opening*, *Resource Request*, *Public Health*, *Planned Event*, *Exercise*.
+- **Call Priorities:** *Emergency / Full Activation* (Critical Alert), *High / Partial Activation*, *Medium / Enhanced Monitoring*, *Routine / Steady State*.
+- **Certification Types:** *ICS-100/200/300/400*, *IS-700/800*, *G-Series EOC Courses*, *Shelter Manager*, *Damage Assessor*, *PIO*.
 
-From the **EOC Coordination Pack**: *EOC Duty / Shift Log* (Quick entry, one per duty officer shift) and *Agency / ESF Status Report* (Review required, one per ESF per operational period). From the **Disaster Field Assessment Pack**: *Rapid Needs / Initial Damage Assessment* (with photo coordinates retained). From **Incident Support**: ICS 202, 205, 209, 211, 213RR, 214, 215, 260. Number ICS forms **per incident**. Use the **Exercise / AAR** pack after every exercise. Legal holds and records requests handle post-event public-records demands.
+### 2.2 Build Sections, ESFs & Custom Statuses
 
-**Deployments** track EMAC / state resource orders your agency requests or hosts.
+1. **Stations & Groups (`Groups`):** Create Station groups for *Primary EOC*, *Alternate EOC*, and *Logistics Warehouse*; create Organizational groups for each ICS Section (*Command*, *Operations*, *Planning*, *Logistics*, *Finance/Admin*) and each ESF (*ESF-1 Transportation* through *ESF-15 External Affairs*).
+2. **Roles (`Personnel → Manage Roles`):** *EOC Manager*, *Section Chief*, *ESF Lead*, *Duty Officer*, *PIO*, *Liaison*, *Shelter Manager*, *Damage Assessor*, *Radio Operator*.
+3. **Custom Statuses (`Department Menu → Custom Statuses`):** Assign clear **Meanings (Base Types)** on every option:
+   - **Personnel:** *Activated (In EOC)* (`On Scene`), *Activated (Remote)* (`On Scene`), *Deployed to Field* (`Responding`), *Standing By* (`Available`), *Off Duty* (`Unavailable`).
+   - **Units:** *Available* (`Available`), *Deployed* (`On Scene`), *En Route* (`Responding`), *Out of Service* (`Maintenance`).
 
-## 7 — Resource orders and logistics
+---
 
-- **Resource orders**: municipalities request cots, generators, pumps; the EOC fills from the warehouse or partner departments.
-- **Inventory**: warehouse and trailers as locations; cots, blankets, water, MREs as bulk with reorder points; generators, radios, satellite phones as serialized assets; deployable caches as kits; issue to external agencies via an *External* location.
-- **Checklists**: *EOC readiness* (Department, monthly: generators, comms, supplies), *Shelter site inspection* (per shelter group, annual), *Trailer pre-deployment* (Unit).
-- **Work orders** (Readiness Pro): generator monthly run and annual load test, trailer inspections.
+## Step 3 — Staff, Partner Agencies & App Rollout
 
-## 8 — Communication
+- **Staff & Partner Liaisons:** Invite core staff and external partner agency representatives (Resgrid users can belong to multiple departments and switch seamlessly under **Profile → Your Departments**).
+- **Partner Directory & Links:** Load shelter operators, utilities, hospitals, and mutual-aid coordinators under [Contacts](../web-app/contacts) (with shelter capacity & shutoffs as Pre-Plans), build external [Distribution Lists](../web-app/distribution-lists) (`esf-leads@`, `shelters@`), and establish [Department Links](../web-app/department-links) with local fire/EMS agencies so their live units appear on your EOC map.
+- **Roll Out the Resgrid Apps:**
+  - **EOC Wall Displays → [Big Board](../apps/big-board):** Dedicated monitors for Active Incidents/Activations, ESF/Section Staffing, Regional Map, Weather, and Shift Roster.
+  - **EOC Manager & Section Chiefs → [Incident Command (IC)](../apps/ic):** Live ICS organizational lanes, incident objectives, PAR check-ins, and chronological command log.
+  - **EOC Call Center / Duty Desk → [Dispatch App](../apps/dispatch):** Multi-panel intake console with **Dispatcher Desk** for public damage reports and shelter inquiries.
+  - **Field Damage Assessors & Liaisons → [Responder App](../apps/responder):** Offline damage assessment records with GPS-tagged photos, activation pages, and operational-period shift signups.
 
-- **Messages** with acknowledgement responses for activation notices.
-- **Chat**: custom channels per ESF with role rules; urgent messages for recalls; export transcripts after each activation.
-- **Notifications**: *Document added* (EOP category) → section chiefs; *Weather alert received*.
-- **Workflows**: *Call created (EOC activation)* → email all ESF leads + post to the EOC Teams channel; *Record finalized (ESF status)* → compile into the sitrep export nightly.
-- **Big Board** on the EOC wall; **Incident Command app** for the EOC manager.
-- **Connect** public profile for community preparedness posts.
+![Tri-County Emergency Management Calls Dashboard showing Level 2 EOC Activation - Riverbend Flood Watch, Mobile Command Post, and district map](/img/setup-guides/tricounty-em-calls.png)
 
-## 9 — Workforce & Business Ops
+---
 
-- **Certifications** (free): ICS-100/200/300/400, IS-700/800, CEM/AEM for staff and ESF partners in your department; role requirements on *EOC section chief* (ICS-300 + IS-800) in **Warn only**.
-- **Deployment Finance** (free): every EMAC or state deployment your county sends or receives as a deployment (*Cost recovery*), created by recording the external order under **Deployments → External orders**; daily time reports and expenses with receipts build the reimbursement package; the time CSV feeds the finance section.
-- **Cal OES MARS** (Business Ops, California operational areas): agency profile, agreements and F-42s for fire and rescue resources dispatched through the mutual-aid system; the readiness dashboard before fire season.
-- **Contacts**: shelter operators, ESF partners and vendors with pre-plans (occupant loads, shutoffs) and site files (floor plans of shelters).
+## Step 4 — Activations, Weather Alerts, Call Center Desk & Incident Back Office
 
-See the [Workforce & Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+- **Activation Templates (`Department Menu → Templates`):** Build reusable templates for *Level 3 Monitoring*, *Level 2 Partial Activation*, and *Level 1 Full Activation* pre-targeting the right section groups and ESF roles.
+- **Weather Alerts (`Department Menu → Weather Alerts`):** Subscribe to every county NWS zone; route *Warnings* to the Duty Officer and log *Watches* to EOC Notes.
+- **Public Damage / EOC Call Center (`Dispatcher Desk` + `Dedicated Number`):** During activations, enable [Dispatcher Desk](../web-app/dispatcher-desk) with sign-up call-taker shifts per operational period, **Allow duty without a shift** for spontaneous trained volunteers, and a [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) so residents can call or text storm damage directly into the dispatch queue ([Emergency Management Walkthrough](dispatcher-desk-scenarios#emergency-management)).
+- **Extended Multi-Period Operations (`Incident Back Office`):** For multi-day disasters, activate [Incident Back Office](../web-app/incident-back-office/overview) to run formal Planning periods, Logistics resource requests & lodging, Finance budgets/procurement, Lifeline Coordination Boards, and Demobilization checklists.
 
-## Using Resgrid Relay
+![Incident Command board organizing active divisions, accountability check-ins, and incident objectives](/img/apps/ic/command-board.png)
 
-Relay can turn partner agencies' emails into Resgrid **messages** to EOC staff (group-message addresses on your own domain) or into calls, **bridge** an EOC radio net to Resgrid PTT for staff working remotely, and **record** every PTT transmission for the activation's record and after-action report. See [Relay for emergency management](../apps/relay/use-cases.md#emergency-management-and-eocs).
+---
 
-## First-week checklist
+## Step 5 — EOC Records, Warehouse Logistics, EMAC Finance & Readiness
 
-- [ ] Sections and ESFs as groups; leads as group admins
-- [ ] Activation templates for partial and full activation
-- [ ] Weather zones subscribed and tested
-- [ ] EOC Duty Log and ESF Status Report definitions published
-- [ ] Warehouse inventory initialised; one resource order run end-to-end
-- [ ] Department links to partner agencies established
-- [ ] ICS course types added from the template gallery
-- [ ] Deployment created from an external order and a time report approved
+- **EOC Records & ICS Forms (`Records`):** Publish *EOC Duty / Shift Log* (Quick Entry), *Agency / ESF Status Report* (Review Required per operational period), *Rapid Needs / Initial Damage Assessment* (retaining photo GPS coordinates), ICS 202/205/209/211/213RR/214/215/260 numbered **per incident**, and the *Exercise / AAR* pack. Use [Legal Holds & Disclosures](../web-app/records/legal-holds-and-disclosures) for post-disaster FOIA / public records compliance.
+- **Warehouse Cache & Resource Orders (`Inventory`, `Orders`, `Checklists`):** Track cots, blankets, MREs, and bottled water as bulk inventory with reorder points; track generators, satellite phones, and radios as serialized assets; track external municipal loans via [Resource Orders](../web-app/resource-orders). Schedule monthly *EOC Readiness*, *Generator Load Test*, and annual *Shelter Site Inspection* checklists.
+- **EMAC / State Cost Recovery (Free — `Business Ops → Deployment Finance`):** Record incoming and outgoing state/EMAC resource orders under [Deployment Finance](../web-app/business-ops/deployment-finance), collect daily time reports and expense receipts from Responder, and export reimbursement packages (plus [Cal OES MARS](../web-app/business-ops/cal-oes-mars) for California operational areas).
+- **Certifications, Workforce Pro & Relay:** Track ICS-100–400/IS-700/800 free under [Certifications](../web-app/business-ops/certifications); assign after-action tasks and operational-period signed handovers with [Workforce Pro](../web-app/workforce-pro/index.md); and bridge EOC radio nets with [Resgrid Relay](../apps/relay/use-cases.md#emergency-management-and-eocs).
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Admin Assist → Setup Report** shows zero missing status meanings and MFA enforced on admin/EOC accounts.
+- [ ] All ICS sections and ESFs exist as Groups with leads designated as Group Admins.
+- [ ] Partial and Full Activation Call Templates and Weather Alert zones are verified.
+- [ ] EOC Duty Log, ESF Status Report, and Rapid Damage Assessment definitions are published.
+- [ ] At least one partner agency **Department Link** displays cleanly on the EOC map and **Big Board**.
+- [ ] One tabletop activation runs end-to-end from Activation Call → IC Board → SitRep Record → AAR.
+
+Troubleshooting partner visibility, alerts, or offline field assessments? Visit the [Troubleshooting Hub](../troubleshooting/overview).

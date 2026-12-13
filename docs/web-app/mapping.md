@@ -160,7 +160,7 @@ A shape with a hole, or one cut into several parts, can be selected, deleted and
 
 ![Import a layer](/img/web-app/mapping/layer-import.png)
 
-Every point, line and polygon in the file becomes a shape with its own name, description, color and folder; multi-part shapes are split and polygons keep their holes. Places that only have an address (no coordinates) are left out, and the import says how many: import those as [POIs](#importing-pois) instead, which locates them from their address. POI import takes KML, KMZ and CSV only, so put those places in a KML or KMZ file, or list them in a CSV with an address column, before importing them — a GeoJSON file has to be converted first. See [Importing a Layer](../configuration/mapping-layers#importing-a-layer-kml-kmz-geojson) for the file rules and limits.
+Every point, line and polygon in the file becomes a shape with its own name, description, color and folder; multi-part shapes are split and polygons keep their holes. Places that only have an address (no coordinates) are left out, and the import says how many: import those as [POIs](#importing-pois) instead, which locates them from their address. POI import takes KML, KMZ and CSV only, so put those places in a KML or KMZ file, or list them in a CSV with an address column, before importing them — a GeoJSON file has to be converted first. See [Importing a Layer](mapping#importing-a-layer-kml-kmz-geojson) for the file rules and limits.
 
 While the event runs, the layer is switched on on every map (web, Omni and the mobile apps), whatever **Is Visible By Default** says. Clicking a shape opens its name, folder and description:
 
@@ -236,7 +236,7 @@ A file over 10 MB is refused too (*The file is too large: it must be smaller tha
 
 **The import runs in the background.** Accepted files are queued (*… was queued for import (N entries). Imports run in the background and usually start within a minute; their progress is listed below.*), so a spreadsheet of a few thousand addresses never times out the page. The **Imports** panel at the bottom of **Manage POIs** (and of the import page) lists the last 10 imports: the department's for admins, a hydrant manager's own otherwise. While an import is running the panel updates itself every 10 seconds; **Refresh** reloads the page you are on.
 
-<!-- SHOT: /img/web-app/mapping/poi-imports-panel.png | Imports panel on Manage POIs: one import Locating addresses with a retry line, one Complete with its report lines -->
+![Imports panel on Manage POIs: one import Locating addresses with a retry line, one Complete with its report lines](/img/web-app/mapping/poi-imports-panel.png)
 
 | Column | Shows |
 |---|---|
@@ -384,7 +384,7 @@ For example, with the order *Officer*, *Paramedic*, *Firefighter*, where Officer
 | Officer, Paramedic | Officer icon (Officer is first) |
 | Firefighter | Standard person pin (Firefighter has no icon) |
 
-See [Personnel Roles](../configuration/personnel-roles#role-order-and-map-icons).
+See [Personnel Roles](personnel#role-order-and-map-icons).
 
 ### Status and priority icons
 
@@ -447,7 +447,7 @@ The sheet has the same sections as the web page (status and priority colors with
 
 **Mapping → Visualizations** turns your call history, responses and unit movement into map overlays: call heat maps ("where are our hot zones?"), counts per area, response times by area, calls far from a station, where units and members went, and recorded paths. Start from the built-in library, adjust it, and save your own versions.
 
-<!-- Screenshot pending: /img/web-app/mapping/visualizations.png (library + call hot zones heat map) and visualizations-customize.png (Customize tab). Needs a dev database migrated to M0288. -->
+![Map Visualizations showing the Visualization Library and Call hot zones heat map overlay](/img/web-app/mapping/visualizations.png)
 
 **Where to find it:** the **Visualizations** button at the top of the Mapping page, or search "heat map" in the omnibar. Anyone who can view calls can open it.
 

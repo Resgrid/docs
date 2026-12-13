@@ -1,70 +1,94 @@
 ---
-sidebar_position: 11
-title: Multi-Agency Dispatch Centre
+sidebar_position: 15
+title: Multi-Agency Dispatch Center
 ---
 
-# Setting Up a Multi-Agency Dispatch Centre
+# Empty-to-Live Guide: Multi-Agency Dispatch Center
 
-For a county or regional dispatch centre, a mutual-aid coordination centre, or a dispatch company that pages and tracks several independent departments. In Resgrid every agency keeps **its own department** (roster, units, settings, records) and the centre is a department too, joined to each agency by a **department link**. Links share active calls and unit/personnel status in the direction you choose, and **resource orders** move units between agencies.
+This step-by-step guide takes a brand-new, empty Resgrid department and builds a **county/regional 911 dispatch center, mutual-aid coordination center, or shared dispatch service** that pages, monitors, and coordinates **multiple independent agencies** while preserving every agency's full autonomy over its own roster, units, records, and NERIS reporting.
 
-## 1 — Structure
+---
 
-| Piece | How to set it up |
-|---|---|
-| **Centre department** | Its own personnel are the dispatchers (role *Dispatcher*); stations = the centre and any backup centre; usually no units. |
-| **Agency departments** | Each agency follows its own guide ([fire](fire-department), [EMS](ems-agency) …) and administers itself. |
-| **Department links** | From the centre's **Department → Links**, create a link to each agency (the agency accepts it). Choose what is shared: *active calls*, *units*, *personnel status* — typically calls **to** the agency and status **from** the agency. |
-| **Dispatcher permissions** | In each agency, the link grants the centre the ability to create calls in that agency; the agency keeps close/delete rights. |
+## How Resgrid Maps to a Multi-Agency Dispatch Center
 
-## 2 — Dispatching through links
+| Your Dispatch Center Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Dispatch Center** | **Center Department** (its own Resgrid account) | Houses your dispatchers, center shifts, Dispatcher Desk queue, regional weather zones, and center Big Board displays. |
+| **Member Fire / EMS / Rescue Agencies** | **Agency Departments** (each its own Resgrid account) | Every member agency keeps full control of its own personnel, units, custom statuses, records, and NERIS ID. |
+| **Cross-Agency Dispatch & Live Status Feed** | **Department Links** (`Department → Links`) | Connects the center to each agency with explicit directional permissions (calls *to* agencies; live unit/personnel status *from* agencies). |
+| **Regional Mutual-Aid Moves** | **Resource Orders** (`Orders`) | Requests specific unit types across agencies (e.g., *2 Tenders to Station 4*), tracks agency fills, and audits returns. |
+| **Call-Taker Queue & Break Coverage** | **Dispatcher Desk + Dedicated Number** | Offers incoming calls, texts, and intake requests one-at-a-time to on-duty dispatchers with minimum-staffing break rules. |
+| **Workstation Console & Wall Displays** | **Dispatch App + Big Board** | Gives every dispatcher a multi-panel console across linked agencies and displays regional unit availability on center monitors. |
 
-- Dispatchers use the **Dispatch app** (or the web) signed in to the **centre** department. The New Call page lists linked agencies' units and groups as dispatch targets.
-- A call created for an agency lives in **that agency's** department (its numbering, its records, its notifications); the centre sees it on its own dashboard through the link.
-- **Run cards** are configured per agency (the agency's types and units). A regional standard of *Structure fire* cards in every agency keeps behaviour consistent.
-- **Email / SMS import**: CAD pages can go to each agency's import address; or the centre creates calls by hand.
+---
 
-### Dispatcher desk
+## Step 1 — Set Up the Center Department & Dispatcher Shifts
 
-In the centre department, turn on the [dispatcher desk](../web-app/dispatcher-desk) so pending calls, partner agencies' [intake channel](../web-app/intake-channels/overview) requests and the public's texts to a [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) are offered to the dispatchers on duty, one at a time. Use dispatch-only day and night shifts with two **Desk supervisors**, **Minimum on desk** 4 with **Prevent breaks below the minimum**, and **Plan breaks** at the start of each shift. With Enhanced AI, set the number's SMS channel to **Enhanced AI** so texters are asked for their location while they wait. See [Multi-agency dispatch center walkthrough](dispatcher-desk-scenarios#multi-agency).
+1. Create the **Center Department** and configure **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)):
+   - **Organization Type:** *Dispatch Center / PSAP*.
+   - **Time Zone & 24-Hour Time:** Regional time zone + **24-Hour On**.
+   - **Disable Auto-Available:** **On**.
+   - **Security Policy:** Enforce **2FA / MFA** for every dispatcher and supervisor under **Security → Security Policy**.
+2. Create **Station Groups** for your Primary Dispatch Center and Backup Center, and create Personnel Roles for *Dispatcher*, *Desk Supervisor*, and *Center Director*.
+3. Grant **Dispatch App Login**, **Create Call**, and **Close Call** to *Dispatcher* and *Desk Supervisor* roles under **Security → Permissions**.
+4. Build dispatch-only day/night shifts under **Shifts** ([Shifts](../web-app/shifts)) with **This shift takes dispatchers** enabled so supervisors schedule seats, enforce minimum staffing, and stagger lunches cleanly.
 
-## 3 — The Big Board and mapping
+---
 
-- Run the **Big Board** in the centre with linked departments' units and calls visible.
-- Mapping shows units from every linked agency (subject to each agency's *view unit locations* permission and the link's sharing settings).
-- **Weather alerts** subscribed for the whole region in the centre department.
+## Step 2 — Link Every Member Agency via Department Links
 
-## 4 — Resource orders
+Each participating fire, EMS, or rescue agency completes its own operational guide ([Fire](fire-department), [Volunteer Fire](volunteer-fire-department), [911 EMS](ems-agency), etc.), and agrees on shared regional Call Type & Priority naming so dispatchers see consistent labels.
 
-Use **Orders** for cross-agency moves: the centre (or an agency) raises an order (*2 tenders to Station 4 for water shuttle*), agencies **fill** it with specific units, and fills are accepted/returned — with the whole exchange audited. Agencies with Records can log the same order as a **deployment** with the order document as a snapshot.
+Open **Department Menu → Links → New Link** ([Department Links](../web-app/department-links)):
 
-## 5 — Communication
+![Department Links configuration page connecting a dispatch center to member agencies](/img/web-app/links/index.png)
 
-- **Chat**: create a custom channel in the centre department for coordinators; incident channels stay inside the owning agency.
-- **Messages / distribution lists**: `chiefs@` across agencies via contacts.
-- **Workflows** in the centre: *Call created* → post to the regional Discord; in each agency: *Call created* → local notifications.
-- **Communication tests** run per agency.
+1. Generate an invite link from the **Center Department** to each member agency (the agency's administrator accepts and configures sharing).
+2. Configure directional sharing on each link:
+   - **Calls:** Share **Center → Agency** so dispatchers signed into the center can create and dispatch calls directly into the target agency's department (preserving that agency's own call numbering, run cards, notifications, and NERIS records!).
+   - **Units & Personnel Status:** Share **Agency → Center** so the center's **Dispatch** console, **Mapping** view, and **Big Board** show live apparatus availability across the entire county.
+   - **Permissions:** Grant the center *Create Call* permission on the link while letting each agency retain *Close / Delete* rights (or grant both if the center closes calls).
 
-## 6 — Records and reporting
+---
 
-Records stay per agency (each agency's NERIS identity and definitions). The centre uses **Reports → Active calls and resources** and its own Run records for centre activity; for regional statistics ask agencies to schedule **report exports** to a shared mailbox, or use **saved reports** per agency.
+## Step 3 — Roll Out Dispatch Consoles, Big Board & Dispatcher Desk
 
-## 7 — Workforce & Business Ops
+### 3.1 Configure Dispatch Workstations & Wall Monitors
 
-- **Certifications** (free): dispatcher credentials (EMD, CPR, state telecommunicator certification as custom types) with role requirements on *Dispatcher* in **Warn only**; the compliance report for accreditation.
-- **Deployment Finance** (free): if the centre coordinates mutual-aid strike teams for member agencies, the sending agency records the external order under **Deployments → External orders** and owns the resulting deployment in its own department.
-- **Invoicing** (Business Ops): bill member agencies per call or per month with a rate card (*Dispatched call* flat per call, *Dispatcher hour*) and billing profiles per agency contact; aging for the board.
+- **Every Dispatcher Position → [Dispatch App](../apps/dispatch)** (desktop Electron or browser on dual monitors): Dispatchers sign into the **Center Department**, view linked agencies' units/calls, select targets from linked agencies on **New Call**, and monitor real-time unit status timers.
+- **Center Video Wall → [Big Board](../apps/big-board):** Displays aggregated active calls, linked agency units with amber/red status-timer warnings, regional map, and regional **Weather Alerts**.
 
-See the [Workforce & Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+![Resgrid Dispatch Console on a workstation showing Active Calls, Units, live Map, Activity Log, Personnel, Notes, and PTT bar](/img/apps/dispatch/console.png)
 
-## Using Resgrid Relay
+![Resgrid Big Board wall display showing Calls, Units, Personnel, regional Map, and live summary counters](/img/apps/bigboard/home.png)
 
-On a self-hosted installation, one Relay **SMTP dispatch** server in hosted mode can take your CAD's email for every agency you dispatch, using each agency's dispatch codes on your own domain, and each agency can add a **recorder** and a **dispatch tone-out** for its PTT channels. See [Relay for multi-agency dispatch centers](../apps/relay/use-cases.md#multi-agency-dispatch-centers).
+### 3.2 Activate Dispatcher Desk & Intake Channels (Free)
 
-## Setup checklist
+Turn on [Dispatcher Desk](../web-app/dispatcher-desk) in the Center Department so pending calls, partner [Intake Channel](../web-app/intake-channels/overview) requests, and public SMS/voice messages to a [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) route fairly to free on-duty dispatchers:
 
-- [ ] Centre department created; dispatchers with the Dispatcher role and Dispatch app login permission
-- [ ] Each agency linked; sharing directions verified with a test call
-- [ ] Regional call type / priority naming agreed and applied in every agency
-- [ ] Big Board running with linked units visible
-- [ ] One resource order filled and returned end-to-end
-- [ ] Dispatcher certification types added; agency billing profiles created if you invoice members
+- Configure two **Desk Supervisors** per shift and set **Minimum on desk** (for example, `4`) with **Prevent breaks below the minimum** enabled.
+- Supervisors click **Plan Breaks** at shift start to stagger meals without dipping below minimum staffing ([Multi-Agency Walkthrough](dispatcher-desk-scenarios#multi-agency)).
+- With **Enhanced AI**, set the SMS channel to **Enhanced AI** so texters are automatically asked for location and incident details while waiting for a live dispatcher to accept the thread.
+
+---
+
+## Step 4 — Mutual-Aid Resource Orders, Communication & Regional Reporting
+
+- **Cross-Agency Resource Orders (`Orders`):** When a major fire needs mutual aid (*2 Water Tenders to Station 4*), raise an order under [Resource Orders](../web-app/resource-orders). Member agencies fill the order with specific units, and every acceptance and release is audited. Sending agencies can log the same order under **Deployments → External Orders** for cost recovery.
+- **Regional Communication:** Create a coordinators' channel in **Chat** (incident channels remain cleanly inside each owning agency), build a `chiefs@` [Distribution List](../web-app/distribution-lists) across agencies, subscribe the center to all regional NWS **Weather Alert** zones, and run per-agency [Communication Tests](../web-app/communication-tests).
+- **Records & Regional Reporting:** Incident records and NERIS submissions stay inside each owning agency; the center uses **Reports → Active Calls & Resources** plus its own activity logs, and agencies can schedule automated [Reports & Exports](../web-app/records/reports-and-exports) to a shared regional mailbox.
+- **Certifications, Agency Billing & Workforce Pro:** Track dispatcher EMD/CPR/Telecommunicator credentials free under [Certifications](../web-app/business-ops/certifications); bill member agencies per call or monthly via [Invoicing](../web-app/business-ops/invoicing) (Business Ops); and keep signed shift-change supervisor handover logs and callback follow-ups under [Workforce Pro](../web-app/workforce-pro/index.md).
+- **Resgrid Relay (Optional):** Self-hosted regional centers can run one [Resgrid Relay](../apps/relay/use-cases.md#multi-agency-dispatch-centers) SMTP dispatch server in hosted mode to route county CAD emails into every linked agency on your own domain, plus PTT voice recording and tone-out.
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Center Department** configured with MFA enforced and dispatch-only shifts created.
+- [ ] Every member agency linked via **Department Links** with call dispatch and live unit status verified on a test call.
+- [ ] Regional Call Type and Priority names aligned across member agencies.
+- [ ] **Dispatch** app workstations and **Big Board** wall monitors verified showing linked agency units and calls.
+- [ ] **Dispatcher Desk** minimum staffing and **Plan Breaks** verified across one shift handover.
+- [ ] One cross-agency **Resource Order** created, filled by a member agency, and returned end-to-end.
+
+Need help troubleshooting linked unit visibility, break rules, or call dispatch routing? Visit the [Troubleshooting Hub](../troubleshooting/overview).

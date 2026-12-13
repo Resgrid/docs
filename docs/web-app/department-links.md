@@ -77,6 +77,14 @@ Comprehensive personnel view from the linked department:
 - Role assignments
 - Sorted by action weight then name
 
+### Shift roster {#shift-roster}
+When a department ticks **Shift roster** in a link's sharing settings, the other department gets **View roster** on the link. It shows, for the next 7 days:
+- Who is on duty, with their groups and roles
+- The open positions
+- Names only, never contact details; members hidden from personnel lists are counted but not named
+
+The sharing department must have Shifts turned on. The link is checked again on every read, so turning the share off or disabling the link stops it at once. See [Sharing the roster](shifts.md#sharing-the-roster).
+
 ## Setup examples
 
 | Department type | How to set it up |
@@ -93,6 +101,7 @@ Comprehensive personnel view from the linked department:
 | `GetActiveCallsList` | Active calls from linked department |
 | `GetUnitsList` | Units from linked department |
 | `GetPersonnelList` | Personnel from linked department |
+| `/User/ShiftSharing/LinkedRoster?linkId=` | The linked department's shift roster (share type 6 `Roster`; `DepartmentLinks.DepartmentShareRoster` / `LinkedDepartmentShareRoster`, M0456) |
 
 ### Interactions with Other Modules
 | Module | Interaction |

@@ -30,7 +30,7 @@ Feature flag: `Records.Investigations`; requires the *View restricted records* p
 | **Evidence** | Evidence number, kind, collected from / on, storage location, current custodian. **Transfer custody** records who gave, who received, why, when and the resulting state (including transfer to an external party such as a lab). |
 | **Case notes** | Dated notes with subject and body. |
 | **Referrals** | Referrals to law enforcement, insurers, prosecutors, with agency and status. |
-| **Findings** | Cause classification (accidental, natural, incendiary, undetermined), cause detail, origin description, incident summary, **recommends amendment**. **Record findings** sends them for approval; a reviewer or the lead (other than the author) **approves** or **returns** them. |
+| **Findings** | Cause classification (accidental, natural, incendiary, undetermined), cause detail, origin description, incident summary, **recommends amendment**. **Record findings** sends them for approval; a reviewer or the lead (other than the author) **approves** them by signing at [level 2](../signatures/) (a fresh second-factor check, or a passkey), or **returns** them. The signature covers the case, the findings' author and time, the cause and the amendment recommendation; recording findings again needs a new approval. |
 | **Access audit** | Who opened the case and when. |
 | **Export packet** | A packet of the case for the prosecutor or insurer. |
 

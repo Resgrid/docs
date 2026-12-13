@@ -95,3 +95,7 @@ Removes an audio stream. Validates department ownership.
 | **Personnel** | Users synced with VoIP provider |
 | **Dashboard** | Voice channels accessible from main interface |
 | **Contact Verification** | Voice call dispatches are gated by home/mobile number verification status |
+
+:::tip Troubleshooting PTT & Voice
+If members cannot hear channel audio or Bluetooth PTT keys do not transmit, see [Troubleshooting Apps, Offline & Voice](../troubleshooting/apps-offline-and-voice).
+:::

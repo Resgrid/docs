@@ -1,254 +1,121 @@
 ---
 sidebar_position: 5
+title: Big Board
 ---
 
 # Big Board
 
-Resgrid Big Board is a cross-platform application designed for **station displays, command centers, and situational awareness dashboards**. It features a fully customizable widget-based dashboard where users can add, remove, resize, and rearrange information panels to create the perfect overview for their operational needs. The app is primarily optimized for large screens — wall-mounted displays, desktop monitors, and tablets.
+**Resgrid Big Board** is a customizable wall-display and situational-awareness dashboard built for **fire stations, EMS bases, dispatch rooms, Emergency Operations Centers (EOCs), and briefing rooms**. Compose your display from live widgets — Calls, Units, Personnel, Map, Unit Alerts, Summary counters, Shift Roster, Weather, Notes, and Clock — and mount it on a station TV, monitor, or command tablet.
 
 <AcademyVideo id="04-apps" />
 
 ## Ideal Use Cases
 
-- **Station Wall Displays** — Mount a TV or monitor at a fire station or EMS base showing live personnel status, active calls, units, and a map with real-time positions.
-- **Emergency Operations Centers (EOC)** — Customizable dashboards for command staff showing aggregated department statistics, call summaries, and resource availability.
-- **Command Vehicles** — Laptop or tablet-mounted dashboard for incident commanders needing a real-time overview of all resources, weather, and active incidents.
-- **Remote Monitoring** — Web or desktop app for chief officers and administrators to monitor department activity from home or office.
-- **Briefing Rooms** — Display department status during shift briefings with personnel staffing summaries and upcoming calls.
+- **Station Wall Displays** — Mount a TV in the day room or apparatus bay showing live calls, apparatus statuses, personnel staffing, and an auto-updating district map.
+- **Emergency Operations Centers (EOC)** — Build dedicated multi-widget situational awareness screens for command staff and agency liaisons.
+- **Unit Status Timer Monitoring** — Keep the **Unit Alerts** widget visible so supervisors spot apparatus that have stayed in *Responding*, *On Scene*, or *At Hospital* past department thresholds.
+- **Shift Briefings & Remote Monitoring** — Give chief officers and duty supervisors a single-glance summary of department readiness on desktop, tablet, or browser.
 
 ## Supported Platforms
 
-| Platform | Support Level | Details |
-|----------|:------------:|---------|
-| **iOS** | ✅ Full | iPad optimized for large screen dashboards |
-| **Android** | ✅ Full | Tablet optimized with responsive widget grid |
-| **Web** | ✅ Full | Full web support with Docker deployment via nginx |
-| **macOS** | ✅ Full | Electron — DMG packages (1400×900 default window, 800×600 minimum) |
-| **Windows** | ✅ Full | Electron — NSIS installer |
-| **Linux** | ✅ Full | Electron — AppImage packages |
+| Platform | Support Level | Best Fit |
+|----------|:------------:|----------|
+| **Web (Browser)** | Full | Station wall TVs, Chromebooks, kiosk displays, and Docker deployments |
+| **macOS / Windows / Linux** | Full | Desktop station monitors and command centers (1400×900 default window) |
+| **iPadOS / Android Tablets** | Full | Command vehicles and portable EOC tablets |
 
-## Operations & Features
+## Step-by-Step: Setting Up a Station Display
 
-### Customizable Widget Dashboard
+### 1. Sign In and Add Widgets
 
-The home screen is a **drag-and-drop widget grid** where users can compose their own dashboard layout:
+When you first sign in to **Big Board**, the dashboard starts blank so you can choose only the panels your station needs:
 
-- **Add widgets** via a floating action button (+) menu
-- **Remove widgets** in edit mode
-- **Resize widgets** by adjusting width and height in grid units (1–4 columns)
-- **Rearrange widgets** by dragging to new positions on the grid
-- **Edit mode toggle** to enter/exit layout customization
-- Widget layout is **persisted** via MMKV storage and survives app restarts
+1. Tap **Add Widget** (or tap the gear icon in the top-right bar to open **Configure Dashboard**).
+2. Select a widget tab along the top (**Calls**, **Units**, **Personnel**, **Map**, **Unit Alerts**, **Scheduled Calls**, **Calls Summary**, **Units Summary**, **Personnel Status Summary**, **Personnel Staffing Summary**, **Shift Roster**, **Weather**, **Notes**, or **Time**).
+3. Toggle which columns appear, reorder columns with the up/down arrows, and adjust font sizes so text is readable from across the bay.
+4. Tap **+ Add to dashboard**, repeat for your other widgets, then tap **Done**.
 
-### Available Widgets
+![Big Board Configure Dashboard screen showing widget tabs, visible column toggles, column order controls, and Add to dashboard button](/img/apps/bigboard/configure.png)
 
-#### Personnel Widget
-Displays a table of all department personnel with their current information:
-- **Configurable columns**: Group, Staffing, Status, Roles, Timestamp
-- **Sort responding to top**: Prioritize personnel who are responding
-- **Hide not responding / unavailable**: Filter out inactive personnel
-- **Custom status text**: Override the display text for responding, not responding, and unavailable statuses
-- **Font size**: Adjustable from 4pt to 30pt for readability at a distance
-- **Group filtering**: Hide specific groups from the display
-- **Group sort order**: Custom weighted sorting for groups
+### 2. Arrange and Resize Your Wall Display
 
-#### Units Widget
-Displays all department units with their current status:
-- **Configurable columns**: Station, Type, State, Timestamp
-- **Font size**: Adjustable from 4pt to 30pt
-- **Group filtering**: Hide specific groups
-- **Group sort order**: Custom weighted sorting
-- **Status timer highlighting**: When the department has [unit status timers](../web-app/department-settings) set, units that have sat in a status too long move to the top in amber (warning) or red (alert) with the time in status. Acknowledged units keep their edge colour with a check mark; muted units show a muted bell and drop back into the list.
+Back on **Dashboard**, your live widgets immediately begin updating in real time over SignalR:
 
-#### Unit Alerts Widget
-A compact panel listing only the units that are over a unit status timer, most urgent first.
+![Big Board Dashboard displaying Calls, Units, Personnel, Map, Calls Summary, and Units Summary widgets for Cedar Valley Fire & Rescue](/img/apps/bigboard/home.png)
 
-Dispatchers (anyone with the **Create Call** permission) can tap an alert to:
-- **Acknowledge** it: the unit stays in the list, marked *Seen by* with their name, so everyone knows it is being handled.
-- **Mute** it: the unit moves into a collapsed *Muted* section until the status changes, or for 15, 30 or 60 minutes. When a timed mute runs out, the unit comes back as acknowledged.
-- **Add a note** explaining the situation, e.g. *"MUG not departed, technical malfunction reported."* or *"Second crew member unavailable, alternative ambulance dispatched."* A department can make the note a required reason with **Reason when acknowledging**, next to the unit status timers: for alerts only, or for warnings and alerts. Acknowledge and Mute then stay disabled until a reason is entered.
-- **Clear** an acknowledgement to show the alert at full strength again.
+- Tap **Edit** (top right) to drag widgets into a new layout, resize them across grid columns, or remove panels you no longer need.
+- Layout changes are saved locally on the device and restored automatically after browser or TV restarts.
+- Turn on **Settings → Keep Alive** so the TV or tablet never dims or goes to sleep.
 
-Acknowledgements are shared: every Big Board in the department updates right away. They only cover the status the unit was in. When the unit reports a new status, the acknowledgement ends. A unit acknowledged at the warning level comes back unacknowledged when it reaches the alert level. Status timers only highlight units on the board; they do not send pages or notifications.
+### 3. Monitor Full-Screen Views from the Side Menu
 
-#### Calls Widget
-Displays active dispatch calls:
-- **Configurable columns**: ID, Name, Timestamp, Reporting User, Priority, Address
-- **Show linked calls**: Option to display calls linked to other calls
-- **Font size**: Adjustable for readability
+Even with a tailored dashboard on the home screen, officers can open full-screen views anytime from the side menu: **Calls**, **Personnel**, **Units**, **Map**, **Contacts**, **Notes**, and **Protocols**.
 
-#### Map Widget
-Interactive **Mapbox GL** map with live pins:
-- **Configurable zoom level**
-- **Toggle markers**: Show/hide calls, stations, units, personnel
-- **Show linked calls**: Display calls linked to the active call
-- **Hide labels**: Clean map view for distance viewing
-- **Status and priority colors**: call pins take the color of the call's priority and unit and personnel pins the color of their status, with the department's [uploaded icons](../web-app/mapping#custom-map-icons) and status icons ([icons by status and priority](../web-app/mapping#icons-by-status-and-priority))
-- **Custom center coordinates**: Set latitude and longitude for the default view
+![Big Board full-screen Units view showing all department apparatus, status badges, and station assignments](/img/apps/bigboard/units.png)
 
-#### Weather Widget
-Live weather display for the department area:
-- **Unit selection**: Standard, Metric, or Imperial
-- **Custom coordinates**: Set latitude and longitude for weather data
-- Based on the department's configured map center by default
+![Big Board full-screen Map view displaying live calls, hospitals, apparatus, and street tiles](/img/apps/bigboard/map.png)
 
-#### Notes Widget
-Department notes display:
-- **Category filter**: Show notes from a specific category
-- **Include uncategorized**: Option to show/hide notes without categories
+## Available Widgets & What Each Shows
 
-#### Time Widget
-Large clock display for station wall displays:
-- **24-hour or 12-hour format**
-- **Show/hide seconds**
+### Calls Widget
+Displays active dispatch calls with configurable columns (**ID**, **Name**, **Address**, **Timestamp**, **Priority**, **Dispatched**), column ordering, linked-call toggle, and adjustable font size.
 
-#### Personnel Status Summary Widget
-Aggregated summary of personnel statuses across the department:
-- **Font size**: Adjustable for distance viewing
-- **Show colours**: Colour-coded status counts
+### Units Widget
+Lists department apparatus with configurable columns (**Name**, **Station**, **Type**, **State**, **Updated**), group filters, group sort order, and font size. When your department configures [unit status timers](../web-app/department-settings), units exceeding a threshold automatically float to the top highlighted in **amber** (warning) or **red** (alert) showing elapsed time in status.
 
-#### Personnel Staffing Summary Widget
-Aggregated summary of personnel staffing levels:
-- **Font size**: Adjustable
-- **Show colours**: Colour-coded staffing counts
+### Unit Alerts Widget
+A focused panel showing only units that have exceeded a unit status timer, sorted most urgent first. Dispatchers (members with the **Create Call** permission) can tap an alert to:
 
-#### Units Summary Widget
-Aggregated summary of unit statuses:
-- **Font size**: Adjustable
-- **Show available / responding / on scene**: Toggle which status categories appear
+- **Acknowledge** — Marks the alert *Seen by (name)* across every Big Board in the department so everyone knows it is being addressed.
+- **Mute** — Moves the unit to a collapsed *Muted* section until its status changes or for 15, 30, or 60 minutes (returning as acknowledged when a timed mute expires).
+- **Add a note** — Records the explanation (required if your department enables **Reason when acknowledging** in Department Settings).
+- **Clear** — Restores full visual alerting.
 
-#### Calls Summary Widget
-Aggregated summary of call statistics:
-- **Font size**: Adjustable
-- **Show recent call**: Display the most recent call
-- **Show priority counts**: Breakdown by call priority
-- **Max priorities to show**: Limit how many priority levels appear
+Status timers highlight units on Big Board and the Dispatch console; they do not send push pages or text messages.
 
-### Widget Configuration Screen
-Each widget has a dedicated configuration tab accessible from the Configure screen:
-- **Visible columns** toggles for table-based widgets
-- **Filter options** to hide certain data
-- **Font size sliders** for readability at distance
-- **Widget dimension sliders** (width/height in grid units)
-- Per-widget specific options
+### Personnel Widget
+Displays department personnel with configurable columns (**Name**, **Group**, **Staffing**, **Status**, **Roles**, **Timestamp**), optional *Sort responding to top*, *Hide not responding / unavailable*, custom status display labels, group filtering, and adjustable font size.
 
-### Additional Screens
+### Map Widget
+Interactive street map displaying live pins for calls, units, personnel, stations, and POIs using your department's [uploaded map icons](../web-app/mapping#custom-map-icons) and [status/priority colors](../web-app/mapping#icons-by-status-and-priority). Configure default zoom, center coordinates, marker visibility toggles, linked calls, and label hiding.
 
-#### Calls
-- View all active calls with priority indicators and search
-- **Create new calls** with name, nature, priority, type, contact info, five location input methods (address, GPS, what3words, Plus Code, map picker), and dispatch selection
-- **Call detail view** with notes, images, files, and turn-by-turn navigation
-- Edit and close existing calls
+### Summary & Roster Widgets
+- **Calls Summary** — Active call count, optional breakdown by priority, and most recent call.
+- **Units Summary** — Total units with counts for Available, Responding, and On Scene.
+- **Personnel Status Summary & Personnel Staffing Summary** — Color-coded counts across personnel statuses and staffing levels.
+- **Shift Roster** — Shows shifts on duty now and up next, on-duty counts, open slots, and roles still needed (available when the [Shifts workspace](../web-app/shifts.md#shifts-workspace) is enabled).
+- **Weather Widget** — Local weather conditions (Imperial, Metric, or Standard) centered on your department's map coordinates or custom coordinates.
+- **Notes Widget** — Station announcements and bulletins filtered by category.
+- **Time Widget** — High-visibility 12-hour or 24-hour station clock with optional seconds.
 
-#### Personnel
-- View all department personnel with status and staffing information
+### Push-to-Talk Voice & Audio Streams
+Big Board also supports joining department **LiveKit WebRTC** voice channels (including BLE PTT headsets) and playing department radio/scanner **Audio Streams** directly from the station display computer.
 
-#### Units
-- View all department units with current statuses
+## Settings & What Each Option Does
 
-#### Contacts
-- Department contact directory with detail views and notes
+| Setting | Default | What It Does | How It Impacts Your Display |
+|---------|---------|--------------|-----------------------------|
+| **Server** | Resgrid Cloud | Selects Resgrid Cloud or a custom self-hosted API URL. | Only change for self-hosted deployments. |
+| **Login Info** | Signed-in account | Account used to authenticate the wall display. | Best practice: create a dedicated read-only station account (e.g., `station1-board`) so personal password resets do not sign out the TV. |
+| **Theme** | System | Switches between Light, Dark, and System appearance. | Dark mode reduces brightness in sleeping quarters and dark dispatch rooms. |
+| **Language** | English | Sets the display interface language. | Translates standard UI text while honoring department terminology. |
+| **Keep Alive** | Off | Prevents the operating system or screen from sleeping. | Turn **On** for every mounted station display or kiosk. |
+| **SignalR Status (Side Menu)** | Connected | Shows live WebSocket connection health plus a manual **Reconnect** button. | Whenever a unit or call updates, Big Board reloads fresh status data from the server so the TV never shows stale information. |
+| **Bluetooth Device** | None | Pairs BLE PTT headsets (AINA PTT, B01 Inrico, HYS). | Optional for command post displays used as radio consoles. |
 
-#### Notes
-- Department notes list with detail view
+## Self-Hosted Docker Deployment (Optional)
 
-#### Protocols
-- Emergency response protocols/SOPs with detail sheets
-
-#### Map
-- Full-screen interactive Mapbox map with pins and detail modals
-- Web-specific map implementation
-
-### Push-to-Talk Voice (LiveKit)
-- **LiveKit WebRTC** voice channels for communication
-- Microphone toggle with mute/unmute
-- Audio routing to Bluetooth, speaker, or earpiece
-- **CallKeep integration** for OS-level VoIP
-- **Bluetooth PTT headsets**: AINA PTT, B01 Inrico, HYS support
-
-### Audio Streams
-- Listen to department audio streams (scanner feeds, dispatch radio)
-- Play/pause streaming audio
-
-### Notifications
-- **Push notifications** via Firebase Cloud Messaging with Notifee
-- Android notification channels per call priority
-- iOS critical alert support
-- **In-app notification inbox** powered by Novu
-
-### Real-Time Updates (SignalR)
-- Persistent WebSocket connection for real-time event updates
-- Personnel status/staffing, unit status, and call updates propagate instantly to all widgets
-- Unit statuses are reloaded from the server on every update (never from a cached copy), and an update that arrives while a reload is already running triggers one more reload, so the board matches the web dashboard
-- Auto-reconnect with status display in the sidebar
-- Manual reconnect button available in the side menu
-
-## Navigation Structure
-
-- **Sidebar/Drawer** with navigation to: Home (Dashboard), Calls, Personnel, Units, Contacts, Notes, Protocols, Map, Configure, Settings
-- **SignalR connection status** displayed in the sidebar with reconnect button
-- **Logout** from the sidebar
-
-## Settings & Configuration
-
-| Setting | Description |
-|---------|-------------|
-| **Server URL** | Custom API endpoint for self-hosted deployments |
-| **Login Info** | Update username and password |
-| **Theme** | Light, Dark, or System |
-| **Language** | English, Spanish, or Arabic |
-| **Keep Alive** | Prevent screen from sleeping (essential for station wall displays) |
-| **Background Geolocation** | Enable/disable background GPS tracking |
-| **Bluetooth Device** | Scan and pair BLE PTT headsets |
-
-### Docker Deployment
-
-The web version can be deployed as a Docker container for station displays:
+For dedicated station kiosks running self-hosted infrastructure, the web build of Big Board can be served via Docker:
 
 ```bash
-# Build and run with Docker Compose
 docker-compose up -d
-
-# Or build manually
+# Or build and run directly:
 docker build -t resgrid-bigboard-web .
 docker run -p 3000:80 --env-file .env.docker resgrid-bigboard-web
 ```
 
-## Hardware & Permission Requirements
+## Related Documentation
 
-### Required Hardware
-| Hardware | Required | Purpose |
-|----------|:--------:|---------|
-| Internet | **Yes** | API, SignalR, push notifications |
-| Large Screen | Recommended | Dashboard widgets are optimized for large displays (TV, monitor, tablet) |
-| Speaker | Optional | Audio streams and voice playback |
-| Microphone | Optional | PTT voice communication |
-| GPS | Optional | Position tracking |
-| Bluetooth LE | Optional | External PTT button devices |
-
-### iOS Permissions
-| Permission | Reason |
-|------------|--------|
-| Bluetooth Always | BLE PTT device connectivity |
-| Microphone | PTT voice communication |
-
-**Background Modes**: remote-notification, audio, bluetooth-central, voip
-
-**Entitlements** (production): Critical alerts and time-sensitive notifications
-
-### Android Permissions
-| Permission | Reason |
-|------------|--------|
-| Wake Lock | Keep device awake for continuous display |
-| Record Audio | PTT voice |
-| Capture Audio Output | Audio routing for PTT/voice |
-| Post Notifications | Push notifications (Android 13+) |
-| Foreground Service | Background services |
-| Foreground Service (Microphone) | Voice in foreground service |
-| Foreground Service (Connected Device) | BLE in foreground service |
-| Foreground Service (Media Playback) | Audio stream in foreground service |
-
-### Desktop (Electron)
-- Default window size: 1400×900 pixels (minimum 800×600)
-- External links open in the default system browser
-- macOS dock icon support with window recreation
+- [Apps Overview](overview) — Choose the right Resgrid app for each device.
+- [Department Settings](../web-app/department-settings) — Configure Unit Status Timers and Map Center coordinates.
+- [Troubleshooting: Maps, GPS & Routes](../troubleshooting/maps-gps-and-routes) — Fix blank maps or incorrect default zoom on wall displays.

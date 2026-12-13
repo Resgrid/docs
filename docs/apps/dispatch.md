@@ -33,9 +33,13 @@ Resgrid Dispatch is a cross-platform application designed for **dispatchers and 
 
 The dispatch console is the primary interface, providing a multi-panel view that adapts to screen size and orientation:
 
-- **Tablet Landscape** — 3-column layout: Calls & Units | Map & Activity Log | Personnel, Notes & PTT
+- **Desktop & Tablet Landscape** — 3-column layout: Active Calls & Units | Map & Activity Log (with Radio Log, Actions, Check-Ins, Unit timers, and Weather alerts tabs) | Personnel, Notes & PTT
 - **Tablet Portrait** — 2-column layout: Calls, Units & Personnel | Map, Notes, PTT & Activity Log
-- **Phone** — Single column scrollable layout with all panels stacked
+- **Phone (Mobile Console)** — Compact stats ribbon and swipeable tabs (**Active Calls**, **Units**, **Personnel**, **Map**, **Activity**) with persistent bottom PTT bar
+
+![Resgrid Dispatch Console on desktop showing live stats header, Active Calls, Units, district Map, Activity Log tabs, Personnel, Notes, and PTT bar](/img/apps/dispatch/console.png)
+
+![Resgrid Dispatch Console on a phone showing stacked mobile tabs for Active Calls, Units, Personnel, Map, and Activity](/img/apps/dispatch/console-mobile.png)
 
 #### Stats Header
 Real-time statistics banner displaying:
@@ -59,14 +63,14 @@ Real-time statistics banner displaying:
 - **Select a unit** to view details and track in the activity log
 - When call filter is active, shows dispatched units and their statuses
 - **Set unit status** directly from the panel for call-related operations
-- **Release from call** (Omni): while the console is filtered to a call, the **−** button on a unit dispatched to it stands the unit down while the call stays open. Confirm, with **Notify** on by default. The unit leaves the call's lists and is free for the next call; see [Releasing a unit or person from a call](../web-app/dispatch-calls#releasing-a-unit-or-person-from-a-call)
+- **Release from call**: while the console is filtered to a call, the **−** button on a unit dispatched to it stands the unit down while the call stays open. Confirm, with **Notify** on by default. The unit leaves the call's lists and is free for the next call; see [Releasing a unit or person from a call](../web-app/dispatch-calls#releasing-a-unit-or-person-from-a-call)
 
 #### Personnel Panel
 - List of all department personnel with current status and staffing
 - **Select personnel** to view details and track in the activity log
 - When call filter is active, shows dispatched personnel
 - **Set personnel status** directly from the panel
-- **Release from call** (Omni): the **−** button on a person in the filtered list releases them from the call. A released person is left out of the call's list even when the group or role they were reached through is still on the call
+- **Release from call**: the **−** button on a person in the filtered list releases them from the call. A released person is left out of the call's list even when the group or role they were reached through is still on the call
 
 #### Personnel & Unit Action Panels
 - When a personnel member or unit is selected, a dedicated actions panel appears in the activity log area
@@ -75,7 +79,7 @@ Real-time statistics banner displaying:
 - View detailed information about the selected resource
 
 #### Map Widget
-- Embedded **Mapbox GL** map with auto-fetched pins for personnel, units, stations, and calls
+- Embedded interactive street map with auto-fetched pins for personnel, units, stations, and calls
 - Pins use the department's [uploaded icons](../web-app/mapping#custom-map-icons) for unit types, call types, POI types and personnel roles, in the browser, the desktop app and on tablets
 - Call pins take the color of the call's priority and unit and personnel pins the color of their status ([icons by status and priority](../web-app/mapping#icons-by-status-and-priority)); pins redraw when a status or call changes, in the browser and desktop app as well as on tablets
 - Role icons also show in the personnel panel, the combined resources list and the personnel list (inside each person's status ring), beside each role on a person's screen, and in the dispatch recipient picker beside every role and person
@@ -103,27 +107,31 @@ Real-time statistics banner displaying:
 - All transmissions logged in the activity log with participant, timestamp, and duration
 
 ### Call Management
+
+![Resgrid Dispatch New Call form showing Call Templates, Priority and Type selectors, and Location from POI / Address / Coordinates fields](/img/apps/dispatch/new-call.png)
+
+![Resgrid Dispatch Call Details screen showing embedded street map, action buttons, and Info/Protocols/Steps/Dispatched/Activity/Command/Records tabs](/img/apps/dispatch/call-detail.png)
+
 - **Create new calls** with:
   - Name, nature/description, priority, and type
   - Contact name and information
   - **Five location input methods**: address search, GPS coordinates, [what3words](https://what3words.com), Plus Code search, and interactive map picker. A call saved with a typed address that was never searched is geocoded by the server when it is created, so it still gets a location; a department that makes the location *required* needs a real point (search, coordinates or map pick)
-  - **Location from POI**, a **Destination** and a pre-defined **Route** (Omni; see [below](#call-locations-destinations-and-routes))
+  - **Location from POI**, a **Destination** and a pre-defined **Route** (see [below](#call-locations-destinations-and-routes))
   - External ID and Reference ID (the referring system's case or ticket numbers)
-  - **Dispatch selection**: multi-select users, groups, roles, units, or everyone. The picker lists every unit, group, role and person whatever their status (it no longer shows *Everyone* alone when opened before the lists finish loading). If nobody is picked, the call is created for information only and pages nobody: choose *Everyone* to page the whole department.
+  - **Dispatch selection**: multi-select users, groups, roles, units, or everyone. The picker lists every unit, group, role and person whatever their status. If nobody is picked, the call is created for information only and pages nobody: choose *Everyone* to page the whole department.
   - The location map on New Call and Edit Call draws only the **available** units and personnel near the call, so it shows who can be sent; busy resources stay in the picker with their status for reassigning
   - **Schedule dispatch** for a future time (web and desktop), or **Save as pending (do not dispatch yet)**: the call is saved and numbered, nobody is notified and the field apps do not see it; any recipients picked are kept as the proposed dispatch. The button becomes **Save Pending Call** and the call opens on **Pending Calls**
-- **Call detail view** with priority header, static map preview, and action buttons
+- **Call detail view** with priority header, interactive map preview, and action buttons
   - A pending call shows a *Pending — not yet dispatched* banner with **Dispatch**; a scheduled call shows *Scheduled for* its time with **Dispatch now**
   - Add notes, attach images, attach files, route to call in native Maps
-  - Tabbed content: Info, Contact, Protocols, Dispatched resources, Timeline, and **Route** (Omni) on a call with a route
+  - Tabbed content: Info, Protocols, Steps, Dispatched, Awaiting, Activity, Notes & files, Check-In, Command, Video, Records, History, and **Route** on a call with a route
   - Info shows the **Location POI**, the destination (a point of interest, or its address, **Destination Coordinates** and **Destination what3words**) and the **Route**; the call's map can switch between the call location and its destination
-  - **Dispatched** tab (Omni): a **−** button on each unit and person releases them from the open call. Below the list, *Released from this call* shows who was released, when and by whom. Group and role rows have no button: release the person instead
+  - **Dispatched** tab: a **−** button on each unit and person releases them from the open call. Below the list, *Released from this call* shows who was released, when and by whom. Group and role rows have no button: release the person instead
   - Close call (permission-gated) — **Notify everyone on the call** (on by default) tells the dispatched personnel, groups, roles, units and command team it closed; a call under an active incident command is refused with the reason shown
 - **Edit call** with the same form schema as creation
-- Web-specific implementations (`.web.tsx`) for call views, creation, and editing
 
 ### Call locations, destinations and routes
-The Omni call form and call page work like the System's [locations, destinations and routes](../web-app/dispatch-calls#locations-destinations-and-routes):
+The Dispatch call form and call page work like the System's [locations, destinations and routes](../web-app/dispatch-calls#locations-destinations-and-routes):
 
 - **Location from POI** — pick any of the department's points of interest, searchable by name, type and address; it fills the address and the pin. Moving the location away afterwards unlinks it (*The location was moved away from …, so the call will not be linked to it*).
 - **Destination** — switch between **Point of interest** (searchable, as before) and **Address or point**: a destination address (looked up by the server), a latitude and longitude (pasting *lat, lon* into either field fills both), what3words, a plus code (only finds the point) or **Pick destination on map**. Switching clears the other kind: a call has one destination. The department's *Destination* field rule covers both.
@@ -133,29 +141,29 @@ The Omni call form and call page work like the System's [locations, destinations
 
 The same location and route fields are on pending and scheduled calls, and on the recurring call form (with **Destination address**, **Destination location** and **Route**).
 
-<!-- Screenshots to take: Omni Dispatch New Call with Location from POI, Destination "Address or point" and a picked route; call page Route tab with a run. -->
-
 ### Routes
-**Routes** in the side menu (Omni) shows the department's routes to the dispatch desk, read only:
+**Routes** in the side menu shows the department's routes to the dispatch desk, read only:
 
 - **Running** — every route in progress or paused: plan, unit, status, progress, the next stop and when it started. A run started for a call names it (*Call 26-153: Dialysis transfer*) and the call opens from there. Tap a run to see it with its stops. The list refreshes every minute while open, and on pull.
 - **Plans** — the department's route plans with their status (Active first), searchable by name, description and unit. A plan opens its **Route Preview**: the map with the route line, start (*S*) and end (*E*), the stops, travel mode, distance and time with and without stops, and a warning when the stops changed after the route was calculated.
 
 The two lists need the Route View permission; previewing an active plan only needs access to calls. Starting, checking in and managing plans stay on the web [Routes](../web-app/routes) pages and in the Unit app. The route preview also opens from the call form, a call's Route tab and the Incident Command and Unit apps.
 
-<!-- Screenshots to take: Omni Dispatch Routes > Running with a call-linked run; Routes > Plans; Route Preview. -->
-
 ### Destinations
-**Destinations** in the side menu (Omni, after POIs) is the dispatch desk's view of the department's [destinations](../web-app/destinations), refreshed each time it opens and on pull:
+**Destinations** in the side menu (after POIs) is the dispatch desk's view of the department's [destinations](../web-app/destinations), refreshed each time it opens and on pull:
+
+![Resgrid Dispatch Destinations screen showing hospital availability badges, capability filter chips, Diversion warning on St. Mary's Regional Hospital, and Set availability actions](/img/apps/dispatch/destinations.png)
 
 - **Availability** — every destination with its type, address, availability badge (*Open*, *Limited*, *Diversion*, *Closed*), capabilities (struck through when down), the note and *Until …*. Search, *All* and *Not open* chips, type and capability chips, and a count line (*Open · Limited · Diversion · Closed*); the tab's badge counts the destinations that are not open. **Set availability** opens the **Destination availability** sheet: the status, **Not available now** (the capabilities it offers), **What was reported** (*e.g. ED capacity overload, CT down*) and **Lasts** (*Until changed*, *1 h* … *24 h*). Saving needs a connection and permission to create calls. Tap a row for the POI's details.
 - **Capabilities** — each capability with how many destinations offer it and how many cannot provide it now; press one to list those destinations on the Availability tab.
 - **Rules** — read only: the suggestions setting (*Off*, *Suggest destinations*, *Suggest and fill in*) with its preferred capability window, and each [destination rule](../web-app/destinations#destination-rules) with when it applies, its destination types and what it requires and prefers. Rules are set on the web (*Rules and suggestions are set on the web under Mapping → POIs → Destination Rules.*).
 
-The IC app sets availability from a destination's POI details instead. A dispatcher setting a unit's transport status gets the same ranked, rule-aware destination list as the Unit app ([Unit status destinations](../web-app/destinations#in-the-apps)).
+The [Incident Command (IC) app](ic) sets availability from a destination's POI details instead. A dispatcher setting a unit's transport status gets the same ranked, rule-aware destination list as the Unit app ([Unit status destinations](../web-app/destinations#in-the-apps)).
 
 ### Pending and Scheduled Calls
 Both are under **Calls** in the side menu (Pending Calls shows a count badge) and behind the console's tiles. They work like the System's [pending and scheduled calls](../web-app/dispatch-calls#pending-and-scheduled-calls).
+
+![Resgrid Dispatch Pending Calls queue showing Call #26-0415 with Dispatch and Cancel Call actions](/img/apps/dispatch/pending-calls.png)
 - **Pending Calls** — calls waiting for a dispatcher, oldest first, with search: number, name, type, priority, address and when it was received. **Dispatch** opens the recipient picker with any proposed recipients already selected; confirming sends the call and it moves to the active calls. **Cancel Call** closes it as Cancelled without notifying anyone. Pending calls come from *Save as pending* here or on the web, from another system through the API (`IsPending`), from [intake channels](../web-app/intake-channels/overview) and the [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number), or from emailed calls the department saves as pending. A call from an intake channel shows where it came from and any screening badge (*Enhanced AI: likely not an incident*); **Dismiss as Spam** (block the sender on by default) cancels it without notifying anyone ([Spam screening](../web-app/intake-channels/overview#spam-screening)). With the [dispatcher desk](#dispatcher-desk) on, pending calls are also offered to the dispatchers on duty.
 - **Scheduled Calls** — calls waiting for their dispatch time, with **Dispatch now** to send one early and **Reschedule** on the call.
 
@@ -171,7 +179,7 @@ Under **Calls** in the side menu, next to Scheduled Calls, they work like the Sy
 
 When your department turns on the [dispatcher desk](../web-app/dispatcher-desk), the Dispatch app is where dispatchers take the work it routes: pending calls, scheduled calls coming up for review, texts, phone calls and emailed calls. Work is offered to one free dispatcher at a time, with a push notification and a sound, and anything nobody can take waits in a shared queue. Because it works the same on a phone as on a tablet or desktop, a dispatcher can cover the desk from anywhere: **Dispatcher On-The-Go**.
 
-Open it from the side menu: **Dispatcher Desk** (its badge counts the work offered to you plus the work waiting). A **desk status bar** across the top of every screen shows *Offered N · Held N · Waiting N* and your next desk action, so you can keep working the console, the map or a call while signed in. Only members with the **Dispatch app login** permission can use the desk (*You are not a dispatcher* otherwise); if the department has not turned it on, the screen says *The dispatcher desk is turned off* and that a department administrator can turn it on under **Shifts > Dispatcher Desk Settings**.
+Open it from the side menu: **Dispatcher Desk** (its badge counts the work offered to you plus the work waiting). A **desk status bar** across the top of every screen shows *Offered N · Held N · Waiting N* and your next desk action, so you can keep working the console, the map or a call while signed in. Only members with the **Dispatch app login** permission can use the desk (*You are not a dispatcher* otherwise); if the department has not turned it on, the screen says *The dispatcher desk is turned off* and that a department administrator can turn it on under **Shifts > Dispatcher Desk > Dispatcher Desk Settings**.
 
 ![Dispatch app Dispatcher Desk on a tablet: My work, Waiting and Recent lists on the left, the team board on the right, and the desk status bar at the top](/img/apps/dispatch/desk-board.png)
 
@@ -244,6 +252,8 @@ Add an optional **Note** and press **Complete**. A call dispatched or closed som
 
 #### Text threads from the Private Inbound Dispatch Number
 
+See [Multilingual dispatch intake](../web-app/intake-channels/multilingual-dispatch-intake) for language matching, translated captions, reviewed replies and requesting a reporter’s location.
+
 A text to the department's [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) comes to the desk as a **Text message** linked to its pending call, with a **Text thread**:
 
 - The top line says who is answering: *Enhanced AI is asking the texter questions until a dispatcher connects.*, *The texter is waiting for a dispatcher.* or *Connected with (name).* Messages are labeled **Texter**, **Enhanced AI**, **Resgrid** (automatic texts such as the welcome) and the dispatcher's name. *Replies go out from* (the main Resgrid number).
@@ -304,6 +314,15 @@ A desk push opens its item (on a phone as its own screen, on a tablet picked bes
 #### Sounds
 
 The Dispatch app has **its own sound set**, so a dispatcher can tell it apart from the Responder or Unit app on the same device: the modern call, status, message and alert sounds in a distinct dispatch tone, plus five desk sounds: **work offered**, **work waiting too long**, **new message** in a conversation you hold, **break reminder** and **break over**. The other apps keep their sounds.
+
+### On duty and desk rosters {#on-duty-and-desk-rosters}
+
+With the [Shifts workspace](../web-app/shifts.md#shifts-workspace) on, the side menu has two more screens:
+
+- **On duty**: who is on duty now from every roster (shifts, unit crews and dispatchers), by group, and who starts later today.
+- **Desk rosters** (under Dispatcher Desk): who dispatches on each shift of a day, one day at a time (**Previous day**, **Today**, **Next day**), with *N of M dispatchers* and how many more are needed. Dispatchers **Sign up** and **Withdraw** on shifts that allow it; shift managers **Assign** and **Remove** dispatchers. A shift that has ended can no longer change. It is the same roster as a shift day's [Dispatchers on duty](../web-app/dispatcher-desk#on-a-shift-day) box.
+
+Both refresh by themselves when the roster changes and say so when the roster cannot be read, rather than showing an empty list.
 
 ### Additional Screens
 - **Calls list** — searchable paginated list of all calls
@@ -378,24 +397,28 @@ Names a department sets under [Terminology](../web-app/department-settings#termi
 
 ## Settings & Configuration
 
-| Setting | Description |
-|---------|-------------|
-| **Server URL** | Custom API endpoint for self-hosted deployments |
-| **Login Info** | Update username and password |
-| **Theme** | Light, Dark, or System |
-| **Language** | English, Spanish, or Arabic |
-| **Keep Alive** | Prevent screen from sleeping (important for dispatch workstations) |
-| **Background Geolocation** | Enable/disable background GPS tracking |
-| **Bluetooth Device** | Scan and pair BLE PTT headsets |
+![Resgrid Dispatch Settings screen showing Server, Login Info, Shared device, Preferences, Navigation App, and Push Notifications with test alert sounds](/img/apps/dispatch/settings.png)
 
-### Environment Variables
+| Setting | Default | What It Does | How It Impacts Your Dispatch Desk |
+|---------|---------|--------------|----------------------------------|
+| **Server** | Resgrid Cloud | Points Dispatch to Resgrid Cloud or a self-hosted API URL. | Hosted users leave this unchanged; self-hosted agencies enter their API endpoint. |
+| **Login Info** | Signed-in account | Shows the current dispatcher account and updates credentials. | Call creations, status overrides, and Dispatcher Desk handoffs are attributed to this user. |
+| **Sign-in and security** | Password | Configures passkeys, biometric unlock, and active device sessions. | Enables faster, audited sign-in on dispatch tablets and workstations. |
+| **Shared device** | Off | Supports rapid dispatcher switching on shared center consoles. | Keeps shift changes fast without losing call attribution. |
+| **Theme** | System | Light, Dark, or System appearance. | Dark mode reduces eye strain in dimly lit dispatch centers. |
+| **Language** | English | Sets the interface language. | Translates built-in labels while preserving department terminology. |
+| **Navigation App** | Device default | Picks which maps app opens if a mobile dispatcher launches directions. | Helpful for mobile coordinators working from the field. |
+| **Push Notifications & Test Alert Sounds** | Registered on login | Registers this device for Dispatch-specific push tones and lets you test sounds. | Uses a distinct Dispatch sound set so dispatchers can tell desk offers apart from Responder alerts. |
+| **Keep Alive** | Off | Prevents the display from sleeping while Dispatch is open. | Recommended **On** for dedicated console workstations and tablets. |
+| **Bluetooth Device** | None | Scans and pairs BLE PTT headsets (AINA PTT, B01 Inrico, HYS). | Enables hands-free radio transmission on LiveKit voice channels. |
+
+### Self-Hosted Environment Variables (Optional)
 
 | Variable | Purpose |
 |----------|---------|
 | `MAINTENANCE_MODE` | Enable/disable application maintenance mode |
 | `INACTIVITY_TIMEOUT_MINUTES` | Configurable lockscreen inactivity timeout |
 | `BASE_API_URL` | API server hostname |
-| `MAPBOX_PUBKEY` | Mapbox public access token for maps |
 | `SENTRY_DSN` | Sentry error tracking DSN |
 | `COUNTLY_APP_KEY` / `COUNTLY_SERVER_URL` | Countly analytics configuration |
 

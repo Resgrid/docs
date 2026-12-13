@@ -1,99 +1,126 @@
 ---
-sidebar_position: 8
+sidebar_position: 9
 title: Security & Facilities
 ---
 
-# Setting Up a Security Company, Campus Security or Facilities Team
+# Empty-to-Live Guide: Security Company, Campus Security & Facilities Team
 
-For contract security companies with many client sites, campus / healthcare / corporate security departments, and facilities teams that respond to alarms, incidents and service requests. In Resgrid a **client site is a station group**, a **patrol vehicle or post is a unit**, an **incident or request is a call**, and patrol logs and incident reports are **records**.
+This step-by-step guide takes a brand-new, empty Resgrid department and configures it for a **contract security company managing multiple client sites, a hospital/university/corporate campus security department, or an enterprise facilities response team**.
 
-## 1 — Department settings
+---
 
-| Setting | Value |
-|---|---|
-| 24-hour time | On. |
-| Use branding in emails | On (clients see your logo). |
-| Staffing reset | At shift boundaries → *Off duty*. |
-| Suppress notifications for | *Off duty*. |
-| Mapping settings | Personnel location TTL 15 min. |
-| Modules | Shifts, Checklists, Work orders (Readiness Pro), Inventory, Records, Routes on; Trainings on. |
-| Security policy | SSO with the corporate IdP where available; *Require SSO*; session timeout 720; view users / units **group only** so client sites are isolated. |
+## How Resgrid Maps to Security & Facilities Operations
 
-## 2 — Types
+| Your Security / Facilities Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Client Account / Campus** | **Organizational Group** (`Groups`) | Groups multiple buildings or sites under one client so reports, chat, and permissions stay cleanly separated. |
+| **Client Site / Building** | **Station Group** (`Groups`) | Holds the physical address, alarm-response geofence, assigned site supervisor (Group Admin), and post roster. |
+| **Patrol Vehicle / Fixed Post** | **Unit** (`Units`) | Represents each roving patrol car, bike unit, K9, or fixed lobby post with live status and GPS/AVL tracking. |
+| **Alarm / Escort / Maintenance Ticket** | **Call** (`Calls`) | Tracks alarm responses, trespass incidents, safety escorts, and urgent facility maintenance from dispatch through disposition. |
+| **Guard Tour / Checkpoint Loop** | **Route** (`Mapping → Routes`) | Ordered patrol checkpoints with geofenced stop check-ins run directly from the **Unit** app. |
+| **Daily Activity Report (DAR) / Incident Report** | **Records + Shift Logs** | Replaces paper clipboards with searchable patrol logs, incident statements, photo attachments, and nightly client PDF exports. |
+| **Client Contracts & Event Quotes** | **Business Ops** (`Contracts`, `Bids`, `Invoicing`) | Tracks client contracts, rate cards (regular/OT/night/holiday), COI/bond compliance, standby quotes, and Stripe online invoicing. |
 
-| Type | Values |
-|---|---|
-| **Unit types** | Patrol vehicle, Foot post, Bike patrol, Mobile supervisor, K9. |
-| **Call types** | Alarm response, Suspicious activity, Trespass, Escort request, Medical, Fire alarm, Access control, Maintenance request, Incident report, Welfare check. |
-| **Priorities** | Routine, Urgent, Emergency. |
-| **Certifications** | Guard licence (with expiry), First aid/CPR, Use of force, Firearms (if armed), Fire warden, Forklift. |
-| **Contact note types** | Site instructions, Key-holder, Alarm code (restricted). |
+---
 
-## 3 — Groups, roles, statuses
+## Step 1 — Core Department Foundation & Client Isolation
 
-- **Organisational group per client**; **station group per site** with the address and a geofence (alarm-response area); site supervisors as group admins.
-- **Roles**: Security officer, Supervisor, Dispatcher / operations centre, Site lead, Armed officer, Fire warden.
-- **Custom statuses** (security template): personnel — On patrol · At post · Responding · On scene · On break · Off duty; staffing — On duty · Off duty · Available for overtime; units (Patrol) — Available · Responding · On site · Out of service.
+### 1.1 Configure General Department Settings
 
-## 4 — Units and tracking
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)).
 
-One unit per patrol vehicle (role *Officer*) and per fixed post; **hardware GPS tracking** on vehicles (source priority above the phone app) so the operations centre always sees them.
+![Apex Patrol & Security dashboard showing Victor Grant, active calls, Setup Wizard, and live status controls](/img/setup-guides/apex-security-dashboard.png)
 
-## 5 — Calls and dispatch
+| Setting | Recommended Value | What It Does & How It Impacts Your Operations |
+|---|---|---|
+| **Organization Type** | *Security / Facilities* | Tailors Admin Assist suggestions and workflow templates to security/facilities operations. |
+| **Time Zone & 24-Hour Time** | Local zone + **24-Hour On** | Eliminates AM/PM errors across overnight guard shifts and incident timelines. |
+| **Disable Auto-Available** | **On** | Prevents officers standing a multi-hour post or extended alarm response from reverting automatically after 1 hour. |
+| **Personnel Staffing Reset** | **Off** (or at shift boundaries → *Off Duty*) | Keeps 3rd-shift overnight guards from being flipped off duty mid-shift. |
+| **Suppress Notifications For** | Tick **Off Duty** | Stops off-shift officers from getting paged for routine alarms or escorts. |
+| **Use Branding in Emails** | **On** (`Department → Profile`) | Ensures client patrol reports, bids, and invoices display your company logo and contact info. |
+| **Personnel Location TTL** | `15` minutes (`Mapping Settings`) | Keeps roving patrol pins fresh on the operations center map without stale ghosts. |
 
-- Dispatchers use the **Dispatch app**; alarm-centre emails create calls via **email import**; client requests by **text-to-call**.
-- **Contacts** per site: client contact, key-holders, alarm company — with **alert notes** (dogs, access hazards) and gate codes in the [occupancy](../web-app/records/occupancies) record.
-- **Run cards**: *Alarm response* (Urgent + Alarm): Patrol vehicle ×1 closest-unit, auto-dispatch; *Medical on site* adds First-aid role ×1.
-- **Indoor maps** for campuses and large buildings: access points and assembly points searchable in dispatch.
-- **Templates**: Alarm response, Escort, Medical; call-note templates for standard dispositions (*False alarm — reset*, *Owner notified*).
+### 1.2 Enforce Client Site Isolation & SSO
 
-### Dispatcher desk
+Open **Department Menu → Security & Permissions** ([Security & Permissions](../web-app/security-permissions)):
+- Set **View Users** and **View Units** to **Group Only** when managing multiple external clients so guards at *Horizon Tech Campus* cannot view personnel or incidents at *Lakeside Medical Plaza*.
+- Enable **SSO** (Entra ID, Okta, Google Workspace) and **MFA** under **Security → Security Policy** for supervisors and dispatchers.
+- Restrict **Create / Close Calls** to *Admins, Dispatchers, & Site Supervisors* and **Delete Calls** to *Department Admins only* so incident records remain auditable.
 
-When officers carry the dispatch phone in turns, use the free [dispatcher desk](../web-app/dispatcher-desk) with **Route work to on-duty dispatchers** ticked, the kinds of work you want picked under **Send to the desk** (nothing is offered until you do) and **Dispatchers must be on a shift** cleared: whoever has the phone signs in to the desk in the Dispatch app and gets students' texts to a [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number), facilities requests from a Teams [intake channel](../web-app/intake-channels/overview), and escorts and lock-ups 15 minutes before they go out. See [Security and facilities walkthrough](dispatcher-desk-scenarios#security-facilities).
+---
 
-## 6 — Shifts and routes
+## Step 2 — Types, Client Groups, Roles & Patrol Statuses
 
-- **Assigned shifts** per site with rotating patterns; trades within the same site group; workshifts for *each shift* checklists.
-- **Routes**: patrol routes per site with checkpoint stops and geofence radius; officers run them in the Unit app; the end-of-shift *Security Patrol Log* record captures checkpoints and exceptions.
+### 2.1 Configure Types, Priorities & Certifications
 
-## 7 — Records
+Open **Department Menu → Types** ([Types Configuration](../web-app/types-configuration)):
+- **Unit Types:** *Patrol Vehicle*, *Fixed Post*, *Foot Patrol*, *Bike Patrol*, *Mobile Supervisor*, *K9*.
+- **Call Types:** *Alarm Response*, *Suspicious Activity*, *Trespass*, *Safety Escort*, *Medical Assist*, *Fire Alarm*, *Access Control / Lockout*, *Facilities Maintenance*, *Welfare Check*.
+- **Call Priorities:** *Emergency* (Critical Alert — overrides Do Not Disturb), *Urgent* (high tone), *Routine* (quiet tone for lock-ups and maintenance).
+- **Certification Types:** *State Guard Card / Security License*, *First Aid / CPR / AED*, *Use of Force*, *Armed Endorsement & Firearm Requalification*, *Fire Warden*, *Forklift*.
+- **Contact Note Types:** *Site Instructions*, *Key-Holder*, *Alarm Code* (restricted).
 
-From the **Operational report templates** pack: *Security Patrol Log* (Quick entry, prefix PAT, sequence per site group) and *Security Incident Report* (Review required, involved persons restricted). Add *Job/Service Completion* for facilities work. Group-scope Records so clients' reports stay separate; use **report exports** to email a client a nightly patrol summary through a workflow. Legal holds and records requests cover subpoenas.
+### 2.2 Create Client Groups, Site Geofences & Custom Statuses
 
-## 8 — Readiness
+1. **Stations & Groups (`Groups`):** Create an **Organizational** group per client, then a **Station** group per physical site with street address, site supervisor as **Group Admin**, and a drawn **Geofence** covering the property.
+2. **Personnel Roles (`Personnel → Manage Roles`):** *Security Officer*, *Armed Officer*, *Site Lead*, *Mobile Supervisor*, *Dispatcher / SOC Operator*, *Fire Warden*.
+3. **Custom Statuses (`Department Menu → Custom Statuses`):** Load the **Security** template and verify every option has a **Meaning (Base Type)**:
+   - **Personnel:** *On Patrol* (`Available`), *At Post* (`Available`), *Responding* (`Responding`), *On Site* (`On Scene`), *On Break* (`Unavailable`), *Off Duty* (`Unavailable`).
+   - **Units:** *Available / On Patrol* (`Available`), *Responding* (`Responding`), *On Site* (`On Scene`), *Out of Service* (`Maintenance` — protected from call-close resets!).
 
-- **Checklists**: *Patrol vehicle start-of-shift* (Unit, each shift, reported location required), *Post orders acknowledgement* (Group per site), *Fire extinguisher monthly* (Serialized equipment), *Lighting and camera check* (Group, weekly) with *Create a work order on failure*.
-- **Work orders** (Readiness Pro): *Facility* type for door, camera, lighting faults; business calendar Mon–Fri 08:00–17:00 with response targets per priority; vendor charges for outsourced repairs; spending approval above a threshold.
-- **Inventory**: uniforms, radios and body cameras issued to officers; keys and access cards as serialized assets; vehicle equipment on units.
+---
 
-## 9 — Communication
+## Step 3 — Patrol Units, Guard Posts & App Rollout
 
-- Chat: custom channel per client site (group rule) and a supervisors channel; GIFs off; moderation delegated to site supervisors.
-- Notifications: *Patrol unit out of service* → operations; *Checklist missed* → site supervisor.
-- Workflows: *Call closed* → email the client contact a summary from a Records export; *Form submitted (incident statement)* → create a work order via API.
-- **Communication tests** quarterly.
+### 3.1 Create Vehicles & Fixed Posts
 
-## 10 — Workforce & Business Ops
+Open **Units → New Unit** ([Units](../web-app/units)):
+- Add one Unit per patrol vehicle (Role: *Officer*) and one per fixed lobby/gate post so dispatch sees coverage across every client contract at a glance.
+- Bind fleet **Hardware GPS Trackers** under **Units → Tracking** ([Hardware GPS Tracking](../web-app/unit-tracking)) with priority above mobile GPS so the SOC always sees vehicle positions.
 
-- **Certifications** (free): guard card / security licence, first aid/CPR, use of force, armed endorsement and firearm requalification, forklift for facilities staff; role requirements *Security officer* = guard card, *Armed officer* = endorsement + requalification; **Enforce** with 0-day grace on the licence.
-- **Contracts & compliance** (Business Ops): one *Standing arrangement* contract per client site and a *Project* contract per event, each with the client's rate schedule, terms and document requirements (guard roster at deployment start); compliance documents: company licence, COI, bond.
-- **Rate schedules** (Business Ops): *Client rates* with personnel entries GUARD and SUPERVISOR (hourly, OT after 8 h), vehicle patrol hourly, premiums *Night* and *Holiday*, 15-minute rounding and a 4-hour call-out minimum.
-- **Bids → wizard → deployments** (Business Ops): event work as bids (guard lines by hours/day × days, set-up fee); accept → wizard seats officers on posts (units) and creates the call; officers file daily time reports in the Responder app; generate the invoice after the event.
-- **Invoicing & online payments** (Business Ops): rate card for ad-hoc work (*Alarm response* flat per call, *Officer hour*), billing profiles per client with net-30 terms; connect the company Stripe account so clients pay from the invoice link; *Invoice Paid* workflow → account manager.
-- **Workforce & field costing** (Business Ops): employee compensation profiles with overtime multipliers, cost runs per client site per month to see the margin; California companies with 100+ employees run the CRD pay data report.
+![Apex Patrol & Security Units screen showing Patrol 1 (On Site) and Post - Lobby Desk (On Patrol) organized by client site](/img/setup-guides/apex-security-units.png)
 
-See the [Workforce & Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+### 3.2 Roll Out the Resgrid Apps
 
-## Using Resgrid Relay
+- **Roving Vehicles & Fixed Post Tablets → [Unit App](../apps/unit):** Officers run checkpoint patrol **Routes**, update status (*Responding* → *On Site* → *On Patrol*), view indoor maps/gate codes, and complete shift-start vehicle & post-order checklists.
+- **Individual Officers → [Responder App](../apps/responder):** Shift schedules, shift trades, open overtime pickups, critical alarm alerts, personal checklists, and DAR/Incident field records.
+- **Security Operations Center (SOC) / On-Call Lead → [Dispatch App](../apps/dispatch):** Multi-panel dispatch console with alarm-response run cards, client intake queues, and **Dispatcher Desk** for rotating on-call dispatch phones.
+- **SOC Video Wall → [Big Board](../apps/big-board):** Wall monitor showing active calls, patrol units with overdue status timers, and live multi-site map.
 
-Relay can turn alarm-monitoring and building-system emails into calls, **bridge** your security radio channel (or a Diga-Talk+, Rapid Radios or other LTE push-to-talk talk group, through a cabled donor radio) to Resgrid PTT for supervisors on the app, and **record** every transmission for incident reports. See [Relay for security and facilities](../apps/relay/use-cases.md#security-and-facilities).
+![Apex Patrol & Security Calls Dashboard showing live alarm responses, patrol unit statuses, and map pins](/img/setup-guides/apex-security-calls.png)
 
-## First-week checklist
+---
 
-- [ ] Client and site groups with geofences; officers assigned; SSO tested
-- [ ] Patrol vehicles as units with trackers
-- [ ] Alarm-response run card tested with *Run Test*
-- [ ] Patrol Log and Incident Report definitions published; group scoping on
-- [ ] Start-of-shift checklist scheduled per vehicle
-- [ ] Guard licence type enforced on the officer role
-- [ ] Contract, rate schedule and one bid → deployment → invoice tested end to end
+## Step 4 — Dispatch, Indoor Maps, Patrol Routes & Dispatcher Desk
+
+- **Alarm Import & Intake Channels:** Forward alarm-monitoring emails via [Call Import](../web-app/call-import), route Microsoft Teams or email facility tickets through [Intake Channels](../web-app/intake-channels/overview), or let tenants/students text a [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number).
+- **Dispatcher Desk (Free):** If officers take turns carrying the dispatch phone, enable [Dispatcher Desk](../web-app/dispatcher-desk) with **Dispatchers must be on a shift** cleared so whoever signs in receives incoming texts, facility tickets, and scheduled lock-ups ([Security & Facilities Walkthrough](dispatcher-desk-scenarios#security-facilities)).
+- **Run Cards (`Calls → Run Cards`):** Create a Closest-Unit auto-dispatch card for *Alarm Response* (1 Patrol Vehicle) and add a *First Aid / CPR* role automatically for *Medical Assist*.
+- **Indoor Maps & Site Pre-Plans:** Upload campus/building floor plans with access doors and muster points under [Indoor Maps](../web-app/indoor-maps) and store dogs, access hazards, and key-holders as **Alert Notes** under [Contacts](../web-app/contacts).
+- **Patrol Routes (`Mapping → Routes`):** Build checkpoint routes per client site with geofence radii; officers run them from the **Unit** app so every checkpoint visit is timestamped automatically.
+
+---
+
+## Step 5 — Records, Readiness, Compliance & Client Billing
+
+- **DAR & Incident Records (`Records`):** From the **Operational Report Templates** pack, publish *Security Patrol Log* (Quick Entry, group-scoped per site) and *Security Incident Report* (Review Required, involved persons restricted). Use [Reports & Exports](../web-app/records/reports-and-exports) + [Workflows](../web-app/workflows) to email clients a nightly patrol PDF automatically.
+- **Checklists, Work Orders & Inventory (`Readiness`):** Schedule *Patrol Vehicle Start-of-Shift* (Unit, each shift), *Post Orders Acknowledgement* (Group), and *Weekly Lighting & Camera Audit* with **Create a work order on failure** (Readiness Pro) so broken locks or cameras become tracked [Work Orders](../web-app/work-orders). Track radios, body cams, keys, and uniforms in [Inventory](../web-app/inventory).
+- **Guard License Enforcement (Free — `Business Ops → Certifications`):** Enforce *State Guard Card* (0-day grace) on the *Security Officer* role and *Armed Endorsement* on *Armed Officer* so an expired guard cannot be assigned.
+- **Contracts, Rate Schedules, Bids & Invoicing (Business Ops):** Store one standing [Contract](../web-app/business-ops/contracts-and-compliance) per client site with COI/bond compliance docs and custom [Rate Schedules](../web-app/business-ops/rate-schedules) (regular, OT, night/holiday premiums, 4-hour minimums). Quote event security via [Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard), collect online payments with [Invoicing](../web-app/business-ops/invoicing), and run monthly margin reports under [Labor & Costing](../web-app/business-ops/workforce).
+- **Workforce Pro (Optional):** Use [Shift Logs](../web-app/workforce-pro/shift-logs) for signed guard-to-guard DAR handovers and [Supervisor Review](../web-app/workforce-pro/supervisor-review) for failed facility audits.
+- **Resgrid Relay (Optional):** Bridge radio channels or LTE PTT talk groups (Diga-Talk+, Rapid Radios) to Resgrid PTT and record transmissions ([Relay for Security & Facilities](../apps/relay/use-cases.md#security-and-facilities)).
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Admin Assist → Setup Report** shows zero missing status meanings and valid site geofences.
+- [ ] **Group Only** isolation tested with two officer logins from different client sites.
+- [ ] Every patrol vehicle and fixed post exists as a Unit with active shift staffing.
+- [ ] One test alarm call dispatches the closest patrol unit and logs disposition notes.
+- [ ] One patrol checkpoint **Route** is completed end-to-end in the **Unit** app.
+- [ ] Guard Card certification enforcement is active on the *Security Officer* role.
+- [ ] One nightly *Security Patrol Log* record is finalized and exported.
+
+Need to troubleshoot missing alerts, offline patrol sync, or GPS drift? Visit the [Troubleshooting Hub](../troubleshooting/overview).

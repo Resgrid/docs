@@ -20,6 +20,10 @@ When enabled for your deployment, department administrators can open **Setup Wiz
 
 Setup Report replaces the old setup score with verified, failed and unknown checks. Missing evidence is not a pass. Setup and the deterministic Admin Assist do not require an AI add-on. See [Help & Setup](../web-app/help-setup) for resumable progress, worklist review and add-on prerequisites. The examples below require local review; they are not approved staffing, clinical or response policy.
 
+![Admin Assist Setup Wizard walking department administrators step by step through initial configuration](/img/web-app/help/setup-wizard.png)
+
+![Admin Assist Setup Report showing verified setup checks and items needing attention](/img/web-app/home/setup-report.png)
+
 ## Before You Begin
 
 Collect the following information so you have it handy as you configure each section:

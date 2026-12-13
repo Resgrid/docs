@@ -100,7 +100,7 @@ On narrower windows the grid drops to 8, then 6 columns (small sizes take half t
 
 ### The widget gallery
 
-**Add widget** opens a drawer with every widget you are allowed to use, grouped by **category** — Operations, Personnel, Map & weather, Communications, Planning, Readiness, Records, Workforce & Business, Incident Back Office, Intelligence, Administration — with a tab for each category and **All**, and a **search** box. Each card shows the widget's description and **Add** (or **Added** if it is already on the board). A few widgets *can add more than one* — two Unit Status Boards filtered to different stations, for example, or several personal notes.
+**Add widget** opens a drawer with every widget you are allowed to use, grouped by **category** — Operations, Personnel, Map & weather, Communications, Planning, Readiness, Records, Business Ops, Incident Back Office, Intelligence, Administration — with a tab for each category and **All**, and a **search** box. Each card shows the widget's description and **Add** (or **Added** if it is already on the board). A few widgets *can add more than one* — two Unit Status Boards filtered to different stations, for example, or several personal notes.
 
 A board holds up to **40 widgets**.
 
@@ -237,6 +237,8 @@ Every widget shows only what its viewer could see on the module page itself — 
 | **Shift Approvals** | Shift signups and trades waiting for your approval. | Members who can view shifts; only shift approvers see items | Every 5 min |
 | **Staffing Coverage** | The coming days' shift staffing, approved or automatic, with unstaffed shifts highlighted. | Members who can view shifts; figures for shift supervisors only | Every 15 min |
 | **My Trainings** | Trainings assigned to you that you haven't completed yet. | Members who can view trainings, Training module on | Every 15 min |
+| **My tasks** | Your open [tasks](workforce-pro/tasks.md), assigned to you or waiting in your roles, groups and units, overdue first. | Everyone, with the **Workforce Pro** add-on and Tasks on | Every 2 min |
+| **Task board** | Overdue, blocked and ownerless tasks across the department, and those awaiting verification. | Members with **Manage tasks** and their own Workforce Pro seat | Every 5 min |
 | **Recent Documents** | The newest documents in your department's library. Settings: category, items. | Members who can view documents, Documents module on | Every 15 min |
 | **Department Notes** | The newest department notes. Settings: category, items, hide expired. | Everyone, Notes module on | Every 5 min |
 | **Pre-plans Due for Review** | Contacts whose pre-plan review date has passed. | Members who can view contacts | Every 15 min |
@@ -275,7 +277,7 @@ All Records widgets need the [Records](records/overview) module switched on and 
 | **Deployment Reports** | Open deployment records from external resource orders. | Records users | Every 15 min |
 | **Recent Logs** | Logs written in recent days, by type, with the newest entries. | Departments still on [Logs](logs) (Records not activated), members who can view logs | Every 15 min |
 
-### Workforce & Business
+### Business Ops
 
 | Widget | What it shows | Who can see it | Updates |
 |---|---|---|---|
@@ -332,7 +334,8 @@ Widgets for paid add-ons appear only when the add-on is active (Incident Back Of
 | **PTT** | Push-To-Talk | Subscription & Billing |
 | **Advanced Data Protection** | Data Protection | Subscription & Billing |
 | **Readiness Pro** | Work Orders, My Work Orders | Readiness Pro billing |
-| **Business Ops** | Accounts Receivable, Online Payments, Bids, Contracts, Cal OES MARS, Field Costing, Pay Data Completeness | Business Operations billing |
+| **Workforce Pro** | My tasks, Task board | Workforce Pro billing |
+| **Business Ops** | Accounts Receivable, Online Payments, Bids, Contracts, Cal OES MARS, Field Costing, Pay Data Completeness | Business Ops billing |
 | **Enhanced AI** | Assistant, AI Dispatch Triage | Enhanced AI billing |
 | **Incident Back Office** | Active Incidents, Incident Desk, Incident Resources, Check-in Queue, Incident Costs, Coordination Boards | Incident Back Office billing |
 
@@ -349,8 +352,6 @@ In most departments nothing changes. In a department enrolled in [Advanced Data 
 - **Members and their own messages.** With the default permissions a regular member cannot read the subjects of their own messages in the Inbox widget, even after verifying — exactly as on the Inbox page. Administrators who want members to read them can grant *View protected operational data* to more roles under [Security & Permissions](security-permissions).
 - **Wall display never reveals.** Entering wall display conceals anything revealed and hides the Verify chip.
 - While revealed, those widgets refresh on live events or **Refresh** only, at most every 2 minutes. A widget that needs verification before it can show anything at all reads *Protected data. Verify to view.*
-
-<!-- screenshot: dashboard/protected.png — ADP-enforced department, department admin, before verifying: header chip "Protected data hidden — Verify to reveal"; Inbox widget showing "Protected message" in place of subjects; Personnel Status Board with shield markers in the staffing note column; crop to the header and those two widgets. (Optional second capture after Verify: the same widgets with the "Revealed" badge and the Conceal button.) -->
 
 ## Live updates and refresh
 

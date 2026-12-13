@@ -161,7 +161,7 @@ Other variables: `RESGRID_INSTALL_DIR`, `RESGRID_HTTP_PORT` / `RESGRID_HTTPS_POR
 
 There is no default administrator account; Sign Up creates the department and its first administrator. Self-hosted sign-up is enabled by `RESGRID__SystemBehaviorConfig__AllowSignupWithoutBilling=true` in `.env`. Once your department exists, set it to `false` and run `docker compose up -d` in `~/resgrid`, so nobody else can create departments on your server. Add people with **Personnel > Add Person** or invitations.
 
-Continue with the [department setup guide](../configuration/setup): stations, units, roles, statuses, and then [connect the mobile apps](./apps).
+Continue with the [department setup guide](../how-tos/setup-department): stations, units, roles, statuses, and then [connect the mobile apps](./apps).
 
 ## Step 4: Check that everything works
 

@@ -89,7 +89,7 @@ In the browser choose **Create an account**, fill in your name, email, departmen
 
 ![Resgrid dashboard running on the laptop](/img/self-hosted/laptop-dashboard.png)
 
-Then set up the department ([setup guide](../configuration/setup)). Because the laptop works offline and sends no email, add people under **Personnel > Add Person** and set their passwords there.
+Then set up the department ([setup guide](../how-tos/setup-department)). Because the laptop works offline and sends no email, add people under **Personnel > Add Person** and set their passwords there.
 
 :::tip Firefox
 Chrome and Edge trust the local CA right away. If Firefox still shows a certificate warning, open `about:config` and set `security.enterprise_roots.enabled` to `true`.

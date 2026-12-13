@@ -32,7 +32,7 @@ Feature flag: `Records.Prevention.Inspections` (requires occupancies). Menu: **R
 1. **Schedule** — from the occupancy page or by generating due inspections. The inspection gets a number, program, inspector and scheduled date.
 2. **Start inspection** — records the start time.
 3. Work through the **checklist**: mark each item *Passed*, *Failed* or *N/A* with a note. Failed items automatically create **violations** citing the code section, with severity and a due date from the section's correction days.
-4. **Complete inspection** — enter notes and the typed **signature name** of the person attesting.
+4. **Complete inspection** — enter notes. The occupant representative then signs in person in the signature panel, or, when they signed a paper copy, record their name under **Signed on paper** with your own attestation (see [External signatures](/web-app/signatures/external#signed-on-paper)). The name is protected under Advanced Data Protection. Names typed before this change still show.
 5. Handle violations: **Issue notice** (with a notice reference), record **corrective action**, **Schedule re-inspection** (linked as *re-inspection of* the original).
 6. **Close inspection** when everything is resolved, or **Cancel** (the record stays in history).
 

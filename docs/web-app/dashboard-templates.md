@@ -50,6 +50,10 @@ A member's board is chosen in this order: their **own saved board** → the firs
 - **Deleting** a template does not change anyone's saved board; members who were following it see the next matching template or the built-in default (*Delete this template? Members who have not customized their dashboard will see the next matching template or the built-in default.*).
 - A template aimed at a personnel role or group that is later deleted matches nobody (the list shows **?** in *For*). Edit it to pick another target, or delete it.
 
+## Industrial response template
+
+**Readiness → Fire protection → Add industrial dashboard** (department admins) adds an **Industrial response** template for everyone: your status, fire protection, checklists due, equipment service, active calls, staffing, checklist compliance, work orders, certification expiry, inventory alerts and the personnel board. It is an ordinary template — rename it, retarget it to a role or group, or make it the default. Widgets your department cannot use are left out when the page renders; the department type gates nothing.
+
 ## Audit
 
 Every template save and delete is recorded in Resgrid's **system audit trail** as `DashboardTemplateChanged` (system audit type 47), with the action (*saved* or *deleted*), the template id and name, the department, the admin and their IP address. These entries are kept for Resgrid support and operators; they are not listed on the department's [Audit Logs](security-permissions#audit-logs) page.

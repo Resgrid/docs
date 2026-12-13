@@ -131,6 +131,8 @@ curl -X POST "https://api.resgrid.com/api/v4/Calls/SaveCall" \
 | `calls.close` | `Calls/CloseCall` |
 | `reference.read` | `CallTypes/GetAllCallTypes`, `CallPriorities/GetAllCallPriorites`, `Dispatch/GetCallTemplates`, `Groups/GetAllGroups`, `Dispatch/GetRolesForCallGrid` (what you need to fill in a call and its dispatch list) |
 | `units.read` | `Units/GetAllUnits`, `UnitStatus/GetAllUnitStatuses` |
+| `peoplecounts.write` | `PeopleCounts/SubmitCounts` (counts per area from people counters and camera systems; see [People Counts](../web-app/people-counts#sending-counts-from-a-counting-system)) |
+| `peoplecounts.read` | `PeopleCounts/GetCurrentCounts` (each area's newest count, capacity level and today's entries and exits) |
 
 Give a key only the scopes it needs. A system that only feeds in pending calls needs `calls.create` (and `reference.read` if it looks up types, priorities, groups or roles). No other endpoint accepts a key, whatever its scopes: deleting calls, personnel, messages and settings are always out of reach.
 

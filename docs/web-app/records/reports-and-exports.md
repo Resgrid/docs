@@ -33,6 +33,43 @@ Prints, PDFs and compiled packets are covered in [Authoring](authoring) and [Das
 
 **Validate**, **Run** (on screen) or **Run CSV**. Results respect record visibility.
 
+## USLA annual statistics {#usla-annual-statistics}
+
+Departments with a *Daily Tower / Beach Activity Log* definition from the **Lifeguard and Aquatic Safety Pack** see a **Built-in reports** box on **Records → Saved reports** with **USLA annual statistics**: the year's totals in each USLA category, a breakdown by beach / station, and an *Individual reports* column counted from the water rescue, medical aid, lost and found person, boat rescue and drowning reports of the same period. Running it needs the same permission as running a saved report; **CSV** and **PDF** need *Export records*. See [Lifeguard & aquatic safety](../../setup-guides/lifeguard-and-aquatic-safety#usla-annual-statistics) for what is counted.
+
+## Beach attendance and activity {#beach-attendance-and-activity}
+
+The same **Built-in reports** box has **Beach attendance and activity**: attendance, rescues, preventive actions, medical aids and drownings from the finalized daily logs for a period you choose (up to two years; by default the current or most recent season from the [operating profile](../help-setup#operating-profile), or the year to date), for all beaches or one. It shows:
+
+- **Totals** with the busiest day, beach and hour, and the rates **per 100,000 attendance** (rescues, preventive actions, medical aids, drownings) and preventive actions per rescue. Drownings are shown guarded and unguarded, as on the daily log.
+- **By beach**, and a **trend** by day, week or month (depending on the length of the period), with a chart.
+- **By hour of day** from the hourly attendance counts on the logs (average on the beach and in the water), with the water rescues by the hour they happened; **by day of the week**; and a **day-by-hour heat map** of the average people counted.
+- **By flag flown** and **by hazard noted**: attendance, rescues and preventive actions on the days each flag or hazard was recorded.
+- **Water rescue reports** broken down by cause, activity before the rescue, flag, attendance level, how the person was recognized and rescue method (reports, persons and share).
+- **Time from call to water**, on the water rescue reports linked to a call: the median and 90th percentile overall, by beach and by how the person was recognized. See [below](#time-from-call-to-water).
+- **Compared with a year earlier**: the same dates one year earlier, in total and by beach. See [below](#compared-with-a-year-earlier).
+
+Drafts are not counted (the page says how many are still open), restricted values are withheld, and members whose role sees only some stations see those stations. **CSV** and **PDF** need *Export records*. See [Lifeguard & aquatic safety](../../setup-guides/lifeguard-and-aquatic-safety#beach-attendance-and-activity).
+
+### Time from call to water {#time-from-call-to-water}
+
+The clock starts when the call was dispatched (or when it was logged, if that is later, as for a scheduled call) and stops at the **first status with the *On Scene* base type** that a unit or a person set on the call: *In Water* in the lifeguard tower and lifeguard status templates, or *On Scene* for rescue craft and vehicles. Statuses count when they are linked to the call, or inferred for units and members dispatched to it, as in the [Call Unit Times report](../reports.md#call-unit-times-report).
+
+- Only **finalized water rescue reports linked to a call** are timed. A call with several reports is timed once and credited to the beach and *How recognized* of its earliest report.
+- The page lists what could not be timed: reports not linked to a call, calls with no *In Water* or *On Scene* status, calls where a lifeguard was already in the water before the call started (a tower lifeguard who went first, with the call entered afterwards), calls over two hours, and calls that could not be read (deleted, or past 2,000 calls in one period).
+- Times show as minutes and seconds; the CSV gives seconds.
+
+*How recognized* separates the rescues a tower spotted from those the public reported, which usually have the longer times.
+
+### Compared with a year earlier {#compared-with-a-year-earlier}
+
+For a period of up to 366 days, the report reads the same dates one year earlier the same way (February 29 becomes February 28) and shows, side by side with the change:
+
+- Days logged, attendance and the average per day, rescues, preventive actions, medical aids, guarded and unguarded drownings, the rates per 100,000 attendance, water rescue reports, and the median and 90th-percentile time to water.
+- **By beach**: attendance, rescues, rescues per 100,000 and the median time to water in both years.
+
+Counts change in percent (*new* when the year before had none); times change in minutes and seconds, so `-0:25` is 25 seconds faster. The CSV gives both years' values, without the change. Choose a shorter period to see the comparison for a longer one.
+
 ## Report exports (export templates)
 
 **Records → Manage → Report exports** designs the file an agency without an API receives — a state fire marshal, an insurer, a city finance system.

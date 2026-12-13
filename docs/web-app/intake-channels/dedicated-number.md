@@ -12,14 +12,24 @@ The **Private Inbound Dispatch Number** add-on gives your department **its own p
 - **Members** who call the number reach the usual voice menu.
 - **Inbound only.** The number receives texts and calls. Every reply comes from the main Resgrid number, so your department needs no text-message registration of its own.
 
-| Price | Where |
+| Billing provider | Number availability |
 |---|---|
-| **US$15 per month** (Stripe) | US and Canadian numbers. |
-| **€20 per month** (Paddle) | A number in your department's country, where available. |
+| Stripe | US and Canadian numbers. |
+| Paddle | A number in your department's country, where available. |
+
+Check the [current list price](https://resgrid.com/features/private-inbound-dispatch-number) for your region. The amount shown before you confirm checkout applies to that purchase. If your department already subscribes, open **Manage the add-on** to check its paid-through date and current period payment when available. Existing uninterrupted renewals keep their contracted price.
 
 The add-on is billed monthly per department, even on an annual plan, and needs an **active paid entity plan**. Like every other intake, it never dispatches anyone by itself: a dispatcher reviews and sends each call.
 
 ![Private Inbound Dispatch Number page with the add-on active, the department's number, and the texts and voice intake settings](/img/web-app/intake-channels/dedicated-number.png)
+
+## Multilingual intake preview
+
+[Multilingual Dispatch Intake](https://resgrid.com/features/multilingual-dispatch-intake) is planned for hosted Resgrid. It will prefer a dispatcher who can listen and speak the caller's language on eligible voice lines, or read and write the language for texts. If a colleague with the requested language becomes available during an active report, the assigned dispatcher will be able to request a handoff.
+
+Optional translation will require both this add-on and Enhanced AI. It will be off by default. Deepgram will provide speech recognition. Microsoft Azure will translate text and generate speech. This assistance can be unavailable or inaccurate. Follow your site emergency procedure for any immediate threat to life or property.
+
+See the [multilingual dispatch intake guide](multilingual-dispatch-intake) for availability, language routing, location requests and recommended site drills.
 
 ## Where to find it
 
@@ -62,6 +72,7 @@ Under **Your number**:
 |---|---|
 | **Create pending calls from texts** | Texts sent to this number become pending calls (and [text conversations](#text-conversations)). The number only receives texts; any reply comes from the main Resgrid number. |
 | **Take incident reports by voice** | Callers who are not members answer guided questions and a pending call is created ([Voice intake](#voice-intake)). Needs the Enhanced AI add-on with AI voice intake; without it the page says *AI voice intake is not available for your department yet. This setting takes effect once it is.* |
+| **Record voice intake calls** | Off by default. Callers are told the call is recorded and must press 1 to accept; the recording is added to the pending call as a file when the call ends ([Call recording](#call-recording)). Call recording and consent laws differ by country and state: check what applies where you operate before turning it on. |
 
 Press **Save**. Turning texts or voice on creates the matching [intake channel](overview#channel-types) (*Dispatch number SMS +1…*, *Dispatch number voice +1…*) on **Intake Channels**, where you can set its default priority and call type and its **Allowed senders**. **Processing** is only the SMS channel's to choose: it starts on **Call template**, and **Enhanced AI** lets Enhanced AI read the texts and talk with texters. The voice channel always uses Enhanced AI, which is what takes the caller through the questions.
 
@@ -80,7 +91,7 @@ Paying again before the release keeps the number: **Put the number back in servi
 
 ### Monthly limits
 
-Each department can take up to **2,000 texts** and **100 voice intake calls** a calendar month on its number. Over the text limit, texts still create calls and your administrators are alerted. Over the voice limit, callers hear *This line takes text messages. Please text this number.* Blocked senders and robocalls that never press 1 do not count.
+The monthly SMS fair-use alert counts **2,000 inbound texts that create calls**. The department is alerted when it goes over the allowance. Texts can still create calls. The monthly guided voice allowance is **100 starts**. When the allowance is exhausted, eligible hosted lines use the configured staffed route. Legacy voice intake may direct callers to text.
 
 ## Text conversations
 
@@ -88,7 +99,7 @@ When someone texts your number:
 
 1. **A pending call is created** straight away, and a **text conversation** opens with the texter (one open conversation per texter).
 2. **The welcome** is sent from the main Resgrid number: (department name)*: You texted the dispatch number for* (department name)*. We'll continue on this number — reply here. If this is a life-threatening emergency, call 911.* When nobody automated will answer, it adds *A dispatcher will reply here.* The welcome takes the place of the channel's **Reply to the sender** receipt.
-3. **The texter replies to the main Resgrid number.** For 24 hours after the last message, their texts reach the conversation, ahead of member text commands. A second text to your number while the conversation is open joins it too.
+3. **The texter replies to the main Resgrid number.** For up to 24 hours after the last message, the reply can be matched to an open conversation. If the main number cannot tell which incident a reply belongs to, it can ask the texter to contact the intended private number. Where recovery codes are enabled, the texter can send the code to that number within 24 hours from the same phone. This creates a separate pending report with the original text. Ordinary follow-up texts to a private number can join an open conversation. Where separate SMS reports are enabled, a text beginning `NEW:` or `NUEVO:` creates a separate pending report with that original message. Participating sites can also give that report its own conversation. Use the `THREAD` reference shown in the reply and add your message after it. Use the reference for the report you want to update. A reply without a reference can require recovery when there is more than one possible report. Reply `STOP` on its own to stop texts.
 4. **Who answers:**
 
 | Who | When |
@@ -99,7 +110,7 @@ When someone texts your number:
 
 5. **It ends** when a dispatcher ends it, the texter texts **STOP** (they are opted out and nothing more can be sent), the call is closed, or nobody writes for 4 hours. The pending call stays.
 
-Every text in the conversation is added to the call's notes (*Text from caller: …*, *Text to caller (Dana): …*), and Enhanced AI re-reads the conversation to keep the call's details current.
+Ordinary conversation messages are added to the call’s notes. An enabled legacy Enhanced AI SMS assistant can use those messages to fill call details. When a texter explicitly declares a language on an eligible hosted private line, their message follows the human language-routing path. Approved translated replies and their delivery evidence are available through restricted review.
 
 ### On the call's page
 
@@ -134,6 +145,18 @@ When **Take incident reports by voice** is on and your department has AI voice i
 
 When voice intake is off or not available, or the monthly voice limit is used up, callers who are not members hear *This line takes text messages. Please text this number.* Blocked callers hear *This line cannot take your call.*
 
+### Call recording
+
+With **Record voice intake calls** on, the press-1 step becomes the caller's consent to the recording:
+
+1. Callers who are not members hear *This is an emergency dispatch number for* (department name)*, and this conversation will be recorded. To accept and proceed, press 1 now.* This happens even where the press-1 step is otherwise turned off.
+2. **Recording starts only after the caller presses 1.** A caller who does not press 1 is not recorded and leaves no request.
+3. The guided questions continue as usual. The recording covers both sides of the call: the questions and the caller's answers.
+4. **When the call ends**, the recording is added to the pending call as a file, *Caller recording (2:41)* (`caller-recording-<date>-<time>Z.mp3`), listed with the call's other files. Departments with Advanced Data Protection store it protected, like any other call file.
+5. If the caller hangs up before the pending call is created, the recording is not kept.
+
+The file usually appears within a few seconds of the hang-up. If it can't be added straight away, Resgrid retries every 15 minutes. Once the file is on the call, the carrier's copy is deleted, so the call file is the only copy. Members who call the number (the voice menu) and calls to the department's text-to-call number are never recorded.
+
 Calls to your **department's text-to-call number** are different: with the dispatcher desk taking **Phone calls**, a dispatcher answers them live ([Dispatcher desk → Phone calls](../dispatcher-desk#phone-calls)).
 
 ## Spam screening
@@ -160,13 +183,14 @@ The number is public, so it gets [spam screening](overview#spam-screening):
 
 | Item | Value |
 |---|---|
-| Pages | `DedicatedNumberController` (policy `Department_Update`): `GET /User/DedicatedNumber/Index` (search: `country`, `areaCode`, `contains`, `region`, `city`, `postalCode`, near the department), `POST Provision` (`phoneNumber`), `POST UpdateIntake` (`smsIntakeEnabled`, `voiceIntakeEnabled`), `POST Release` (`departmentPhoneNumberId`, `confirmRelease`), `POST Reactivate`. `DedicatedNumberBillingController` (`Index`, `Checkout` with `returnTo` 0 billing page / 1 number page). `IntakeConversationsController`: `GET Thread?callId=` (`Call_View`), `POST Connect` (`conversationId`, `takeOver`), `Send`, `Release`, `Close` (`reason`, `notify`) (`Call_Update`) |
+| Pages | `DedicatedNumberController` (policy `Department_Update`): `GET /User/DedicatedNumber/Index` (search: `country`, `areaCode`, `contains`, `region`, `city`, `postalCode`, near the department), `POST Provision` (`phoneNumber`), `POST UpdateIntake` (`smsIntakeEnabled`, `voiceIntakeEnabled`, `voiceRecordingEnabled`), `POST Release` (`departmentPhoneNumberId`, `confirmRelease`), `POST Reactivate`. `DedicatedNumberBillingController` (`Index`, `Checkout` with `returnTo` 0 billing page / 1 number page). `IntakeConversationsController`: `GET Thread?callId=` (`Call_View`), `POST Connect` (`conversationId`, `takeOver`), `Send`, `Release`, `Close` (`reason`, `notify`) (`Call_Update`) |
 | Strings | `Resgrid.Localization.Areas.User.Department.DedicatedNumber`, `.Dispatch.IntakeConversation`, add-on card in `.Addons.Addons`. The product name stays *Private Inbound Dispatch Number* in English in every language; code identifiers keep *DedicatedNumber* |
 | Add-on | `PlanAddonTypes.DedicatedNumber` = 7 (PlanAddons row `3b1c7f0e-5d2a-4c86-9a4e-7f2d1e6b8c40`). `DedicatedNumberAddonConfig`: `StripeMonthlyAmount` 15 (USD), `PaddleMonthlyAmount` 20 (EUR), `StripeCountries` `US,CA`, `PaddleCountries` (operator-configured, each needs a Twilio regulatory bundle in `RegulatoryBundles`), `MonthlyVoiceIntakeLimit` 100, `MonthlySmsIntakeLimit` 2000, `LapseDelayHours` 72, `ReleaseGraceDays` 30, `ReleaseWarningDays` `15,5,1`, `ProvisioningTimeoutMinutes` 30. Needs an active paid entity plan; cancelling the entity plan cancels paid add-ons |
 | Storage | M0323 `DepartmentPhoneNumbers` (`DepartmentPhoneNumberStatuses`), `DedicatedNumberBillingAccounts`; M0325 `DepartmentPhoneNumbers.ReleaseWarningsSent` (flags 1 stopped, 2/4/8 the warning stages), `LastReleaseWarningOn`, `IntakeConversations`, `IntakeConversationMessages` (delivery log only; message text lives in call notes) |
 | Conversations | `IntakeConfig.ConversationsEnabled` true, `EmergencyNumber` `911`, `ConversationReplyWindowHours` 24, `ConversationIdleCloseMinutes` 240, `ConversationMaxAssistantTurns` 8, `ConversationMaxOutboundLength` 640. Replies go from `NumberProviderConfig.TwilioResgridNumber`. `IntakeConversationStates` 1 Open, 2 Closed; `IntakeConversationHandlers` 1 Assistant, 2 Unassisted, 3 Dispatcher; `IntakeConversationAuthors` 1–4; `IntakeConversationMessageStatuses` 1–4. Realtime `EventingTypes` 21 `IntakeConversationUpdated` (hub `intakeConversationUpdated(callId, {conversationId, state, handler})`). Desk seam `IIntakeConversationRouter` (`DispatcherIntakeConversationRouter`) |
 | Voice | `VoiceIntakeSteps` 0 Greeting, 1 Nature, 2 Location, 3 CallerName, 4 Callback, 5 Completed, 6 Abandoned; prompts in `TwilioVoicePromptCatalog` (Piper TTS); speech via Twilio `<Gather input="speech">` (`VoiceSpeechModel` `phone_call`, `VoiceMaxRetries` 2); gate `api/Twilio/VoiceIntakeGate` (`VoiceGateEnabled`, `VoiceGateTimeoutSeconds` 8); sessions kept 48 h. Flag `Ai.VoiceIntake` |
+| Call recording | M0332 `DepartmentPhoneNumbers.VoiceRecordingEnabled` (default off) and `VoiceIntakeSessions.Recording*`. The gate's action carries `rec=1` when its prompt announced the recording; after "1" the recording is started with the Twilio REST API (`Calls/{CallSid}/Recordings`, both tracks, mono, silence trimmed). Status callback `POST api/Twilio/VoiceIntakeRecording` (`completed` attaches, `absent` keeps nothing) saves the MP3 as `CallAttachmentTypes.File` with the call's reporting user. `VoiceIntakeRecordingStates` 0 None, 1 Requested, 2 Completed, 3 Attached, 4 Discarded, 5 Failed. `IntakeConfig.VoiceRecordingEnabled` true (host switch), `VoiceRecordingStartTimeoutSeconds` 4, `VoiceRecordingWaitMinutes` 30, `VoiceRecordingMaxAttempts` 5, `VoiceRecordingMaxBytes` 20 MB, `VoiceRecordingDeleteCarrierCopy` true (a Failed recording's carrier copy is deleted with the session after 48 h) |
 | v4 API | `api/v4/IntakeConversations`: `GET GetForCall?callId=` (`Call_View`; the texter's number is masked without `Call_Update`), `POST Connect {ConversationId, TakeOver?}`, `POST Send {ConversationId, Text}`, `POST Release {ConversationId}`, `POST Close {ConversationId, Reason?, Notify?}` (`Call_Update`). `POST api/v4/IntakeScreening/DismissAsSpam` |
-| Worker | 80 `IntakeMaintenance`: idle conversation close, lapse (after 72 h) and release (after 30 days) with the admin warnings, provisioning timeouts, purges |
+| Worker | 80 `IntakeMaintenance`: call recordings (attach retries, discards, carrier copy deletes), idle conversation close, lapse (after 72 h) and release (after 30 days) with the admin warnings, provisioning timeouts, purges |
 | Flags | `Intake.DedicatedNumber` (menu entry, add-on card and checkout), `Intake.Channels`, `Ai.Intake`, `Ai.VoiceIntake` |
 | Admin Assist | Links here (`/web-app/intake-channels/dedicated-number/`, `#voice-intake`) |

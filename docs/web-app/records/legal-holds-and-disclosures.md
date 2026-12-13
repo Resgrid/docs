@@ -35,7 +35,7 @@ Holds list who placed and released them; **Release hold** requires the authority
 2. **Save the scope** — the records the request resolves to (a preview lists them). The scope freezes once anything has been produced against it.
 3. **Review** the records with a **redaction profile**: *Standard* (withhold restricted content), *No personal identifiers* (also withhold participant identities) or *Full disclosure*. Attachments can be reviewed with the same profile.
 4. **Produce** — creates an immutable, checksummed production artifact (zip or PDF). A later amendment cannot change what was produced; **Verify the checksum** confirms a stored production is intact.
-5. **Release** — the release approver (department setting) releases the production to the requester and the release is recorded.
+5. **Release** — the release approver (department setting) releases the production to the requester and the release is recorded. When the setting names a member, that member first signs the production at [level 2](../signatures/) from its panel on the request; the signature is bound to the production's checksum, and **Release** is refused until it exists (custodians see that the packet waits for the approver). With no member named, release works without a signature.
 6. **Close the request** with a reason.
 
 The dashboard counts open and **overdue** requests. Requester identity can be restricted so that only the disclosure officer sees it.

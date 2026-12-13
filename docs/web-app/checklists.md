@@ -8,7 +8,7 @@ title: Checklists
 Checklists are the daily, per-shift, weekly and periodic checks your crews already do on paper — apparatus checks, start-of-shift inspections, personal gear checks, facility walk-throughs, safety audits. Resgrid lets you build them once, schedule them, hand them to the right people, and keep a tamper-evident record of what was checked, when, by whom, and with what evidence.
 
 :::tip Free for every department
-Checklists are included with every Resgrid plan. The optional **Work Orders / Maintenance** follow-up (turning a failed check into a repair ticket automatically) is part of the paid **Readiness Pro** add-on — see [Work Orders](work-orders).
+Checklists are included with every Resgrid plan. The optional **Work Orders / Maintenance** follow-up (turning a failed check into a repair ticket automatically) is part of the paid **Readiness Pro** add-on — see [Work Orders](work-orders). Supervisor review of submitted runs is part of the **Workforce Pro** add-on — see [Supervisor review](workforce-pro/supervisor-review.md).
 :::
 
 ![Checklists home](/img/web-app/checklists/index.png)
@@ -45,6 +45,8 @@ If the Checklists item is missing from the left menu, an administrator has turne
 
 ![Checklist templates](/img/web-app/checklists/templates.png)
 
+Some templates are written for one country or province and carry a region label (for example `CA-ON` for Ontario). Templates for your department's region, worked out from the department address under **Department Settings**, are listed with the general ones; templates for other regions are tucked behind **Show N templates for other regions**. A region template names what it supports record keeping for (*Supports record keeping for: …*), never a claim of compliance. Region packs are only published after a reviewer for that jurisdiction has checked them; the first ones (Canada and Ontario) are waiting for that review.
+
 ### Or start from scratch
 
 **Checklists → New checklist** opens the editor.
@@ -62,7 +64,7 @@ If the Checklists item is missing from the left menu, an administrator has turne
 | **Passing score (%)** | The threshold a run must reach to be **Passed**. Leave blank if you only care about individual item results. |
 | **Require reported location** | Forces the person running the check to capture GPS coordinates (or enter them manually). Useful for remote sites and mobile crews. |
 | **Require a different authenticated member to witness** | A second logged-in member must independently verify the submitted answers and evidence before the run is complete. Use for controlled substances, SCBA and anything with regulatory weight. |
-| **Create a Readiness Pro work order on failure** | (Readiness Pro) Automatically raises a work order when the run fails, with a chosen priority. Can also **place the unit out of service** or **place the equipment out for repair**. |
+| **Create a Readiness Pro work order on failure** | (Readiness Pro) Automatically raises a work order when the run fails, with a chosen priority. Can also **place the unit out of service** or **place the equipment out for repair**. Only failures less than 72 hours old are handled automatically; older ones (for example, recorded before Readiness Pro was turned on) wait in [Work Orders → Failure review](work-orders#failure-review). |
 
 **Sections and items**
 
@@ -74,6 +76,7 @@ Group items into sections (`Cab`, `Pump panel`, `Compartment 1` …). For every 
 | **Passing answer / range / choice** | What counts as a pass for that item (e.g. tyre pressure between 95 and 110 psi; select list must equal `Full`). |
 | **Critical failure overrides the score** | If this item fails the whole run fails regardless of score. Use for brakes, SCBA low-air alarm, AED pads etc. |
 | **Allow N/A with a reason** | Lets the crew skip the item (a reason is required). |
+| **Open a Workforce Pro task on failure** | (Workforce Pro) A failed answer opens one [task](workforce-pro/tasks.md#failed-checklist-items) with the chosen **Task category**, **Task for** the submitter, the checklist's assignee or a role, and the answer's note as its private description. Nothing is opened for runs submitted without Workforce Pro. |
 | **Require a note / photo on failure** | Forces evidence when something is wrong. |
 | **Score weight** | Relative weight in the percentage score. `0` excludes the item from the score. |
 | **Show only when / Also required when** | Simple conditional logic: show or require this item only when an earlier item has a given answer (e.g. show *Describe damage* only when *Body damage?* is `Yes`). |
@@ -96,7 +99,9 @@ Open the checklist and press **Start checklist**, choose the target (which unit,
 
 - Answer every applicable item. N/A requires a reason.
 - **Save progress** to come back later; **Submit checklist** locks the answers. Submitted answers and evidence cannot be changed — corrections are made with a new run.
-- Photos (PNG/JPEG up to 10 MB) are virus-scanned before they are accepted.
+- Photos (PNG/JPEG up to 10 MB) are decoded and re-encoded (location and camera details are removed). Where the server runs attachment scanning, they are also virus-scanned before they are accepted, and refused while the scanner is unavailable. Where the operator runs without scanning (common on self-hosted installs), the photo is stored and counts as evidence, and is labelled **Not scanned** on the run and its results.
+
+![A tag photo stored on a server without attachment scanning, labelled Not scanned](/img/web-app/checklists/evidence-not-scanned.png)
 - Signatures can be drawn or uploaded.
 - If the definition requires a **witness**, the run moves to **Awaiting witness**. Share the run's page link with the second member; they sign in, review, and press **Attest and complete**.
 
@@ -107,6 +112,8 @@ Crews normally run checks from the **Unit** or **Responder** mobile apps; the we
 The run detail page shows every item, answer, note and evidence file plus author, submitted time, witness and reported location. **Export JSON** and **Print** are available. Runs that fail show which items failed and whether a critical item overrode the score.
 
 ![Checklist run detail](/img/web-app/checklists/detail.png)
+
+![Extinguisher monthly visual with the service-tag photo labelled Not scanned](/img/web-app/checklists/evidence-not-scanned-detail.png)
 
 ## Scheduling
 
@@ -121,7 +128,7 @@ From a published checklist choose **Schedules → New schedule**.
 | **Local times** | Up to eight `HH:mm` times per day, comma separated. A skipped clock time (DST) moves forward; a repeated time occurs once. |
 | **Days for weekly checks** | Which weekdays a weekly check opens. |
 | **Day of month / Starting month** | For monthly or rarer checks. Short months use their last day; the starting month anchors quarterly, six-monthly and annual checks. |
-| **Workshift for checks each shift** | For *Each shift* checks, uses the recorded start of a [Workshift](workshifts). Otherwise the local times apply daily. |
+| **Workshift for checks each shift** | For *Each shift* checks, uses the recorded start of a [static shift (workshift)](shifts#static-shifts). Otherwise the local times apply daily. |
 | **Completion window (minutes)** | How long the crew has once a check opens. After the window closes the check counts as **Missed**. |
 | **Assigned to** | *Automatic routing* sends the check to whoever holds the target (the unit's crew, the station's members, the person). Or pick a specific **Person**, **Personnel role**, **Group or station** or **Unit crew**. |
 | **Start / End date, Paused, Enabled** | Control the life of the schedule. Pausing cancels unstarted checks. |
@@ -183,7 +190,7 @@ Running a check requires being assigned (automatic routing or explicit assignmen
 | **Search & rescue** | *Personal 24-hour pack* (Personnel target, monthly, self-run), *Team cache inventory* (Group, quarterly), *Vehicle/ATV pre-trip* (Unit). |
 | **Emergency management / EOC** | *EOC readiness* (Department, monthly: generators, comms, supplies), *Shelter site inspection* (Group per site, annual). |
 | **Private security / facilities** | *Patrol vehicle start-of-shift* (Unit, each shift with reported location required), *Post orders check* (Group per site), *Fire extinguisher monthly* (Serialized equipment). |
-| **Industrial / plant ERT** | *Rescue equipment weekly* (Serialized equipment, critical items), *Safety audit* (Group, monthly, photo on failure), with **Create a work order on failure** enabled so defects flow straight to maintenance. |
+| **Industrial / plant ERT** | *Rescue equipment weekly* (Serialized equipment, critical items), *Safety audit* (Group, monthly, photo on failure), with **Create a work order on failure** enabled so defects flow straight to maintenance. *Fire Extinguisher Visual Check* monthly on each extinguisher, with a tag photo item; the annual, 6-year and hydrostatic service come from [Set up asset service](work-orders#asset-service-setup) (Readiness Pro). |
 
 ## Tips
 
@@ -207,3 +214,5 @@ Running a check requires being assigned (automatic routing or explicit assignmen
 | Reports | `/User/Reports/ChecklistComplianceReport` (also schedulable from **Profile → Reporting**) |
 | API | `api/v4/Checklists/*` used by the Unit and Responder apps |
 | Protected data | When the department is enrolled in [Advanced Data Protection](data-protection), checklist answers and evidence are stored encrypted and the page asks you to *Verify and open* before displaying them. |
+| Evidence scanning | `IRecordAttachmentScanner` (ClamAV when `AttachmentScanningConfig.Enabled`). `Clean` and `Skipped` (scanning off, shown **Not scanned**) count as evidence; `Pending` (scanner unavailable) and `Rejected` are refused. `ChecklistsService.IsUsableEvidence`. |
+| Template regions | `ChecklistTemplate.Jurisdiction` (`CA`, `CA-ON`, `US`, `EU`… or none) and `Basis`; the department's code comes from its address (`IDepartmentJurisdictionService`). Unreviewed region packs stay hidden unless the operator sets `ContentPacksConfig.ShowUnreviewedPacks`. |

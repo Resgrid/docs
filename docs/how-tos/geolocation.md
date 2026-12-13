@@ -4,33 +4,30 @@ sidebar_position: 3
 
 # Geolocation and AVL
 
-Resgrid uses our 2 applications installed on cell phones or tablets to send back geolocation data to the system to show real-time location updates.
+Resgrid uses the **Responder** and **Unit** mobile apps on phones and tablets to send live GPS coordinates back to your department map, Big Board, and Dispatch Console.
 
-## Personnel
+## Personnel (Responder App)
 
-The Resgrid Responder application which is tailored for people in your organization.
+The [Resgrid Responder app](../apps/responder) reports individual member locations when geolocation is enabled.
 
 :::tip Device Geolocation Permissions
-The Resgrid Responder app needs appropriate permissions on the device to be able to send gps information in app and out of app (background). If you want to ensure
-gps information is sent, all devices at the Responder app is installed in you need to check the setting for the app in the Device's setting area and enable geolocation.
+To send continuous GPS updates, allow **Location** access (set to **Always** for background updates) in your device settings for Resgrid Responder. See [Troubleshooting Maps, GPS & Routes](../troubleshooting/maps-gps-and-routes) if pins are not moving.
 :::
 
-![Resgrid Responder App](/img/how-tos/geolocation/Responder.png)
+![Resgrid Responder Settings screen showing geolocation, preferences, and notification options](/img/apps/responder/settings.png)
 
 ### Responder Realtime Location Updates
 
-If this setting is enabled, while the app is open, location updates will be automatically sent every minute. This setting requires the Precise Geolocation setting to be enabled for the app on the device. Also, if this setting is disabled, and geolocation is enabled on the device for the app when the user submits a status (i.e. Responding) geolocation will be sent with that status update.
+When **Realtime Geolocation** is enabled and the app is open, Resgrid sends updated coordinates automatically at regular intervals. If realtime updates are disabled but location permission is granted, Resgrid still attaches your current GPS coordinates whenever you submit a status change (such as *Responding*).
 
 ### Responder Background Geolocation
 
-Background enabled location updates when the app is not in the foreground of the device, i.e. is in the background, and will send those updates to the system. This is useful when you need to send real-time location updates while also using other applications on your device.
+Enabling **Background Geolocation** allows Resgrid Responder to keep updating your position on the map while the app is minimized or your screen is locked.
 
-:::danger Battery
-Background Geolocation can cause battery drain. It's not recommended to enable Background Geolocation if you are running only on battery for a long period of time.
+:::danger Battery Usage
+Background Geolocation increases battery consumption. Disable it on personal phones when you are off duty or operating away from chargers for extended periods.
 :::
 
-## Unit, Apparatus or Team
+## Units, Apparatus, and Teams (Unit App)
 
-The Department menu will be named after your department and is a drop down. If you are a department admin or managing member (the overall owner of the department) you will see the admin options, normal users will just see the options under that.
-
-![Department Menu](/img/how-tos/nav/Website_Menu_Nav.png)
+Mount a tablet running the [Resgrid Unit app](../apps/unit) in each vehicle or apparatus to broadcast continuous AVL telemetry for the unit. Administrators can configure how long unit and personnel pins remain visible on the map under **Department Settings → Mapping Settings** ([Department Settings](../web-app/department-settings#mapping-settings)).
