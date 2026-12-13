@@ -1,106 +1,98 @@
 ---
-sidebar_position: 4
-title: Search & Rescue
+sidebar_position: 6
+title: Search & Rescue (SAR)
 ---
 
-# Setting Up a Search & Rescue Team
+# Empty-to-Live Guide: Search & Rescue (SAR) Team
 
-For volunteer SAR teams — ground, mountain, K9, technical rope, swiftwater, cave, drone — that are paged by a sheriff, park service or coordination centre and deploy for hours or days. The emphasis is on **dispatching by capability (roles)**, **maps**, **availability polling** and **mission records**.
+This step-by-step guide takes a brand-new, empty Resgrid department and configures it for a **volunteer or regional Search & Rescue team** — covering ground, mountain, K9, technical rope, swiftwater, cave, and UAS/drone units that respond to sheriff/park-service callouts, work across multi-hour backcountry missions with limited cell service, and document mission coverage and clues.
 
-## 1 — Department settings
+---
 
-| Setting | Value |
-|---|---|
-| Disable auto-available | **On** (members should not drift back to *Available* automatically). |
-| Staffing reset | Off — availability is set deliberately. |
-| Mapping settings | Personnel and unit location TTL 240–480 minutes (field teams report rarely). |
-| New Call form fields | Show what3words and coordinates; make location required. |
-| Modules | Shifts off (unless you run an on-call rota); Inventory, Checklists, Records, Calendar, Trainings on. |
+## How Resgrid Maps to Search & Rescue Operations
 
-## 2 — Types
+| Your SAR Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Specialty / Qualification (K9, Rope, WFR)** | **Personnel Roles + Certifications** | Lets coordinators page *only* the specialties needed for a mission while tracking SARTECH/WFR expiration dates. |
+| **Field Search Team / UTV / Drone / CP** | **Units** (`Units`) | Models both physical vehicles/command trailers AND assembled field teams (*Team Alpha* with Team Leader, Navigator, Medic, Searchers). |
+| **Cache / Staging / Specialty Squads** | **Station & Organizational Groups** (`Groups`) | Stores cache/trailhead hub addresses and organizes Ground, Technical, K9, Support, and Command rosters. |
+| **Sheriff Callout / Mission** | **Call** (`Calls`) | Captures exact coordinates/what3words, attaches CalTopo/SARTopo segments, starts incident chat, and tracks field check-ins. |
+| **Availability Polling** | **Messages with Responses** (`Messages`) | Polls who can deploy for tomorrow's 06:00 operational period (*Yes / No / Later*) before committing a roster. |
+| **Mission Debrief, Segment POD & Clue Logs** | **Records (SAR Mission Pack)** | Captures field clue reports offline in **Responder** with GPS coordinates and compiles Mission Summaries for the sheriff. |
 
-| Type | Values |
-|---|---|
-| **Unit types** | Ground team, K9 team, Technical team, Swiftwater team, UTV/ATV, Drone, Command post, Vehicle. |
-| **Call types** | Missing person, Overdue hiker, Injured hiker / rescue, Recovery, Evidence search, Mutual aid, Training / exercise, Standby (event). |
-| **Call priorities** | Urgent (immediate response, full alert), Standard (respond within the hour), Planned (scheduled search / training). |
-| **Certification types** | SARTECH II/III, Wilderness first aid / WFR, Rope technician, Swiftwater, K9 certification, Avalanche, Drone pilot (Part 107), ICS 100/200/700. |
+---
 
-## 3 — Groups, roles, statuses
+## Step 1 — Core Department Foundation & Backcountry Settings
 
-- **Station**: the cache / meeting point (with address). **Organisational** groups: Ground, Technical, K9, Support/Logistics, Command.
-- **Roles** (what you dispatch by): Ground searcher, Team leader, K9 handler, Rope tech, Swiftwater, Medical (WFR+), Drone pilot, Radio operator, Incident commander, Logistics.
-- **Custom statuses**: personnel — Available · Responding to CP · At command post · Deployed in field · Returning · Not available; staffing — Available this week · Limited · Unavailable · Deployed elsewhere. Units (Team) — Staging · Assigned · Searching · Subject located · Returning.
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)).
 
-## 4 — Personnel and units
+![Department Settings showing Disable Auto-Available, Staffing Reset, and Time Zone options](/img/web-app/department/settings.png)
 
-- Invite members; ask for verified email + mobile, home address (for ETA to the trailhead) and the Responder app.
-- Certifications with expiry drive who may be dispatched to technical roles.
-- Units are your **teams** (Team Alpha … with roles Team leader, Navigator, Medic, Searcher ×4) and **vehicles** (UTVs, command trailer). Staff teams at the CP from the Unit app.
+| Setting | Recommended Value | What It Does & How It Impacts Your Team |
+|---|---|---|
+| **Organization Type** | *Search & Rescue* | Tailors Admin Assist recommendations to SAR/mission workflows. |
+| **Disable Auto-Available** | **On** | **Critical for SAR:** Prevents field teams on a 12-hour backcountry search from being flipped back to *Available* automatically after 1 hour. |
+| **Personnel Staffing Reset** | **Off** | Team members set weekly availability intentionally; daily resets would wipe out *Unavailable* travel notices. |
+| **Location TTL** (`Mapping Settings`) | `240–480` minutes | Backcountry teams check in intermittently; a longer TTL keeps last-known GPS positions visible on the Command map. |
+| **New Call Form Fields** (`Call Settings`) | Show **what3words** & **GPS Coordinates**; require Location | Ensures every trailhead and subject Last Known Point (LKP) has exact coordinates for offline routing. |
+| **Modules** | Enable Calls, Mapping, Custom Maps, Personnel, Units, Messages, Calendar, Trainings, Inventory, Checklists, and Records. | Keep Shifts off unless you rotate on-call duty coordinators. |
 
-## 5 — Dispatch
+---
 
-- Callouts arrive by SMS or email from the sheriff — set up **email import** (Generic format) or **text-to-call**; or the duty officer creates the call in the Dispatch app. A text from a **Text-to-Call Source Number** is dispatched as soon as it arrives, so requests the on-call coordinator must vet first go through email import held as pending, or through an [intake channel](../web-app/intake-channels/overview), which always creates a pending call.
-- Dispatch to **roles**, not groups: *Missing person* → Ground searcher + Team leader + K9 handler; *Rescue* → Rope tech + Medical.
-- **Run cards**: *Missing person* (Urgent + Missing person): Team leader ×1, Ground searcher ×6, K9 team ×1; manual selection mode (people choose to respond).
-- **Messages with responses** for availability polls: *Available for a callout starting 06:00 tomorrow? Yes / No / Later*.
-- **Check-in timers**: *Sector rotation* 2 h per field team.
+## Step 2 — Specialty Roles, Types & Field Statuses
 
-### Dispatcher desk
+1. **Types (`Department Menu → Types`):**
+   - **Unit Types:** *Ground Team*, *K9 Team*, *Technical Rope Team*, *Swiftwater Team*, *UTV / ATV*, *Drone / UAS*, *Command Post*, *Support Vehicle*.
+   - **Call Types:** *Missing Person*, *Overdue Hiker*, *Injured Hiker / Rescue*, *Recovery*, *Evidence Search*, *Mutual Aid*, *Training / Exercise*, *Event Standby*.
+   - **Call Priorities:** *Urgent* (immediate response, Critical Alert sound), *Standard* (respond within 1 hour), *Planned* (scheduled search/training, quiet).
+   - **Certification Types:** *SARTECH II / III*, *Wilderness First Responder (WFR)*, *Rope Technician*, *Swiftwater*, *K9 Certification*, *Avalanche*, *FAA Part 107 Drone Pilot*, *ICS-100/200/700*.
+2. **Groups (`Groups → New Group`):** Create a **Station** group for your Team Cache/HQ plus **Organizational** groups for *Ground*, *Technical*, *K9*, *Logistics/Support*, and *Command*.
+3. **Personnel Roles (`Personnel → Manage Roles`):** Create capability roles (*Ground Searcher*, *Team Leader*, *K9 Handler*, *Rope Tech*, *Swiftwater*, *Medical (WFR+)*, *Drone Pilot*, *Radio Operator*, *Incident Commander*, *Logistics*).
+4. **Custom Statuses (`Department Menu → Custom Statuses`):** Assign clear **Meanings (Base Types)** on every option:
+   - **Personnel:** *Available* (`Available`), *Responding to CP* (`Responding`), *At Command Post* (`On Scene`), *Deployed in Field* (`On Scene`), *Returning* (`Returning`), *Not Available* (`Not Responding`).
+   - **Units (Field Teams):** *Staging* (`Available`), *Assigned* (`Responding`), *Searching* (`On Scene`), *Subject Located* (`On Scene`), *Returning* (`Returning`).
 
-Let the week's on-call coordinator vet every request before the team is paged. On the free [dispatcher desk](../web-app/dispatcher-desk): tick **Route work to on-duty dispatchers** and pick the kinds of work under **Send to the desk** (nothing is routed until you do); clear **Dispatchers must be on a shift** (whoever signs in is on duty); set **Emailed calls** to **Save as pending** so the sheriff's emails wait for the coordinator; and give offers 90 seconds so they can be answered from the field. **Emailed calls** covers the department's dispatch import address, so have the sheriff email that address: a group or station dispatch address still dispatches at once. See [Search and rescue walkthrough](dispatcher-desk-scenarios#search-and-rescue).
+---
 
-## 6 — Mapping
+## Step 3 — Teams, Offline Maps & App Rollout
 
-- Layers: trail systems, land ownership, search segments exported from CalTopo/SARTopo (GeoJSON/KML), cell coverage.
-- POI types: trailheads, huts, helispots, water sources, gates.
-- **Custom maps**: raster tiles of your operating area for offline use; region maps for segments with POA.
-- Consider hardware trackers on UTVs and the command trailer.
+- **Personnel & Field Teams:** Invite members via **Department Menu → Invites**; have every searcher verify email & SMS and enter their home address (for trailhead ETA calculations). Create **Units** both for vehicles/UTVs (with optional hardware trackers) AND for field teams (*Team Alpha*, *Team Bravo* with roles: *Team Leader*, *Navigator*, *Medic*, *Searcher ×4*).
+- **Map Layers & Offline Packs:** Upload trail maps, land ownership, and CalTopo/SARTopo search segments (GeoJSON/KML) under [Mapping → Manage Layers](../web-app/mapping), add trailheads, helispots, and gates as POIs, and instruct every member to download **Offline Maps** inside **Responder → Settings → Offline Maps** before heading into the backcountry.
+- **Roll Out the Resgrid Apps:**
+  - **Every Searcher → [Responder App](../apps/responder):** Receive critical callouts, answer availability polls, navigate to trailheads, capture offline clue photos/GPS, and sync automatically back at base camp.
+  - **Command Post / UTV Tablet → [Unit App](../apps/unit):** Staff field teams at the Command Post, track UTV locations, and complete pre-trip checklists.
+  - **Search Manager / IC → [Incident Command (IC) App](../apps/ic):** Assign search teams into sector/segment lanes, monitor 2-hour field check-in timers, log objectives, and keep a chronological command log.
+  - **On-Call Duty Coordinator → [Dispatch App](../apps/dispatch):** Vet incoming sheriff callouts via **Dispatcher Desk** before paging the full team.
 
-## 7 — Records (SAR pack)
+![Responder Map displaying street and topographic references, apparatus markers, and points of interest](/img/apps/responder/map.png)
 
-Enable Records and create definitions from the **SAR Mission Pack**: *SAR Mission Summary*, *SAR Segment Debrief* (coverage / POD), *SAR Clue Report* (restricted). Add *Exercise / AAR* for trainings and *ICS 214* from the Incident Support pack for personal activity logs. Preset *Review required* with the operations chief as reviewer. Capture **unit tracking fixes** and **incident chat** as evidence on the mission summary.
+![Incident Command board organizing active field teams into operational lanes with Accountability check-ins and Objectives](/img/apps/ic/command-board.png)
 
-## 8 — Readiness
+---
 
-- **Checklists**: *Personal 24-hour pack* (Personnel target, monthly, self-run), *Team cache inventory* (Group, quarterly), *UTV pre-trip* (Unit), *Rope kit inspection* (Serialized equipment, annual, witness).
-- **Inventory**: team cache as a facility with containers; ropes, hardware, GPS units, radios and PLBs as serialized assets with retirement dates as expiry; issue personal gear to members with expected return.
-- **Calendar**: trainings with sign-up sheets, fitness sessions, debriefs.
-- **Trainings**: navigation, radio, ICS refreshers with quizzes for probationary members.
+## Step 4 — Sheriff Callouts, Vetting via Dispatcher Desk & Check-In Timers
 
-## 9 — Communication
+- **Vetting Sheriff Callouts (`Dispatcher Desk` + `Call Import`):** Route the sheriff's callout email to your department dispatch import address with **Emailed Calls → Save as Pending** and turn on [Dispatcher Desk](../web-app/dispatcher-desk) (with **Dispatchers must be on a shift** cleared and a 90-second offer timer). That way the week's on-call coordinator vets the request from their phone before paging the entire roster ([SAR Walkthrough](dispatcher-desk-scenarios#search-and-rescue)).
+- **Dispatch by Role & Run Cards:** Page *Missing Person* to *Ground Searcher + Team Leader + K9 Handler* (using Manual Selection mode on [Run Cards](../web-app/run-cards) so volunteers self-select their availability).
+- **Check-In Timers (`Department Menu → Call Settings`):** Configure a 2-hour *Sector Rotation / Radio Check-In* timer so overdue field teams flag immediately at the Command Post.
 
-- Chat channels per team; the incident channel is automatic per callout; **urgent** messages for recall.
-- Notifications: *Team leader availability < 2* → coordinator.
-- Workflows: *Call created* → email the sheriff's dispatch a confirmation; *Message sent (poll)* → webhook to a roster sheet.
-- Voice: PTT channels per team where radio coverage is poor.
+---
 
-## 10 — Business Ops
+## Step 5 — Mission Records, Gear Cache, Grant Hours & Radio Bridge
 
-- **Certifications** (free): SARTECH I–III, WFR/WFA, rope and swiftwater technician, avalanche, K9 team, helicopter operations, ICS-100/200; role requirements *Field team member* = SARTECH II **or** III, *Team leader* = SARTECH I; **Warn only** with holder notifications 60/30/7 days; the compliance report to the training officer quarterly.
-- **Deployment Finance** (free): mutual-aid missions (state or EMAC deployments) as *Operational only* or *Cost recovery* deployments; volunteer hours per member from the daily time reports and the time CSV for grant reporting; expenses with receipts for reimbursement claims.
-- **Field costing** (Business Ops, optional): resource cost profiles for UTVs, boats and drones to value in-kind contributions in grant applications.
+- **SAR Mission Records (`Records`):** From the **SAR Mission Pack**, publish *SAR Mission Summary*, *SAR Segment Debrief* (POD/coverage), and *SAR Clue Report* (restricted fields, offline draft enabled in Responder) plus *ICS 214* and *Exercise / AAR* with **Review Required** by the Operations Chief.
+- **Cache Inventory & Gear Checklists (`Inventory`, `Checklists`):** Schedule monthly *Personal 24-Hour Pack* (Personnel), quarterly *Team Cache Inventory* (Group), *UTV Pre-Trip* (Unit), and annual witnessed *Rope Kit Inspection* (Serialized Equipment). Track ropes, harnesses, GPS handhelds, PLBs, and radios with retirement dates as expiry.
+- **Certifications & Grant Hours (Free — `Business Ops`):** Track SARTECH/WFR/K9 certs under [Certifications](../web-app/business-ops/certifications) in **Warn Only** mode with 60/30/7-day reminders; log state/EMAC missions under [Deployment Finance](../web-app/business-ops/deployment-finance) to export volunteer hours and receipts for reimbursement or grants (plus optional [Field Costing](../web-app/business-ops/field-costing) for in-kind UTV/drone valuation).
+- **Workforce Pro & Relay (Optional):** Use [Wellness & Exposures](/web-app/personnel/my-exposures) for post-mission critical-incident peer-support follow-up, and run [Resgrid Relay](../apps/relay/use-cases.md#search-and-rescue) at the Command Post to bridge VHF/LTE radios into Resgrid PTT and record mission traffic.
 
-See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+---
 
-## 11 — Workforce Pro
+## Go-Live Verification Checklist
 
-- **Seats**: the logistics and operations leads who assign tasks and review cache checks; team members only if you keep critical incident entries for them.
-- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): a quarterly recurring *Check the team cache* for the logistics role, and *Follow-up* tasks after each search (return borrowed radios, debrief the family liaison).
-- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): runs of the team cache checklist with a failed item reviewed by the logistics lead.
-- **Wellness** ([Wellness & Exposures](../web-app/workforce-pro/wellness.md)): critical incident entries after difficult searches, with peer support reminders.
+- [ ] **Admin Assist → Setup Report** shows zero missing status meanings and **Disable Auto-Available** is **On**.
+- [ ] Every SAR specialty is configured as a Personnel Role with linked certification requirements.
+- [ ] Trailhead POIs and district map layers load cleanly in **Responder**, and members have downloaded **Offline Maps**.
+- [ ] A test callout arrives via email/SMS, vets through the on-call coordinator, and dispatches to the test team.
+- [ ] One mock mission completes end-to-end: Poll → Callout → IC Board → Offline Clue Report → SAR Mission Summary finalized.
 
-See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
-
-## Using Resgrid Relay
-
-Relay can **bridge** your team's VHF channel to a Resgrid PTT channel from the command post, and join a Rapid Radios, Diga-Talk+ or other LTE push-to-talk talk group through a cabled **donor radio**, so members on the app, on VHF and on LTE radios all hear each other; the **recorder** keeps every transmission for the mission log. See [Relay for search and rescue](../apps/relay/use-cases.md#search-and-rescue).
-
-## First-week checklist
-
-- [ ] Roles match your capability matrix; certifications entered
-- [ ] Custom statuses reflect CP → field → return flow
-- [ ] Test callout by SMS import received by all
-- [ ] Search-area layers loaded on the map and in Responder
-- [ ] SAR Mission Summary definition published; a training mission recorded end-to-end
-- [ ] SARTECH and first-aid types added; team roles carry requirements
+Troubleshooting offline sync, weak-signal GPS, or missing callout alerts? See the [Troubleshooting Hub](../troubleshooting/overview).

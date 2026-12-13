@@ -13,6 +13,8 @@ Needs the Business Ops add-on, the `Invoicing.OnlinePayments` flag and the opera
 
 **Invoicing → Billing settings → Online payments** (department administrators only).
 
+![Invoicing Billing Settings screen with Stripe online payment configuration](/img/web-app/business-ops/online-payments.png)
+
 1. **Connect with Stripe** — you are sent to Stripe, sign in to (or create) your Stripe account and allow Resgrid to create payment pages on it. Resgrid stores your Stripe **account id** only, never your Stripe credentials or keys.
 2. Back in Resgrid the panel shows the **connected account** (business name, live or sandbox mode, connected on, last verified, capabilities such as *card* and *us_bank_account*, last error if Stripe reported one).
 3. **Collection settings**: tick **Offer online payment on invoices** and choose the **accepted payment methods** — *Cards and wallets* and/or *Bank debit (ACH, US accounts)*. A method your Stripe account cannot accept is not offered even if ticked.

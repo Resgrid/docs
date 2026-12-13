@@ -1,5 +1,5 @@
 ---
-sidebar_position: 14
+sidebar_position: 17
 title: Callbacks and Emergency Recall
 ---
 
@@ -22,7 +22,7 @@ On **Department menu → Security and Permissions**, set:
 | **Start recall** (151) | Dept Admins | The people allowed to call everyone back, for example duty chiefs and dispatch supervisors. They also send deployment availability polls. |
 | **Override labor rules** (149) | Dept Admins | Only if you use [labor rules](../web-app/shifts#labor-rules) that block. It lets a manager fill a seat past a Block rule, with a reason. |
 
-Every member answers their own offers and recalls. No permission is needed for that. The full list is in [Permissions](../configuration/permissions).
+Every member answers their own offers and recalls. No permission is needed for that. The full list is in [Permissions](../web-app/security-permissions).
 
 ## 2 — Set the delivery policy {#delivery-policy}
 
@@ -49,7 +49,7 @@ Every save is audited as *Vacancy delivery policy changed*. All settings are exp
 Resgrid only sends on a channel a member can get. Check each member who should get offers or recalls:
 
 1. **Push**: the Resgrid app installed and signed in, with notifications allowed. On **Edit Profile**, **Notification Options → Push** is on. A recall also uses **Call Options → Push**. On a phone, allow critical alerts too: a recall's push uses the emergency sound.
-2. **Mobile number verified**: on **Edit Profile**, the member presses **Verify** next to their mobile number and enters the code. A number that was on file before verification came in still gets dispatch texts, but **not** offers or recalls. See [Contact Method Verification](../configuration/contact-verification).
+2. **Mobile number verified**: on **Edit Profile**, the member presses **Verify** next to their mobile number and enters the code. A number that was on file before verification came in still gets dispatch texts, but **not** offers or recalls. See [Contact Method Verification](../web-app/contact-verification).
 3. **Text messages**:
    - Offers need the member's text notification option. It is set under **Notification Options → Text** on **Add Person** or on the member's **Edit Profile** page (paid plans).
    - A recall also goes by text with **Call Options → Text** on Edit Profile.
@@ -57,7 +57,7 @@ Resgrid only sends on a channel a member can get. Check each member who should g
 4. **Voice calls**: **Telephone (Voice) Options → Enabled** on Edit Profile, with **Call Mobile**, or **Call Home** with a verified home number. These options show only when your plan includes telephone alerting.
 5. **Email**: an address that is verified, or was on file before verification came in, with **Notification Options → Email** on. A recall also uses **Call Options → Email**.
 
-Text messages go out from your department's text-to-call number (see [Text Messaging](../configuration/text-messaging)), so a reply comes back to Resgrid.
+Text messages go out from your department's text-to-call number (see [Text Messaging](../web-app/text-messaging)), so a reply comes back to Resgrid.
 
 :::tip Find who cannot be reached
 The callback preview lists anyone no channel reaches under **Skipped**, as *Cannot be reached*. A recall console shows *Not reached* for members nothing could be delivered to.
@@ -146,3 +146,5 @@ After answering:
 | A member's accept says *You are rostered or on leave during this seat* | They went on another shift or on leave after the offer went out. |
 | A member's accept says *A labor rule stops you from taking this seat* | A Block [labor rule](../web-app/shifts#labor-rules). A manager with **Override labor rules** can fill the seat by hand, with a reason. |
 | Nobody filled the seat | Managers get *Vacancy still open* before it starts. Start another callback with bigger waves, or **Fill by hand**. |
+
+For general push, SMS, and delivery troubleshooting, see [Troubleshooting: Notifications & Alerts](../troubleshooting/notifications-and-alerts).

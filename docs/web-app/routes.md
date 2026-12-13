@@ -138,6 +138,8 @@ A plan can have one or more schedules that automatically create route instances 
 
 From the Route Plans list or the unit view, click **Start Route** and select the plan and unit. This creates a **Route Instance** with status **In Progress** and initializes a pending execution record for every stop in the plan.
 
+![Active routes view displaying live route instances and call links](/img/web-app/routes/active-routes-linked-call.png)
+
 ### Stop Execution
 
 As a unit progresses through the route, each stop can be acted on in three ways:

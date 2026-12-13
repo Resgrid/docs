@@ -122,8 +122,6 @@ When it is not your turn yet, your panel says *It is not your turn yet: earlier 
 - **Send a new link** to an outside signer (the earlier link stops working);
 - **Withdraw request** while it is still open.
 
-<!-- SHOT: /img/web-app/signatures/esign-request-detail.png | A completed external signature request with its status, signer, Sealed PDF and Completed document buttons | /User/Signatures/Detail/(request id) | Cedar Valley Fire & Rescue; a completed By link request on time report DTR-2026-0412 signed by Harold Benton (customer, contact h***@pineridge.example); sealed -->
-
 ### The document's subject page
 
 Equipment issue receipts have no page of their own in Inventory, so **Receipt** on an issued item opens a signature page for it (**Equipment issue receipt**). See [Work order signatures](/web-app/work-orders/signatures/#equipment-issue-receipts).

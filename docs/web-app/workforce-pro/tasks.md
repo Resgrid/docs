@@ -22,7 +22,7 @@ Tasks are part of the [Workforce Pro add-on](./index.md). A seat is needed to **
 - The **Tasks** panel on a call (**Dispatch → View call**), on each violation of an [inspection](../records/inspections.md) and on a [checklist](../checklists.md) run whose items open tasks.
 - The **Task** cell of a corrective-action row in [Records](../records/overview.md).
 - The **My tasks** and **Task board** widgets on the [home dashboard](../dashboard.md), and **My tasks** on the [Calendar](../calendar.md).
-- **Tasks** in the Responder app (Omni). See [Omni](#omni).
+- **Tasks** in the [Responder app](/apps/responder). See [Responder app](#omni).
 
 ![My tasks for a captain: three tasks assigned to him (one overdue), five unclaimed tasks for his group, roles and unit, two tasks he created and an empty Record work lane](/img/web-app/workforce-pro/tasks-my-tasks.png)
 
@@ -269,9 +269,9 @@ In a department with [Advanced Data Protection](../data-protection.md):
 
 When Workforce Pro comes back, nothing is replayed: missed occurrences and reminders are not sent late.
 
-## Omni
+## Responder app {#omni}
 
-The Responder app (Omni) has **Tasks** while Tasks is available:
+The Responder app has **Tasks** while Tasks is available:
 
 - **My tasks** with the same four lanes. Record work opens the record.
 - A task's page with its description (or the unlock prompt), timeline and the steps you may take.

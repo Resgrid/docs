@@ -15,7 +15,7 @@ CAD / alarm panel  --email-->  station5@groups.your-county.org  --SMTP-->  Relay
 The mode runs on every Relay build: the desktop app, the console host on Windows, Linux or macOS, and Docker.
 
 :::tip Do you need Relay for email?
-Every Resgrid department already has a **dispatch import email** that turns email into calls, with formats for many dispatch centers, address lookup and follow-up updates (see [Call Import](../../configuration/call-import.md)). Use Relay when you want the dispatch addresses on **your own domain**, need a mail server on your own network (a CAD that can only reach a local SMTP server), or run a [self-hosted](../../self-hosted/installation.md) Resgrid installation.
+Every Resgrid department already has a **dispatch import email** that turns email into calls, with formats for many dispatch centers, address lookup and follow-up updates (see [Call Import](../../web-app/call-import)). Use Relay when you want the dispatch addresses on **your own domain**, need a mail server on your own network (a CAD that can only reach a local SMTP server), or run a [self-hosted](../../self-hosted/installation.md) Resgrid installation.
 :::
 
 ## How it works
@@ -44,8 +44,8 @@ If you leave a list empty, Relay keeps the default for that type: `dispatch.resg
 
 ## Find your dispatch codes in Resgrid
 
-- **Department code**: the part before the `@` of your department's **Dispatch Import Email**, shown on **Department → Call Settings** (see [Call Import](../../configuration/call-import.md#configuring-call-import)). If the dispatch import email is `k7x2q@dispatch.resgrid.com`, the department code is `k7x2q`, and with Relay the department address becomes `k7x2q@dispatch.your-county.org`.
-- **Group codes**: the **Dispatch email** and **Message email** set on each group or station (see [Groups & Stations](../../web-app/groups-stations.md) and [Group dispatch addresses](../../configuration/call-import.md#group-dispatch-addresses)). A group with dispatch email `station5` is paged by `station5@groups.your-county.org`; with message email `station5-crew` it gets messages at `station5-crew@gm.your-county.org`.
+- **Department code**: the part before the `@` of your department's **Dispatch Import Email**, shown on **Department → Call Settings** (see [Call Import](../../web-app/call-import#configuring-call-import)). If the dispatch import email is `k7x2q@dispatch.resgrid.com`, the department code is `k7x2q`, and with Relay the department address becomes `k7x2q@dispatch.your-county.org`.
+- **Group codes**: the **Dispatch email** and **Message email** set on each group or station (see [Groups & Stations](../../web-app/groups-stations.md) and [Group dispatch addresses](../../web-app/call-import#group-dispatch-addresses)). A group with dispatch email `station5` is paged by `station5@groups.your-county.org`; with message email `station5-crew` it gets messages at `station5-crew@gm.your-county.org`.
 
 The department code is checked with Resgrid before anything is paged, so nobody can page your whole department by guessing an address.
 
@@ -148,7 +148,7 @@ Relay creates the call through the Resgrid API with:
 | **Dispatched to** | Everyone, for a department address; the addressed groups, for group addresses. |
 | **Files** | The attachments. |
 
-Relay doesn't read your dispatch center's format: it doesn't pick an address, incident number or call type out of the body, and a follow-up email creates another call rather than updating the first. If you need that, send to Resgrid's own dispatch import email with the matching [email type](../../configuration/call-import.md#email-types).
+Relay doesn't read your dispatch center's format: it doesn't pick an address, incident number or call type out of the body, and a follow-up email creates another call rather than updating the first. If you need that, send to Resgrid's own dispatch import email with the matching [email type](../../web-app/call-import#email-types).
 
 ### Pending calls with the system API key
 

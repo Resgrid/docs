@@ -72,3 +72,7 @@ Toggle a list's active state via `SetListStatus`:
 |--------|-------------|
 | **Personnel** | Members are department personnel |
 | **Department** | Lists are department-scoped |
+
+:::tip Troubleshooting Email Delivery
+If emails to a distribution list bounce or are not arriving, see [Troubleshooting Notifications & Alerts](../troubleshooting/notifications-and-alerts) and [Troubleshooting Dispatch, Calls & Run Cards](../troubleshooting/dispatch-calls-and-runcards).
+:::

@@ -99,6 +99,18 @@ Id 131 is not used.
 | **Update public conditions** (140) | Department + group admins, **Group only** on | Set each location's level (flag), hazards and public note on the [Public Conditions page](public-conditions.md) and publish its notices. With **Group only**, group admins and role holders update their own station's location only and publish notices for it; without it they update every location and publish notices for the whole page. *Everyone* is offered (for example every lifeguard may set their own tower's flag with **Group only** on). The page's settings, locations and link stay with department admins. |
 | **Record people counts** (141) | Department + group admins, **Group only** on | Enter head counts (the people in an area now) on the [People Counts page](people-counts.md). With **Group only**, group admins and role holders count their own station's or venue's areas only; without it they count every area. *Everyone* is offered (for example every usher counts their own hall with **Group only** on). Areas, capacities and API keys stay with department admins; counting systems send counts with an [API key](#api-keys) instead. |
 
+### Shifts, rotations, labor rules, callbacks and recall {#shifts}
+
+Permissions controlling scheduling, rotations, labor rules, vacancy callbacks, and emergency recalls (see [Shifts](shifts.md)):
+
+| Permission (id) | Default | Controls & System Impact |
+|---|---|---|
+| **Manage rotations** (147) | Dept admins | Build [rotation patterns](shifts.md#rotations), apply shift rotations, record day exceptions and relief days, configure shift positions, and set role coverage. With **Group only**, applies only to shifts that include the holder's own group (patterns and role coverage stay department-wide). |
+| **Manage labor rules** (148) | Dept admins | Create, edit, activate, and retire [labor and rest rule sets](shifts.md#labor-rules) and record or withdraw working-time opt-outs. Department-wide (no group lock). |
+| **Override labor rules** (149) | Dept admins | Override a **Block** [labor rule](shifts.md#labor-rules) during shift sign-up, assignment, trade, or vacancy fill with a mandatory audited reason. With **Group only**, applies only to members of the holder's own group. |
+| **Manage vacancies** (150) | Dept + group admins, **Group only** on | Open, cancel, and fill [vacancies](shifts.md#callbacks), start and stop callbacks, and configure callback delivery policies. With **Group only**, limited to the holder's own group. |
+| **Start recall** (151) | Dept admins | Start and close an [emergency recall](shifts.md#emergency-recall) or deployment availability poll. |
+
 ### Time off {#time-off}
 
 [Shifts time off](time-off.md) is decided by each member's policy approvers (department admins, the admins of the member's group where the policy allows, and the policy's approver roles) or by the department's approval chain. This permission is for deciding outside them.
@@ -240,7 +252,7 @@ The table does not sort or search by column; use the type and date filters.
 
 ![Audit logs](/img/web-app/security/audits.png)
 
-## Department security policy
+## Department security policy {#security-policy}
 
 `/User/Security/SecurityPolicy` — compliance controls for the whole department. **Quick presets**: *Government / CUI*, *Standard enterprise*, *Minimal*.
 

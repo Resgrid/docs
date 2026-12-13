@@ -9,6 +9,8 @@ title: Shift packs
 
 **Where to find it:** open **Shifts** and choose the **Packs** tab. The hub lists the packs your department has turned on; each card opens the pack. Members see a pack only when it is on and they may use it.
 
+![Shift Packs hub displaying Activity Points, Response Objectives, ECC, EMS Demand, EOC, and Deployment Alerts packs](/img/web-app/shift-packs/index.png)
+
 Each pack has its own feature flag, seeded **on**: `Shifts.ActivityPoints`, `Shifts.ResponseObjectives`, `Shifts.EccPack`, `Shifts.EmsDemand`, `Shifts.EocPack` and `Shifts.DeploymentAlerts`. Turning a flag off hides that pack and its API routes (they answer *not found*); nothing is deleted. Packs also follow the Shifts module: with Shifts turned off in [Department settings](./department-settings.md), every pack is off. See [Feature flags](../reference/feature-flags.md).
 
 :::warning Not legal advice

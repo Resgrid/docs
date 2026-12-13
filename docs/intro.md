@@ -13,10 +13,12 @@ Started as a hosted service in 2014, Resgrid has processed millions of calls, me
 Resgrid is written in C# on .NET with SQL Server or PostgreSQL as the primary store, Redis for caching, RabbitMQ (or Azure Service Bus) for messaging, and React Native / Expo mobile apps.
 
 :::tip Where to start
-- **Using the System?** Start with the [System overview](web-app/overview) and [Navigation](web-app/navigation).
-- **Setting up a department?** Pick the recipe for your organisation under [Setup guides](setup-guides/overview).
+- **New Department Admin?** Follow [Quick Start](get-started/start) and pick the step-by-step zero-to-live guide for your organization under [Setup Guides by Organization](setup-guides/overview).
+- **Looking for something specific?** Use the **Search** bar at the top right (press `/` anywhere) to search every guide, setting, and troubleshooting step.
+- **Using the Web System?** Start with the [System overview](web-app/overview) and [Navigation](web-app/navigation).
+- **Rolling out apps to your team?** See [Apps Overview](apps/overview) for Responder, Unit, Incident Command (IC), Dispatch, Big Board, and Relay.
+- **Diagnosing an issue?** Jump straight to the [Troubleshooting Hub](troubleshooting/overview).
 - **Hosting it yourself?** See [Self-hosted](self-hosted/quick-start).
-- **Integrating?** See the [API](api/authentication) and [Workflows](web-app/workflows).
 - **Prefer video?** [Resgrid Academy](https://academy.resgrid.com/) has short narrated lessons, learning paths by role and step-by-step configuration walkthroughs. Pages here with a matching video show it near the top.
 :::
 

@@ -1,90 +1,101 @@
 ---
-sidebar_position: 7
+sidebar_position: 12
 title: CERT & Community Response
 ---
 
-# Setting Up a CERT or Community Response Program
+# Empty-to-Live Guide: CERT & Community Response Team
 
-For Community Emergency Response Teams, neighbourhood response groups, auxiliary / reserve programs, faith-based disaster teams and volunteer fire police. Members are many, part-time and varied in tech comfort — so the recipe favours **simplicity**: a clean roster, reliable notifications, an easy calendar, training tracking, and a few records for deployments.
+This step-by-step guide takes a brand-new, empty Resgrid department and configures it for a **Community Emergency Response Team (CERT), neighborhood preparedness group, auxiliary/reserve corps, faith-based disaster relief team, or volunteer fire police**. Because community volunteers span a wide range of technical comfort and participate part-time, this blueprint prioritizes **simplicity, zero clutter, reliable alerting, easy training RSVPs, and straightforward deployment tracking**.
 
-## 1 — Department settings
+---
 
-| Setting | Value |
-|---|---|
-| Modules | Messaging, Calendar, Documents, Notes, Trainings, Records on; Shifts, Inventory, Checklists on only if you use them; Mapping on. |
-| Staffing reset | Off. |
-| Suppress notifications for | *Inactive* staffing level. |
-| Security | View personal info → *Admins + Team leaders*; Create calls → *Admins + Team leaders*; 2FA for admins. |
+## How Resgrid Maps to a CERT / Community Program
 
-## 2 — Types, groups, roles, statuses
+| Your CERT / Volunteer Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Neighborhood Team / Squad** | **Organizational Groups** (`Groups`) | Groups volunteers by neighborhood or district so team leaders can message or activate their area. |
+| **Meeting Point / Supply Trailer** | **Station Group + Units** | Stores the staging address/supply cache and tracks trailers or deployed CERT squads. |
+| **Disaster Activation / Community Event** | **Call + Calendar** | Uses **Calendar** (with RSVP/sign-up sheets) for classes and events, and **Calls** for real disaster activations. |
+| **Basic CERT, CPR & Background Checks** | **Certifications (Free)** | Tracks expiration dates and automatically reminds volunteers 60/30/7 days before renewal. |
+| **Damage Surveys & Communications Logs** | **Records (CERT Pack)** | Captures GPS-tagged damage assessments offline in **Responder** and tracks volunteer hours for FEMA/grant reporting. |
 
-| Item | Values |
-|---|---|
-| **Unit types** | CERT team, Vehicle, Trailer. |
-| **Call types** | Deployment, Damage assessment, Shelter support, Traffic / crowd, Search assist, Training, Community event. |
-| **Priorities** | Urgent, Standard, Planned. |
-| **Certifications** | CERT basic, CPR/First aid, Traffic control, Shelter operations, ICS 100/700, Background check (with expiry). |
-| **Groups** | Station = your meeting point / cache; organisational groups per neighbourhood or team. |
-| **Roles** | CERT member, Team leader, Program coordinator, Logistics, Communications (ham), Medical. |
-| **Statuses** | Personnel: Available · Deployed · Not available; staffing: Active · Inactive · Deployable this week. |
+---
 
-## 3 — Personnel
+## Step 1 — Keep the Interface Clean & Simple
 
-- Invite in batches; hold a short **onboarding session** to install Responder, verify contact methods and set notification preferences (push + SMS).
-- Enter certifications (background check expiry matters).
-- Mark long-inactive members **hidden** rather than deleting; **communication tests** each season find dead numbers.
+### 1.1 Configure Department Settings & Modules
 
-## 4 — Calendar, trainings, documents
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)):
 
-- **Calendar** types: Training (RSVP), Meeting, Community event (sign-up sheet with limited slots), Deployment.
-- **Trainings**: module refreshers between in-person classes with quizzes; require completion for deployment eligibility (report to the coordinator).
-- **Documents**: field operating guide, forms, maps, MOU with the sponsoring agency.
-- **Notes**: radio plan, cache combination (restricted by permission), current standing orders.
+| Setting | Recommended Value | What It Does & How It Impacts Your Volunteers |
+|---|---|---|
+| **Organization Type** | *CERT / Community Response* | Tailors Admin Assist guidance for volunteer community teams. |
+| **Disable Auto-Available** | **On** | Keeps deployed CERT volunteers from resetting to *Available* mid-activation after 1 hour. |
+| **Personnel Staffing Reset** | **Off** | Respects members who mark themselves *Inactive* during travel or busy seasons. |
+| **Suppress Notifications For** | Tick **Inactive** | Prevents inactive/seasonal members from receiving urgent activation pages. |
+| **Modules** (`Department Modules`) | Turn **On** ONLY: Calls, Mapping, Personnel, Messages, Calendar, Documents, Notes, Trainings, Certifications, and Records. (Turn **Off** Shifts, Work Orders, Business Ops Invoicing, and advanced modules until needed.) | Hiding unused modules keeps the sidebar and mobile app simple and welcoming for non-technical volunteers! |
 
-## 5 — Deployments (calls)
+### 1.2 Protect Volunteer Privacy
 
-- The coordinator creates a *Deployment* call (or the sponsoring EOC dispatches through a **department link**) and dispatches to the *CERT member* role or to neighbourhood groups.
-- **Messages with responses** for availability polls before a deployment.
-- **Check-in timers** (*Sector rotation* 2 h) for field teams; team leaders check in from Responder.
+Open **Department Menu → Security & Permissions** ([Security & Permissions](../web-app/security-permissions)):
+- Set **View Personal Info** to *Department Admins & Team Leaders* so volunteer home addresses and personal cell numbers stay private.
+- Set **Create / Close Calls** to *Department Admins & Team Leaders* to prevent accidental all-team alerts.
+- Enable **2FA** for Program Coordinators and Department Admins.
 
-### Dispatcher desk
+---
 
-At events, put your net control volunteers on the free [dispatcher desk](../web-app/dispatcher-desk): a sign-up shift for the event day with **This shift takes dispatchers**, two dispatchers on a tablet and a phone, and **Escalate waiting work after** 1 minute. Event staff text the department number, and each text is offered to a free dispatcher, who creates the call and sends the nearest team. See [CERT and event medical walkthrough](dispatcher-desk-scenarios#cert-event).
+## Step 2 — Neighborhood Groups, Roles, Types & Simple Statuses
 
-## 6 — Records (CERT pack)
+1. **Types (`Department Menu → Types`):**
+   - **Unit Types:** *CERT Squad*, *Supply Trailer*, *Support Vehicle*.
+   - **Call Types:** *Disaster Deployment*, *Damage Assessment*, *Shelter Support*, *Traffic / Crowd Control*, *Search Assist*, *Community Event*.
+   - **Call Priorities:** *Urgent* (Critical Alert for disaster activations), *Standard*, *Planned* (quiet for drills/events).
+   - **Certification Types:** *CERT Basic Training*, *CPR / First Aid / AED*, *Traffic Control*, *Shelter Operations*, *ICS-100 / IS-700*, *Background Check* (with expiry!).
+2. **Groups (`Groups`):** Create one **Station** group for your staging hub/cache and **Organizational** groups per neighborhood or squad with each Team Leader as **Group Admin**.
+3. **Roles (`Personnel → Manage Roles`):** *CERT Member*, *Team Leader*, *Program Coordinator*, *Logistics*, *Communications (Ham/GMRS)*, *Medical*.
+4. **Custom Statuses (`Department Menu → Custom Statuses`):** Keep buttons minimal and self-explanatory — verify every option has a **Meaning (Base Type)**:
+   - **Personnel Status:** *Available* (`Available`) · *Deployed* (`On Scene`) · *Not Available* (`Not Responding`).
+   - **Staffing:** *Active* (`Available`) · *Deployable This Week* (`On Call`) · *Inactive* (`Unavailable`).
 
-Enable Records and use the **CERT Operations Pack**: *CERT Damage Assessment* (photo coordinates on), *CERT Assignment Tracking* and *CERT Activity / Communications Log*. Quick entry preset; the coordinator reviews. Add **Community risk reduction** activities (preparedness fairs, smoke-alarm installs) for grant reporting.
+---
 
-## 7 — Communication
+## Step 3 — Volunteer Onboarding Session & App Rollout
 
-- Chat: department channel + team channels; Assistant for *"who is available this weekend?"*.
-- Notifications: *CERT member available < 10* before events.
-- Workflows: *Call created* → email the sponsoring agency; *Certification expiring (background check)* → member + coordinator.
-- **Connect** public profile for class schedules and recruitment.
+The single highest-leverage step for a CERT program is hosting a **20-minute hands-on onboarding workshop** during a monthly meeting:
 
-## 8 — Business Ops
+1. Invite volunteers in batches under **Department Menu → Invites** (or bulk import via [Import & Migration](../web-app/import-and-migration/overview)).
+2. Walk everyone together through installing **[Resgrid Responder](../apps/responder)** on their phone, signing in, allowing **Notifications**, and verifying their **Email & Mobile Number** ([Contact Verification](../web-app/contact-verification)).
+3. Mark long-inactive volunteers **Hidden** rather than deleting them (preserving historical training/grant hours) and run a seasonal [Communication Test](../web-app/communication-tests) to catch changed phone numbers.
+4. For event net control or command posts, equip coordinators with **[Resgrid Dispatch](../apps/dispatch)** (tablet/laptop) and **[Resgrid Big Board](../apps/big-board)** (projector/TV).
 
-- **Certifications** (free): CERT basic training as a custom type, First Aid/CPR/AED, ICS-100 and IS-700 from the gallery; role requirements on *Team member* in **Warn only** with holder notifications so volunteers renew CPR on time.
-- **Deployment Finance** (free, optional): a deployment per activation you are reimbursed or credited for (*Operational only*); volunteer hours from the daily time reports for grant and Points of Light reporting via the time CSV.
+![Resgrid Responder Home screen showing simple one-tap Status and Staffing buttons ideal for community volunteers](/img/apps/responder/home.png)
 
-See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+---
 
-## 9 — Workforce Pro
+## Step 4 — Trainings, Calendar RSVPs, Activations & Event Net Control
 
-- **Seats**: the team coordinator and the logistics lead.
-- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): volunteers create tasks for themselves without a seat; the coordinator assigns *Station duties* to the team group, and one member claims each.
-- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): the trailer inventory checklist reviewed by the logistics lead when an item fails.
+- **Calendar & Sign-Up Sheets (`Calendar`):** Create Calendar Types for *Training* (with RSVP), *Monthly Meeting*, *Community Event* (with capped sign-up slots), and *Deployment*.
+- **Trainings, Documents & Notes:** Upload your Field Operating Guide, radio frequency plan, and sponsoring-agency MOU under [Documents](../web-app/documents); post standing orders in [Notes](../web-app/notes); run online refresher quizzes between in-person classes under [Trainings](../web-app/trainings/).
+- **Activations & Availability Polls:** Poll volunteer availability first via **Messages with Responses**, then dispatch a *Disaster Deployment* call to *CERT Member* roles or neighborhood groups (or receive activations from your county EOC via a [Department Link](../web-app/department-links)). Set 2-hour field [Check-In Timers](../web-app/call-checkin-timers) for deployed teams.
+- **Event Net Control (`Dispatcher Desk`):** At large parades or fairs, enable [Dispatcher Desk](../web-app/dispatcher-desk) on an event-day sign-up shift so 2 net-control volunteers receive event-staff texts in the **Dispatch** app and route the nearest CERT squad ([CERT & Event Medical Walkthrough](dispatcher-desk-scenarios#cert-event)).
 
-See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+---
 
-## Using Resgrid Relay
+## Step 5 — CERT Records, Community Risk Reduction & Grant Hours
 
-For volunteers who have only a phone, Relay's **dispatch tone-out** reads each activation aloud on a CERT PTT channel, with an alert tone first, and the **recorder** can keep large activations for the after-action review. See [Relay for CERT and community response](../apps/relay/use-cases.md#cert-and-community-response).
+- **CERT Records Pack (`Records`):** Publish *CERT Damage Assessment* (keeps photo GPS coordinates offline in Responder), *CERT Assignment Tracking*, and *CERT Activity / Communications Log* using the **Quick Entry** preset (reviewed by the Program Coordinator). Log preparedness fairs and smoke-alarm installs under [Community Risk Reduction](../web-app/records/community-risk-reduction) for municipal/FEMA grant reporting.
+- **Certifications & Grant Hours (Free — `Business Ops`):** Track *CERT Basic*, *CPR/AED*, *ICS-100/IS-700*, and *Background Checks* free under [Certifications](../web-app/business-ops/certifications) in **Warn Only** mode; track volunteer deployment hours free under [Deployment Finance](../web-app/business-ops/deployment-finance) to export CSV totals for grant matches and Points of Light reporting.
+- **Public Recruitment (`Connect`) & Optional Relay:** Publish class dates via [Resgrid Connect](../web-app/connect), and optionally use [Resgrid Relay](../apps/relay/use-cases.md#cert-and-community-response) to announce activations aloud on a CERT PTT voice channel.
 
-## First-week checklist
+---
 
-- [ ] Roster invited; ≥ 80 % verified email and mobile
-- [ ] Calendar types and the next three trainings entered with RSVP
-- [ ] A test deployment call received by everyone
-- [ ] CERT Damage Assessment definition published
-- [ ] CERT basic and CPR types added; volunteers asked to enter their cards
+## Go-Live Verification Checklist
+
+- [ ] **Admin Assist → Setup Report** shows zero missing status meanings and unused modules are hidden for simplicity.
+- [ ] At least 80% of active volunteers have installed **Responder** and verified both email and mobile number.
+- [ ] Next three training classes and meetings are posted in **Calendar** with RSVP enabled.
+- [ ] A test activation call reaches active volunteers while suppressing *Inactive* members.
+- [ ] *CERT Damage Assessment* record definition is published and tested offline from a phone.
+- [ ] Background check and CPR certifications are entered with 60-day renewal reminders.
+
+Helping a volunteer troubleshoot missing notifications or login steps? Check the [Troubleshooting Hub](../troubleshooting/overview).

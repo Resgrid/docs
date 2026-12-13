@@ -11,6 +11,8 @@ It was built for lifeguard agencies (beach flags, *Lifeguard on duty*, rip curre
 
 **Department menu → Public Conditions.** The page is free on every plan. It is switched on per department with the `Public.Conditions` feature flag; if the menu item is missing, ask Resgrid support (or, on a self-hosted install, your administrator) to enable it.
 
+![Public Conditions management screen for updating location flags, hazards, and public notices](/img/web-app/public-conditions/index.png)
+
 ## What the public sees
 
 For each location on the page, in the order you set:

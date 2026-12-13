@@ -51,7 +51,6 @@ On the department [calendar](calendar), **Show scheduled calls** adds the same e
 ![Department calendar with scheduled calls](/img/web-app/scheduled-calls/department-calendar.png)
 
 ![Scheduled calls calendar, list view](/img/web-app/scheduled-calls/calendar-list.png)
-<!-- Retake note (2026-11-17): the held entry still carries the test schedule's old "(test)" name, and a month-view image was not taken (QA link dropped sessions). Harness: Core artifacts/docs-screenshots-2026-11-17-recurring-calls/shots.js (tidy2, tidy, shots with RG_CALENDAR_ONLY). -->
 
 Click a run that has no call yet to act on it:
 

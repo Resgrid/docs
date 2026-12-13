@@ -165,7 +165,7 @@ The `AccountController` handles permanent account deletion:
 
 ## Contact Method Verification
 
-Each contact method on a user's profile (email, mobile number, home number) has a verification status that determines whether the system will send dispatches, notifications, and messages through that channel. For full details, see [Contact Method Verification](../configuration/contact-verification).
+Each contact method on a user's profile (email, mobile number, home number) has a verification status that determines whether the system will send dispatches, notifications, and messages through that channel. For full details, see [Contact Method Verification](contact-verification).
 
 ### Verification Status Indicators
 

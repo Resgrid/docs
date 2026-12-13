@@ -64,8 +64,6 @@ The **Practice** panel on a published protocol's page writes a short scenario fr
 
 If the protocol changes in the meantime, *The protocol has changed since this scenario was written. Start a new one.* The panel is not shown for protocols excluded from AI or marked licensed content.
 
-<!-- SHOT: /img/web-app/protocols/protocol-practice-scenario.png | Practice panel with a scenario, two answers and the scores with source links | /User/Protocols/View/101 | not taken: needs practice scenarios drafted with a configured AI model -->
-
 ## Draft a training from a protocol
 
 **Draft a training** creates a baseline training with a quiz from the version in force. It can back the protocol's [quiz-gated acknowledgment](./acknowledgments-and-bulletins.md#quiz-gated-acknowledgment).

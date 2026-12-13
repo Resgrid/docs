@@ -21,6 +21,10 @@ title: Help & Setup
 
 Department administrators can open **Admin Assist** from the top of the Department menu when setup is enabled for the deployment. It opens on **Setup Wizard**, with **Setup Report**, **Explore Resgrid & Addons** and **Admin AI** beside it. An unfinished setup also appears on the dashboard. Dismissing that prompt affects only your account; the menu remains available. Setup Wizard, Setup Report and Explore do not require Admin AI or an AI add-on; the Admin AI tab stays disabled until Admin AI is enabled for the department.
 
+![Admin Assist Setup Wizard showing the 9-step journey, department profile, and module verification tabs](/img/web-app/help/setup-wizard.png)
+
+![Admin Assist Setup Report displaying verified setup checks and failing checks to resolve](/img/web-app/home/setup-report.png)
+
 | Tab | What it is for |
 |---|---|
 | **Setup Wizard** | The [nine-step setup journey](#setup-journey). Your choices are saved as you go; pause and come back at any time. |

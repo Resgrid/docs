@@ -7,6 +7,8 @@ title: Import & Migration Overview
 
 **Department menu → Import & Migration**
 
+![Import & Migration hub for staging spreadsheets, reviewing issues, and importing department data](/img/web-app/import-and-migration/index.png)
+
 **Import & Migration** brings the data your department already has into Resgrid: people and their emergency contacts, stations and groups, roles and the certifications they require, certification types and the certifications people hold, unit types, units and their certifications, custom statuses, call types, call priorities, and points of interest with their types. You work from a spreadsheet (CSV, Excel `.xlsx`, JSON, JSON Lines or GeoJSON), from the Resgrid starter workbook, or from an export of the system you are leaving. Every row is checked and shown to you before anything is saved, every import is journaled so it can be rolled back, and imported people stay **dormant** — they cannot sign in and receive nothing — until you invite them.
 
 :::note Preview feature

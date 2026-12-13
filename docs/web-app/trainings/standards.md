@@ -50,13 +50,9 @@ Packages are stored in the LMS media store. If your Resgrid server has none conf
 3. Pick the **Content package**. *The lesson completes when the package reports it (SCORM status or the cmi5 moveOn rule); the member cannot mark it complete.*
 4. Save the lesson, then submit and publish the version as usual (see [Courses](/web-app/trainings/courses)).
 
-<!-- SHOT: /img/web-app/lms/lms-standards-lesson-package.png | A SCORM package lesson in the course builder | /User/Courses/Builder/(course version id) | Cedar Valley, draft of the course "Hazmat awareness" with a lesson of kind SCORM package and "Hazmat awareness refresher" selected -->
-
 ### What the member sees
 
 The member opens the lesson from **Trainings → Courses** as usual. The package runs in a protected frame (*The course runs in a protected frame and reports only its own progress.*) that cannot reach Resgrid pages or sign-ins. **Parts of this lesson** lists the SCOs or AUs with a **done** mark, and the panel shows the **Result**, **Score** and whether the **Completion rule met**. **Refresh progress** updates it. A launch stays valid for 8 hours; after that the member opens the lesson again (*This launch has expired. Open the lesson again.*).
-
-<!-- SHOT: /img/web-app/lms/lms-standards-player.png | A member playing a SCORM lesson | /User/Courses/Play/(enrollment id)?lesson=(lesson id) | Priya Raman enrolled in "Hazmat awareness", the SCORM lesson open in the sandboxed player with "Parts of this lesson" and the Result panel -->
 
 ## Register an LTI 1.3 tool
 
