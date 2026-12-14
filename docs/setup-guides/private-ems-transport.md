@@ -7,6 +7,8 @@ title: Private EMS & Interfacility Transport
 
 This step-by-step guide takes a brand-new, empty Resgrid department and configures it for a **private ambulance service, interfacility transport (IFT) company, dialysis/wheelchair transport operator, or event medical provider**.
 
+Every useful Resgrid capability — from core free modules (destinations, recurring dialysis schedules, multi-stop routes, Dispatcher Desk, narcotics witness counts, license enforcement) to high-ROI **Paid Add-Ons** (ADP for HIPAA, Business Ops for facility invoicing & standby contracts, Readiness Pro for high-mileage fleet maintenance, Workforce Pro, LMS, Private Inbound Dispatch Number, and PTT) — has its own dedicated section explaining **why it matters for a private EMS business**, **how to configure it**, and where to read the full setup & usage guide.
+
 *(Running a municipal 911 EMS agency or fire-based EMS division? See [911 EMS Agency](ems-agency).)*
 
 :::caution Patient Care Records (ePCR) & HIPAA
@@ -56,7 +58,7 @@ Open **Department Menu → Department Settings** ([Department Settings](../web-a
 | **Use Branding in Emails** | **On** (under **Department → Profile**) | Sends facility invoices, standby bids, and confirmation emails with your company name and logo. |
 
 ### 1.2 Configure Call & Dispatch Automation
-Open **Department → Settings → Call & Dispatch Settings**:
+Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & Alerts](../how-tos/first-dispatch-and-notifications)**):
 
 | Setting | Recommended Value | What It Does & How It Impacts Your Fleet |
 |---|---|---|
@@ -67,30 +69,31 @@ Open **Department → Settings → Call & Dispatch Settings**:
 | **Unit Status Timers** | Warn 3 min / Alert 5 min (dispatched without en route); Warn 20 min / Alert 30 min (*At Facility* wall-time) | Highlights overdue chute times and excessive hospital drop-off delays in amber/red on **Dispatch** and **Big Board** so supervisors intervene early. |
 | **Rest Period** | `10` minutes | Prevents closest-unit run cards from immediately re-assigning an ambulance that just cleared before it finishes restocking/cleaning. |
 
-### 1.3 Enable Required Modules & Permissions
-- **Department → Settings → Department Modules:** Turn **On** Dispatch, Units, Mapping, Routes, Shifts, Checklists, Inventory, Records, Reports, Business Ops, and Maintenance (Readiness Pro).
-- **Department → Security → Permissions:**
-  - Restrict **Create / Close / Delete Calls** to *Admins & Dispatcher role*.
-  - Restrict **View Personal Info** to *Admins & Field Supervisors*.
-  - Grant **Dispatch App Login** to *Dispatchers & Supervisors*.
+### 1.3 Modules, Terminology & Role-Based Permissions
+Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)** and **[Configuring Security, Permissions & Access](../how-tos/security-and-permissions)**:
+- **Modules:** Turn **On** Dispatch, Units, Mapping, Routes, Shifts, Checklists, Inventory, Records, Reports, Business Ops, and Maintenance (Readiness Pro).
+- **Terminology (Optional):** Rename *Calls* to *Transports* or *Transfers* and *Stations* to *Bases* if preferred.
+- **Permissions:** Restrict **Create / Close / Delete Calls** to *Admins & Dispatcher role*; restrict **View Personal Info** to *Admins & Field Supervisors*; grant **Dispatch App Login** only to *Dispatchers & Supervisors*; require **2FA** under **Security Policy**.
 
 ---
 
-## Step 2 — Fleet Types, Transfer Priorities & Transport Statuses
+## Step 2 — Bases, Roles, Types, Transport Statuses & Fleet
 
-### 2.1 Configure Types & Priorities
-Open **Department → Types** ([Types Configuration](../web-app/types-configuration)):
+### 2.1 Build Bases, Divisions & Capability Roles
+Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
+1. Create an **Organizational Group** for each operating region or division (e.g., *North Metro Division*, *South Division*) if you run multiple markets.
+2. Create a **Station Group** for every ambulance base or posting hub with its physical street address and coverage geofence.
+3. Create capability **Roles** (*Paramedic*, *Critical Care RN/Paramedic*, *EMT-Basic*, *Wheelchair Driver*, *FTO*, *Field Supervisor*, *Dispatcher*, *Billing Coordinator*) and set map icon priority order.
+
+### 2.2 Configure Fleet Types, Priorities, Templates & Custom Fields
+Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**:
 - **Unit Types:** *ALS Ambulance*, *BLS Ambulance*, *Critical Care (CCT)*, *Bariatric Ambulance*, *Wheelchair Van*, *Supervisor*.
 - **Call Types:** *ALS Interfacility Transfer*, *BLS Hospital Discharge*, *Dialysis Transport*, *Critical Care STAT*, *Bariatric Transport*, *Event Medical Standby*, *Mutual Aid*.
-- **Call Priorities:**
-  - *Critical Care STAT* (Emergency sound, red)
-  - *Urgent Transfer* (High sound, orange)
-  - *Same-Day Discharge* (Medium, amber)
-  - *Scheduled* (Routine/quiet, blue — default)
-- **Certification Types:** *State Paramedic License*, *State EMT License*, *NREMT*, *CPR/BLS*, *ACLS*, *PALS*, *EVOC / Clean MVR*, *Ambulance State Permit*, *DOT Annual Inspection*.
+- **Call Priorities:** *Critical Care STAT* (Emergency critical tone, red), *Urgent Transfer* (High tone, orange), *Same-Day Discharge* (Medium, amber), *Scheduled* (Routine/quiet, blue — default).
+- **User Defined Fields (UDFs):** Add structured call fields for *Sending Unit / Room*, *Oxygen LPM / Vent*, *Bariatric Weight*, *PCS / Authorization #*, and *Facility Billing PO* ([User Defined Fields](../web-app/user-defined-fields)).
 
-### 2.2 Build Custom Transport Statuses with Exact Base Types
-Open **Department → Custom Statuses** ([Custom Statuses](../web-app/custom-statuses)) and configure a **Transport Fleet Statuses** set assigned to your ambulance/van unit types. **Every option MUST carry the right Meaning (Base Type):**
+### 2.3 Build Custom Transport Statuses with Exact Base Types
+Follow **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**. Configure a **Transport Fleet Statuses** set bound to all ambulance/van Unit Types:
 
 | Button Label | Meaning (Base Type) | Destination / Options | System Impact |
 |---|---|---|---|
@@ -103,80 +106,107 @@ Open **Department → Custom Statuses** ([Custom Statuses](../web-app/custom-sta
 | **Clearing / Restock** | **Returning** | None | Keeps ambulance marked **busy** while crew cleans/restocks (won't be auto-dispatched yet). |
 | **Out of Service** | **Maintenance** | Note **Required** | **Protected from call-close automation**; logs mechanical/supply reason. |
 
-Configure **Next Statuses** on each button (*En Route* → *At Pickup* → *Transporting* → *At Facility* → *Clearing* → *Available / In Quarters*) so crews tap cleanly through each leg of a transport without hunting through a long list.
+Configure **Next Statuses** (*En Route* → *At Pickup* → *Transporting* → *At Facility* → *Clearing* → *Available / In Quarters*) so crews tap cleanly through every transport leg without hunting.
 
----
-
-## Step 3 — Stations, Destinations, Fleet & Crews
-
-### 3.1 Create Base/Posting Stations & Receiving Facility Destinations
-1. **Groups → New Group:** Add each base or posting hub as a **Station** group with exact street address and response geofence.
-2. **Mapping → Manage POIs → Capabilities** ([Destinations](../web-app/destinations)):
-   - Create capabilities your transfer coordinators match against: *Cath Lab*, *Stroke Center*, *ICU Bed*, *Burn Center*, *Dialysis*, *Bariatric Ramp*, *Helipad*.
-3. **Mapping → Manage POIs → Add POI Type:** Create **Receiving Hospitals** and **Skilled Nursing & Clinics**, ticking **Is Destination** on both. Add your area's hospitals and facilities (or bulk import CSV) and tick each facility's capabilities.
-4. **Destination Rules:** Under **Mapping → Manage POIs → Destination Rules**, add rules (e.g., *ALS Cardiac Transfer* → requires *Cath Lab*) and set Suggestions to **Suggest and fill in the destination**. When a hospital goes on **Diversion** or marks a capability **Limited / Unavailable**, dispatchers and Unit app crews see the badge immediately.
-
-### 3.2 Add Fleet Vehicles, Trackers & Crew Roles
-Open **Units → New Unit** ([Units](../web-app/units)):
-- Create every ambulance with required unit roles (**Driver/EMT** and **Attendant/Paramedic** or **Attendant/EMT**); wheelchair vans with **Driver**.
-- Bind fleet **Hardware GPS Trackers** under **Units → Tracking** ([Unit Tracking](../web-app/unit-tracking)) with source priority above the tablet app so dispatch always sees real-time fleet positions even if a tablet sleeps.
-- Add **User Defined Fields** on Units for License Plate, VIN, Stretcher Capacity, and Oxygen Capacity ([User Defined Fields](../web-app/user-defined-fields)).
+### 2.4 Add Fleet Vehicles, Hardware Trackers & Onboard Crews
+Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles)** and **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)**:
+- Add every ambulance with required roles (**Driver/EMT** and **Attendant/Paramedic** or **Attendant/EMT**); wheelchair vans with **Driver**.
+- Bind **Hardware GPS Trackers** (Teltonika, Digital Matter, Traccar) under **Units → Tracking** ([Unit Tracking](../web-app/unit-tracking)) with priority above mobile GPS so dispatch sees live fleet positions continuously.
+- Invite staff, verify email/mobile contacts, and roll out the Resgrid Apps:
+  - **Every Ambulance / Van Cab → [Unit App](../apps/unit):** Shared Device mode — crew signs into seats, executes transfers & multi-stop routes, confirms destinations, and submits start-of-shift vehicle & narcotics checks.
+  - **Transfer Coordinators → [Dispatch App](../apps/dispatch):** Multi-panel workstation with Pending/Scheduled/Recurring queues, Destination Availability, Unit Status Timer alerts, and Dispatcher Desk.
+  - **Clinicians & Drivers → [Responder App](../apps/responder):** Shift schedules, open-shift pickups, shift trades, trainings, and certifications.
+  - **Operations Wall → [Big Board](../apps/big-board):** Live posting map, active transfers, and amber/red chute-time & wall-time alerts.
 
 ![Summit Medical Transport fleet list showing ALS-11 At Pickup, BLS-22 Available / Posting, and WCV-04 Wheelchair Van across North Post and South Post](/img/setup-guides/summit-ems-units.png)
 
-### 3.3 Onboard Crews & Roll Out Apps
-- Invite staff under **Department → Invites** (or bulk import), assign roles (*Paramedic*, *EMT*, *Wheelchair Driver*, *Dispatcher*, *Field Supervisor*), and have all staff verify email/phone.
-- **Unit App ([Unit Guide](../apps/unit)):** Mounted in every ambulance/van cab (Shared Device mode) — crews set their shift seats on the Crew card, receive transfers, run multi-stop routes, confirm destinations, and complete start-of-shift vehicle & narcotics checks.
-- **Dispatch App ([Dispatch Guide](../apps/dispatch)):** Used by your transfer coordinators on desktop monitors — multi-panel console with Pending/Scheduled/Recurring transfer queues, Destination Availability, Unit Status Timer alerts, and Dispatcher Desk.
-- **Responder App ([Responder Guide](../apps/responder)):** Used by staff on personal phones for shift schedules, open-shift pickups, trades, timecards, trainings, and certifications.
-- **Big Board ([Big Board Guide](../apps/big-board)):** Wall monitor in dispatch/operations showing live fleet posting map, Unit Status Alerts (chute/wall-time warnings), and active transfers.
-
 ---
 
-## Step 4 — Transfer Intake, Scheduled/Recurring Calls & Routes
+## Step 3 — Core Operational Features for Private EMS & IFT (Included Free)
 
-### 4.1 Turn On Dispatcher Desk & Intake Channels
-- Enable **Dispatcher Desk** ([Dispatcher Desk](../web-app/dispatcher-desk)) so transfer requests emailed by hospital case managers through an [Email Intake Channel](../web-app/intake-channels/overview) or phoned into a [Dedicated Inbound Number](../web-app/intake-channels/dedicated-number) land as **Pending Calls** and are offered automatically to on-duty dispatchers.
-- Put dispatchers on dedicated dispatch shifts with **This shift takes dispatchers** ticked and **Minimum on desk** configured.
+### 3.1 Receiving Hospitals, SNFs & Live Diversion Tracking (Destinations)
+**Why it matters for Private EMS & IFT:** Sending a cardiac or bariatric patient to a hospital whose Cath Lab is down or whose ICU is on diversion wastes an hour of ambulance uptime and damages hospital relationships.
+
+**How to configure it:**
+1. Open **Left Menu → Mapping → Manage POIs → Capabilities** and create *Cath Lab*, *Stroke Center*, *ICU Bed*, *Burn Center*, *Dialysis*, *Bariatric Ramp*, and *Helipad*.
+2. Create POI Types **Receiving Hospitals** and **Skilled Nursing & Clinics**, ticking **Is Destination** on both, then enter (or CSV-import) each facility with its capabilities.
+3. Under **Destination Rules**, map *ALS Cardiac Transfer* → requires *Cath Lab* and set Suggestions to **Suggest and fill in**. Whenever a hospital goes on **Diversion**, dispatchers update its availability in 2 clicks and every Unit tablet shows the diversion badge immediately.
 
 ![Resgrid Dispatch Destinations screen showing hospital Open/Diversion badges, capability filters (Cath Lab, Stroke Center, Helipad), and live Set availability controls](/img/apps/dispatch/destinations.png)
 
+*Full setup & usage guide:* [Destinations](../web-app/destinations)
+
+### 3.2 Dispatcher Desk, Email/Web Intake & Scheduled/Recurring Dialysis Runs
+**Why it matters for Private EMS & IFT:** Hospital case managers and nursing homes fax, email, or call in dozens of discharge requests daily, while standing dialysis patients run on strict M/W/F or T/Th/Sa schedules. Automating intake and recurring calls eliminates missed pickups and whiteboard transcription mistakes.
+
+**How to configure it:**
+1. **Dispatcher Desk (`Shifts → Dispatcher Desk → Settings`):** Enable **Route work to on-duty dispatchers**, route Pending Calls, Scheduled Calls (for pre-pickup review), Texts, and Emailed Calls, and put dispatchers on dedicated shifts with staggered break plans ([Dispatcher Desk Walkthrough](dispatcher-desk-scenarios#career-fire-ems)).
+2. **Email & Web Intake Channels (`Department Menu → Intake Channels`):** Connect a dedicated `transfers@yourcompany.com` email or hospital web portal form so incoming discharge requests automatically create Pending Calls offered on the Dispatcher Desk.
+3. **Scheduled & Recurring Calls (`Left Menu → Calls → Scheduled / Recurring`):** Build standing M/W/F and T/Th/Sa dialysis templates with pickup address, receiving clinic POI, and required unit level — Resgrid queues each run automatically ahead of pickup time.
+
 ![Summit Medical Transport Calls Dashboard showing live transport queue and unit locations](/img/setup-guides/summit-ems-calls.png)
 
-### 4.2 Set Up Recurring Dialysis & Multi-Stop Routes
-- **Scheduled & Recurring Calls ([Scheduled Calls](../web-app/scheduled-calls)):** Create M/W/F or T/Th/Sa recurring transfer templates with pickup address, receiving clinic POI, and assigned unit/priority — they queue automatically before pickup time so dispatchers never miss a standing order.
-- **Routes ([Routes](../web-app/routes)):** For multi-patient wheelchair shuttles or inter-campus runs, build a **Route Plan** with ordered stops, dwell times, and depot start/end, and attach it directly to the call. When the driver sets the call active in the **Unit app**, the route starts automatically with geofence stop check-ins.
+*Full setup & usage guide:* [Dispatcher Desk](../web-app/dispatcher-desk) · [Intake Channels](../web-app/intake-channels/overview) · [Scheduled & Recurring Calls](../web-app/scheduled-calls)
 
-### 4.3 Run Cards for STAT & Urgent Transfers
-Under **Department → Run Cards** ([Run Cards](../web-app/run-cards)):
-- Create **Closest-Unit** run cards with **Order by Driving ETA** on, **Minimum Staffing: Fully Staffed**, **In-quarters turnout: 120 s**, and **Mobile turnout: 30 s** so a posted BLS/ALS crew already on the road outranks a nearer unit still inside quarters.
+### 3.3 Multi-Stop Wheelchair/Shuttle Routes & STAT Run Cards
+**Why it matters for Private EMS & IFT:** Multi-patient wheelchair vans and hospital-campus shuttles run repeatable stop loops, while STAT ICU transfers need the fastest-arriving ALS/CCT ambulance immediately.
+
+**How to configure it:**
+1. **Multi-Stop Routes (`Left Menu → Mapping → Routes`):** Build reusable **Route Plans** with ordered patient/clinic stops, planned dwell times, and base start/end. Attach a route to a scheduled call so when the driver sets the call active in **Unit**, turn-by-turn guidance and geofenced stop check-ins run automatically.
+2. **Closest-Unit Run Cards (`Left Menu → Calls → Run Cards`):** Create Closest-Unit cards with **Order by Driving ETA**, **Minimum Staffing: Fully Staffed**, **In-Quarters Turnout: 120s**, and **Mobile Turnout: 30s** so a posted crew on the street outranks an in-quarters crew.
+
+*Full setup & usage guide:* [Routes](../web-app/routes) · [Run Cards](../web-app/run-cards)
+
+### 3.4 Crew Shifts, Checklists, Controlled-Substance Inventory & License Enforcement
+**Why it matters for Private EMS & IFT:** State EMS inspections and DEA audits will fine or shut down an ambulance company over an unverified narcotics count, expired epinephrine, or a paramedic working with a lapsed license.
+
+**How to configure it:**
+1. **Shifts (`Left Menu → Shifts`):** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)** to set up 12h/24h Assigned Shifts plus open-shift **Signup Shifts** for overtime/event standbys.
+2. **Start-of-Shift & Narcotics Checklists (`Left Menu → Checklists`):** Schedule *Ambulance Start-of-Shift Check* (O2, cardiac monitor self-test, stretcher lock, brakes/lights) and *Controlled Substance Narcotics Count* (**Witness Required**, photo on seal mismatch).
+3. **Expiring Meds & Controlled Inventory (`Left Menu → Inventory`):** Track medications/IVs by **Lot Number & Expiration Date** with weekly expiry alerts; flag narcotics as **Controlled Substances** (enforcing two-person witness attestation); track cardiac monitors, ventilators, and powered stretchers as **Serialized Assets**.
+4. **Enforced Certifications (Free — `Business Ops → Certifications`):** Require *State Paramedic License*, *ACLS*, and *CPR* on *Paramedic*; *State EMT* + *CPR* on *EMT*; *Ambulance State Permit* + *DOT Inspection* on ambulances. Set enforcement to **Enforce (0-day grace)** so expired staff or unpermitted trucks are blocked before dispatch or standby seating.
+
+*Full setup & usage guide:* [Shifts](../web-app/shifts) · [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Certifications](../web-app/business-ops/certifications)
 
 ---
 
-## Step 5 — Compliance, Narcotics, Fleet Maintenance & Billing
+## Step 4 — Optional Paid Add-Ons Valuable for Private EMS & IFT
 
-### 5.1 Start-of-Shift Rig Checks, Controlled Substances & Expiring Meds
-- **Shifts & Workshifts:** Create 12-hour or 24-hour assigned shifts plus matching **Workshifts** so shift-based checklists fire automatically ([Shifts](../web-app/shifts)).
-- **Checklists ([Checklists](../web-app/checklists)):**
-  - *Ambulance Start-of-Shift Check* (Unit, Each Shift — critical items: O2 pressure, monitor self-test, stretcher lock, brakes/lights; turn on *Create a work order on failure* with Readiness Pro).
-  - *Controlled Substance Narcotics Count* (Unit, Each Shift — **Witness Required**, photo on seal mismatch, *Create work order on failure* Off).
-- **Inventory ([Inventory](../web-app/inventory)):**
-  - Track medications, IV fluids, and airway consumables with **Lot Numbers + Expiration Dates** and weekly expiration alerts.
-  - Flag narcotics as **Controlled Substances** (enforces two-person witness attestation on every transfer/count and produces monthly audit logs).
-  - Track cardiac monitors, ventilators, powered stretchers, and tablets as **Serialized Assets**.
-- **Preventive Maintenance (Readiness Pro):** Under **Readiness → Work Orders** ([Work Orders](../web-app/work-orders)), schedule oil changes, brake inspections, and stretcher PMs by vehicle mileage/hours.
+Private ambulance operators typically get rapid payback from the add-ons below (managed under **Department Menu → Subscription & Billing** — [Subscription & Billing](../web-app/subscription-billing)):
 
-### 5.2 Certifications & Licensing Enforcement (Free)
-Under **Business Ops → Certifications** ([Certifications](../web-app/business-ops/certifications)):
-- Require *State Paramedic License* + *ACLS* + *CPR* on the *Paramedic* role; *State EMT* + *CPR* on *EMT*; *Ambulance State Permit* + *DOT Inspection* on ambulance units.
-- Set enforcement to **Enforce (0-day grace)** on state licenses and ambulance permits so an expired clinician or unpermitted ambulance cannot be dispatched to a transfer.
+### Paid Add-On: Advanced Data Protection (ADP) — *Strongly Recommended for HIPAA*
+- **Value for Private EMS & IFT:** Interfacility dispatch requests routinely include patient names, dates of birth, room numbers, oxygen requirements, and clinical transfer summaries. **ADP** provides department-key envelope encryption on protected fields across calls, contacts, notes, and records, enforces step-up MFA before decryption, and logs every access event for HIPAA compliance audits.
+- **How to configure it:** Purchase ADP under **Subscription & Billing**, enroll your department key under **Security → Data Protection**, and designate which call fields and record types are protected.
+- **Full setup & usage guide:** [Advanced Data Protection](../web-app/data-protection) · [Protected Workflows](../web-app/protected-workflows)
 
-### 5.3 Facility Invoicing, Standby Bids & Workforce Pro
-- **Invoicing & Online Payments (Business Ops — [Invoicing](../web-app/business-ops/invoicing)):**
-  - Build a rate card (*ALS Base Rate*, *BLS Base Rate*, *Loaded Mileage*, *Wheelchair One-Way*, *Event Standby Hourly*).
-  - Create **Billing Profiles** per hospital, SNF, and event client (Net 30, PO numbers, tax-exempt status) and connect your company **Stripe** account so facilities pay directly from emailed PDF invoice links.
-- **Event Standby Bids → Deployments ([Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard)):** Quote concert/sports medical standbys as Bids; once accepted, the wizard creates the scheduled deployment and call, crews log hours in Responder, and you generate the final invoice in one click.
-- **Workforce Pro ([Workforce Pro](../web-app/workforce-pro/index.md)):** Use **Supervisor Review** for shift-start narcotics/rig checks, **Shift Logs** for clean crew-to-crew handovers, **Time & Pay** for payroll export, and **Wellness & Exposures** for OSHA/bloodborne exposure tracking.
+### Paid Add-On: Business Ops (Facility Contracts, Event Standby Bids, Invoicing, Stripe & Route Margin)
+- **Value for Private EMS & IFT:** Turns your dispatch & scheduling data directly into cash flow without double-entry into QuickBooks:
+  - **Facility Billing & Rate Cards:** Maintain per-hospital and per-SNF **Billing Profiles** (Net 30, tax-exempt, PO rules) with ALS/BLS/CCT base rates, loaded mileage, wait time, and wheelchair tiers — and connect **Stripe** so facilities and event clients pay straight from emailed PDF invoice links.
+  - **Event Medical Standby Bids → Deployment Wizard:** Quote concerts, races, and stadium standbys as branded PDF **Bids**. When the promoter accepts, the **Deployment Wizard** checks every medic's licenses, builds the scheduled call & deployment roster, captures field DTR hours in Responder/Unit, and generates the final invoice + signed backup packet in one click.
+  - **Field Costing & Margin:** Compare crew payroll and ambulance per-mile operating costs against revenue to see which hospital contracts and standbys are actually profitable.
+- **How to configure it:** Activate Business Ops under **Subscription & Billing**, enter company billing details and Stripe Connect under **Business Ops → Invoicing → Settings**, build your **Rate Schedules** & **Contracts**, and set up Billing Profiles on each facility Contact.
+- **Full setup & usage guide:** [Business Ops Overview](../web-app/business-ops/overview) · [Invoicing](../web-app/business-ops/invoicing) · [Online Payments](../web-app/business-ops/online-payments) · [Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard) · [Field Costing](../web-app/business-ops/field-costing)
+
+![Invoicing Settings screen showing company billing details, tax rules, and Stripe online payment options](/img/web-app/business-ops/online-payments.png)
+
+### Paid Add-On: Readiness Pro (High-Mileage Fleet Work Orders & Biomed PM)
+- **Value for Private EMS & IFT:** Private IFT ambulances rack up 60,000+ miles a year. **Readiness Pro** links odometer readings directly to automatic 5,000-mile oil changes, brake inspections, Stryker stretcher PMs, and Zoll/Lifepak biomed calibration schedules — and automatically places any ambulance with a failed start-of-shift safety check **Out of Service** with a mechanic **Work Order**.
+- **How to configure it:** Activate Readiness Pro under **Subscription & Billing**, turn on *Create a work order on failure* and *Place unit out of service* on critical checklist items, and configure mileage/calendar intervals under **Equipment Service**.
+- **Full setup & usage guide:** [Work Orders](../web-app/work-orders) · [Equipment Service](../web-app/equipment-service)
+
+### Paid Add-On: Workforce Pro (Supervisor Review, Shift Logs, Hiring Assistant, Shift Bids & Bloodborne Exposures)
+- **Value for Private EMS & IFT:** Enforces mandatory supervisor countersignature on every shift's **Narcotics & Rig Check** (**Supervisor Review**), replaces verbal crew pass-downs on shared 24-hour ambulances with signed **Shift Logs**, automates fair overtime shift filling (**Hiring Assistant**), runs quarterly **Shift Bids**, and documents OSHA needlestick/bloodborne pathogen exposures (**Wellness & Exposures**).
+- **How to configure it:** Purchase Workforce Pro seat packs under **Subscription & Billing → Workforce Pro** and assign seats to field supervisors, dispatch leads, and tracked clinicians.
+- **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Supervisor Review](../web-app/workforce-pro/supervisor-review) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Wellness & Exposures](/web-app/personnel/my-exposures)
+
+### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (24/7 Facility Intake & Multilingual Support)
+- **Value for Private EMS & IFT:** Gives hospital charge nurses, case managers, and SNFs one dedicated direct phone/SMS transfer line (with multi-site keypad routing and optional multilingual translation) that lands directly on your **Dispatcher Desk** with AI-assisted overflow triage during peak discharge rushes.
+- **How to configure it:** Provision your number under **Department Menu → Private Inbound Dispatch Number**, turn on **Enhanced AI** for voice/SMS triage and spam screening, and connect it to your Dispatcher Desk.
+- **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
+
+### Paid Add-On: LMS Add-On & Push-to-Talk (PTT) Voice
+- **LMS Add-On:** Delivers annual HIPAA, BBP, EVOC, and protocol-update courses with quizzes, digitizes new-hire **FTO Skill Sheets & Task Books**, and generates **NREMT NCCP** continuing education reports. *Guide:* [LMS Add-On Overview](../web-app/trainings/lms/index.md) · [Skills & Task Books](../web-app/trainings/skills-and-task-books).
+- **Push-to-Talk (PTT):** Replaces expensive leased commercial radio repeaters with nationwide cellular/Wi-Fi PTT voice channels built straight into ambulance Unit tablets and supervisor Responder phones. *Guide:* [Voice & Audio](../web-app/voice-audio).
 
 ---
 
@@ -187,6 +217,6 @@ Under **Business Ops → Certifications** ([Certifications](../web-app/business-
 - [ ] Create one test transfer call with a receiving hospital POI, dispatch *ALS-11*, and walk through *En Route → At Pickup → Transporting (verify hospital pre-selected!) → At Facility → Available* in the **Unit app**, confirming the call auto-closes cleanly.
 - [ ] Mark one hospital on **Diversion** in **Dispatch → Destinations** and confirm the Diversion badge shows immediately on the Unit app's destination list.
 - [ ] Complete one start-of-shift **Narcotics Check** with a second crew member witnessing.
-- [ ] Generate and preview one test facility invoice PDF from a completed call.
+- [ ] Generate and preview one test facility invoice PDF from a completed call (if using Business Ops).
 
 Having trouble with wall-time alerts, run-card skips, or missing GPS pins? See the [Troubleshooting Hub](../troubleshooting/overview).

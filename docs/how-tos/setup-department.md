@@ -1,11 +1,15 @@
 ---
-sidebar_position: 2
+sidebar_position: 12
+title: Full Department Setup Walkthrough
 ---
 
 # Setup Department
 
-:::tip Recipes by organization type
-This page is the generic, screen-by-screen walk-through. For concrete values — which unit types, call types, roles, statuses, run cards, checklists and records to create for a **fire department, EMS agency, SAR team, emergency management office, incident management team, CERT program, security company, industrial ERT, delivery/transit operator or multi-agency dispatch centre** — see the [Setup guides by organization](../setup-guides/overview).
+:::tip Prefer Focused, Step-by-Step Guides?
+If you want an easy, screen-by-screen guide for a single task, jump straight to our [Core Setup How-To Guides](overview):
+[Creating Groups & Stations](groups-and-stations) · [Adding & Inviting Users](adding-and-inviting-users) · [Creating & Assigning Roles](roles-and-assignments) · [Adding Units & Crew Roles](units-and-crew-roles) · [Custom Statuses & Meanings](custom-statuses-and-meanings) · [Call Types, Priorities & Templates](types-priorities-and-templates) · [Security & Permissions](security-and-permissions) · [Dispatch, Call Import & Alerts](first-dispatch-and-notifications) · [Shifts & On-Duty Rosters](shifts-and-schedules) · [Terminology & Modules](terminology-and-modules).
+
+For concrete values, feature recommendations, and add-on guides tailored to your industry, see the [Setup Guides by Organization](../setup-guides/overview).
 :::
 
 This guide walks you through every step needed to get your Resgrid department configured and ready for day-to-day use. Work through the sections in order — each one builds on the previous.
