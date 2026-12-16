@@ -24,7 +24,7 @@ Click your **Department Name** in the top-right bar → **Dispatch Settings** an
 | **Use Shift for Group Dispatch** | When dispatching a Station Group, pages **only the members currently scheduled on shift** at that station instead of everyone in the station. | **On** for career 24/7 platoons; **Off** for volunteer departments where everyone at the station responds. |
 | **Also Dispatch to Entire Group (on Unit Dispatch)** | When a unit (like *Engine 1*) is dispatched, also alerts all members of its assigned Station Group. | **On** for volunteer fire; **Off** if only the assigned unit's crew/tablet should alert. |
 | **Default Status on Call Dispatch / Release** | Automatically moves a dispatched unit to *Responding* (or *En Route*) and moves it back to *Available* when released or closed. | Set Dispatched → *Responding*, Released → *Available*. *(Units in **Out of Service / Maintenance** Meaning are never overwritten!)* |
-| **Close Call When Last Unit Clears** | Off by default. Closes an active call when the last unit working it reports a back-in-service status (*Available*, *In Quarters*) **or an out-of-service status** (*Unavailable*, *Maintenance*). A call with an active incident command is never closed this way. See [Closing a call automatically](../web-app/dispatch-calls#closing-a-call-automatically). | **On** for high-volume EMS/delivery/security if a final out-of-service status may close the call; **Off** if officers manually review and close calls. |
+| **Close Call When Last Unit Clears** | Off by default. Closes an active call when the last unit working it reports a back-in-service status (*Available*, *In Quarters*) **or an out-of-service status** (*Unavailable*, *Maintenance*). Only a unit that was working the call counts (an available unit going out of service closes nothing), and the call stays open while another unit on it is still working it or has not reported a status since it was dispatched. A call with an active incident command is never closed this way. See [Closing a call automatically](../web-app/dispatch-calls#closing-a-call-automatically). | **On** for high-volume EMS/delivery/security if a final out-of-service status may close the call; **Off** if officers manually review and close calls. |
 | **Order by Driving ETA** | Ranks closest-unit recommendations by actual road driving time instead of straight-line distance. | **On** for almost all agencies (especially across rivers, highways, or rural roads). |
 
 ---
@@ -84,7 +84,7 @@ Never guess whether everyone's push tokens, SMS carriers, and email verification
 
 1. Open **Department Menu → Communication Tests** → **New Test**.
 2. Choose channels to verify (**Push**, **SMS**, **Email**, **Voice**) and target your active roster.
-3. Launch the test — members confirm receipt on each channel: reply to the SMS with the run code, click the link in the email, press **1** on the voice call, or open the push notification in the Resgrid app.
+3. Launch the test — members confirm receipt on each channel: reply to the SMS with the run code, click the link in the email, press **1** on the voice call, or open and confirm the push notification in the Resgrid app.
 4. Review the delivery report to spot anyone with an unverified mobile number, disabled phone notifications, or Android battery optimization blocking alerts, then fix them with [Troubleshooting Notifications & Alerts](../troubleshooting/notifications-and-alerts).
 
 ## Full Detailed Reference

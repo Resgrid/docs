@@ -102,7 +102,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 **Why it matters for Industrial ERTs:** Industrial plants run complex 12-hour DuPont, Pitman, or 4-crew rotating schedules. If two HAZWOPER techs call in sick on Night Shift, the Safety Manager needs to know immediately before hot work or confined-space entry starts.
 
 **How to configure it:** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
-- Build A/B/C/D **Assigned Shifts** matching your plant's DuPont/Pitman rotation ([Rotation Guides](../web-app/shifts-rotation-guides)) with **Automatic Shift Staffing** enabled.
+- Build A/B/C/D **Assigned Shifts** matching your plant's DuPont/Pitman rotation ([Rotation Guides](../web-app/shifts-rotation-guides)) with **Staffing automation** turned on.
 - Add **Low-Readiness Threshold Notifications** under **Department Menu → Notifications** (e.g., *Hazmat Technician available < 2* or *Rescue Technician available < 3* → alert *Safety Officer* and *ERT Lead*), plus [Callbacks & Emergency Recall](callbacks-and-emergency-recall) for Level 3 off-shift recall.
 
 *Full setup & usage guide:* [Shifts](../web-app/shifts) · [Rotation Guides](../web-app/shifts-rotation-guides) · [Notifications](../web-app/notifications)

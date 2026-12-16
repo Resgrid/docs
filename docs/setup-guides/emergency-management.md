@@ -78,13 +78,13 @@ Follow **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-
 
 ---
 
-## Step 3 — Core Operational Features for Emergency Management & EOCs (Included Free)
+## Step 3 — Core Operational Features for Emergency Management & EOCs
 
 ### 3.1 Regional Situational Awareness: Department Links, Weather Alerts & Mapping
 **Why it matters for EOCs:** During fast-moving floods, wildfires, or ice storms, the EOC needs live visibility into municipal fire/EMS calls, NWS warnings, evacuation polygons, and shelter/POD locations without calling each chief on the phone.
 
 **How to configure it:**
-1. **Department Links (`Department Menu → Department Links`):** Establish inbound links from local Resgrid fire, EMS, and SAR agencies so their active calls and units display directly on the EOC map and Big Board.
+1. **Department Links (`Department Menu → Department Links` — *Eligible Plans Required*):** Establish inbound links from local Resgrid fire, EMS, and SAR agencies so their active calls and units display directly on the EOC map and Big Board. Department Links is plan-gated: the EOC and every linked partner agency must be on a plan that supports links (the Free Plan does not).
 2. **Weather Alerts (`Left Menu → Weather Alerts`):** Subscribe to every county NWS forecast zone; route *Warnings* immediately to the Duty Officer and log *Watches* to EOC Notes.
 3. **POIs, Layers & Partner Directory (`Mapping` & `Contacts`):** Map every shelter, Point of Distribution (POD), sandbag site, hospital, and critical infrastructure facility as POIs; upload floodplains and evacuation zones as Map Layers; build external [Distribution Lists](../web-app/distribution-lists) (`esf-leads@`, `shelters@`, `mayors@`).
 

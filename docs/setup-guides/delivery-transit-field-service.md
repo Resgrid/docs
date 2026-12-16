@@ -48,7 +48,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 ### 1.3 Configure Dispatch Automation
 Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & Alerts](../how-tos/first-dispatch-and-notifications)**):
 - **Default Call Statuses:** Dispatched → *En Route*; Released → *Available*.
-- **Close Call When Last Unit Clears:** **On** (optional) to keep the active dispatch board uncluttered as deliveries finish.
+- **Close Call When Last Unit Clears:** **On** (optional) to keep the active dispatch board uncluttered as deliveries finish. An out-of-service status on the last vehicle working the job also closes it ([conditions](../web-app/dispatch-calls#closing-a-call-automatically)).
 - **Rest Period:** `5` minutes so closest-unit auto-dispatch gives drivers a brief buffer between jobs.
 - **Order by Driving ETA:** **On** so run cards pick the fastest-arriving truck, not just straight-line distance.
 

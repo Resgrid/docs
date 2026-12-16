@@ -104,7 +104,7 @@ Have 15+ stations, depots, or client sites in a spreadsheet? Use **Department Me
 ## Common Pitfalls & Quick Fixes
 
 - **Cannot delete a group?** Resgrid blocks deleting a group while it still holds active members, child groups, units, or shifts. Reassign those people and units to another group first.
-- **Members cannot see other stations' calls or units?** Check **Department Menu → Security & Permissions** — if *Group-Only Visibility* is enabled on Calls, Personnel, or Units, regular members only see their own group. See [Troubleshooting Sign-In, Access & Permissions](../troubleshooting/sign-in-access-and-permissions).
+- **Members cannot see other stations' personnel, units, or map pins?** Check **Department Menu → Security & Permissions** — if **Group only** is set on **Who can view users**, **Who can view units**, or **Who can see the location of personnel / units**, regular members only see their own group. These settings do not filter calls. See [Troubleshooting Sign-In, Access & Permissions](../troubleshooting/sign-in-access-and-permissions).
 
 ## Full Detailed Reference
 

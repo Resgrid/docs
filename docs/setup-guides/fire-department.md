@@ -38,7 +38,7 @@ Open **Department Menu → Department Settings** ([Department Settings](../web-a
 | **Organization Type** | *Career Fire* or *Combination Fire* | Tailors Admin Assist module suggestions and workflow templates without locking out any feature. |
 | **Time Zone & 24-Hour Time** | Local time zone + **24-Hour On** | Ensures platoon transitions, shift logs, call timestamps, and NERIS exports match CAD time. |
 | **Disable Auto-Available** | **On** | Keeps on-scene crews and apparatus from being automatically flipped back to *Available* after 1 hour during extended working fires. |
-| **Personnel Staffing Reset** | **Off** (Career) — use **Shift Staffing Automation** instead | Career crews transition automatically via shift schedules instead of a fixed daily reset. *(Combination departments can use Shift Staffing for career crews and a morning reset for volunteer-only stations.)* |
+| **Personnel Staffing Reset** | **Off** (Career) — use Shifts **Staffing automation** instead | Career crews transition automatically via shift schedules instead of a fixed daily reset. *(Combination departments can use Shift Staffing for career crews and a morning reset for volunteer-only stations.)* |
 | **Require Password Resets by Email** | **On** | Prevents admins from manually setting or seeing member passwords; sends secure one-time reset links instead. |
 | **Default Map Center** | Center of your jurisdiction | Centers Web Mapping, Dispatch, Unit tablets, IC, and Big Board displays on your district. |
 
@@ -127,7 +127,7 @@ Follow **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)** to in
 
 **How to configure it:** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
 1. Create A / B / C (or A / B / C / D) **Assigned Shifts** using built-in **24/48**, **48/96**, **Kelly**, or custom rotation patterns ([Rotation Guides](../web-app/shifts-rotation-guides) and [Shift Packs](../web-app/shift-packs)).
-2. Enable **Automatic Shift Staffing** so crews transition to *On Shift* at shift change and *Off Duty* at relief while honoring approved [Time Off](../web-app/time-off) and **Trade Ledger** swaps.
+2. Turn on **Staffing automation** (**Shifts → Settings → Staffing automation**) so crews transition to *On Shift* at shift change and *Off Duty* at relief while honoring approved [Time Off](../web-app/time-off) and **Trade Ledger** swaps.
 3. Under **Department Menu → Dispatch Settings**, turn **Use Shift for Group Dispatch = On** for career stations. *(For combination agencies, keep volunteer-only stations in separate Station Groups or use Signup Shifts for volunteer duty crews.)*
 4. Configure [Callbacks & Emergency Recall](callbacks-and-emergency-recall) for all-hands recalls and minimum-staffing callbacks.
 
@@ -222,7 +222,7 @@ Every add-on below is optional and managed by your Managing Member under **Depar
 ### Paid Add-On: Push-to-Talk (PTT), Enhanced AI, Advanced Data Protection (ADP) & Enterprise SSO
 - **Push-to-Talk (PTT):** Encrypted cellular/Wi-Fi voice channels for administrative, battalion, or mutual-aid talkgroups — plus VHF/UHF/P25 radio bridging via [Resgrid Relay](../apps/relay/radio-bridge). *Guide:* [Voice & Audio](../web-app/voice-audio).
 - **Enhanced AI:** Plain-English **Assistant** for officers, AI **Protocol Knowledge Answers & Flashcards**, AI training course drafting, and AI CAD/intake triage. *Guide:* [Chat & Assistant](../web-app/chat) · [Knowledge Answers](../web-app/protocols/knowledge-answers).
-- **Advanced Data Protection (ADP):** Envelope encryption with step-up MFA and full access audit trails for fire-based EMS patient data (HIPAA) and firefighter medical/exposure records. *Guide:* [Advanced Data Protection](../web-app/data-protection).
+- **Advanced Data Protection (ADP):** Encrypts a [defined set of fields](../web-app/data-protection#what-is-protected--and-what-is-not) with department-owned keys — call details and notes, Records narratives and restricted fields, member sensitive data, and wellness and health record details — with step-up verification and an audit of every protected read; operational metadata stays plaintext. It supports, but does not replace, a HIPAA compliance program for fire-based EMS. *Guide:* [Advanced Data Protection](../web-app/data-protection).
 - **Enterprise Plan (SSO & SCIM):** Connects your municipal **Microsoft Entra ID** or **Okta** directory so new hires and retirees sync automatically into Resgrid. *Guide:* [Enterprise SSO & SCIM](../enterprise/sso-overview).
 
 ---

@@ -37,7 +37,7 @@ Open **Department Menu → Department Settings** ([Department Settings](../web-a
 | **Organization Type** | *Security* (or *Event and Venue Operations*) | Tailors Admin Assist suggestions and workflow templates to security/facilities operations. |
 | **Time Zone & 24-Hour Time** | Local zone + **24-Hour On** | Eliminates AM/PM errors across overnight guard shifts and incident timelines. |
 | **Disable Auto-Available** | **On** | Prevents officers standing a multi-hour post or extended alarm response from reverting automatically after 1 hour. |
-| **Personnel Staffing Reset** | **Off** (use Shift Staffing Automation instead) | Keeps 3rd-shift overnight guards from being flipped off duty mid-shift. |
+| **Personnel Staffing Reset** | **Off** (use Shifts **Staffing automation** instead) | Keeps 3rd-shift overnight guards from being flipped off duty mid-shift. |
 | **Suppress Notifications For** | Tick **Off Duty** | Stops off-shift officers from getting paged for routine alarms or escorts. |
 | **Use Branding in Emails** | **On** (`Department → Profile`) | Ensures client patrol reports, bids, and invoices display your company logo and contact info. |
 | **Personnel Location TTL** | `15` minutes (`Mapping Settings`) | Keeps roving patrol pins fresh on the operations center map without stale ghosts. |
@@ -115,7 +115,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 **Why it matters for Security & Facilities:** An unstaffed lobby post or late guard relief puts a client contract in breach immediately.
 
 **How to configure it:** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
-- Create per-site **Assigned Shifts** (8-hour or 12-hour post coverage) with **Automatic Shift Staffing** on, plus **Signup Shifts** for concert/event extra-duty details, and use [Callbacks & Emergency Recall](callbacks-and-emergency-recall) to fill sudden no-shows fast.
+- Create per-site **Assigned Shifts** (8-hour or 12-hour post coverage) with **Staffing automation** on, plus **Signup Shifts** for concert/event extra-duty details, and use [Callbacks & Emergency Recall](callbacks-and-emergency-recall) to fill sudden no-shows fast.
 
 *Full setup & usage guide:* [Shifts](../web-app/shifts) · [Callbacks & Emergency Recall](callbacks-and-emergency-recall)
 

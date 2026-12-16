@@ -139,7 +139,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 **Why it matters for 911 EMS:** Aligning ambulance staffing with daytime call peaks while managing 12h/24h rotations, sick calls, and trades prevents uncovered zones and late shift reliefs.
 
 **How to configure it:** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
-- Build 12-hour or 24-hour **Assigned Shifts** plus **Peak-Demand Swing Shifts** (e.g., `10:00–22:00`), enable **Automatic Shift Staffing**, and configure [Callbacks & Emergency Recall](callbacks-and-emergency-recall) for sudden sick calls or MCI surge recall.
+- Build 12-hour or 24-hour **Assigned Shifts** plus **Peak-Demand Swing Shifts** (e.g., `10:00–22:00`), turn on **Staffing automation**, and configure [Callbacks & Emergency Recall](callbacks-and-emergency-recall) for sudden sick calls or MCI surge recall.
 
 *Full setup & usage guide:* [Shifts](../web-app/shifts) · [Rotation Guides](../web-app/shifts-rotation-guides) · [Time Off](../web-app/time-off)
 
