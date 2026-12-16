@@ -151,7 +151,7 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 - **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Supervisor Review](../web-app/workforce-pro/supervisor-review)
 
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (Customer Job & Breakdown Line)
-- **Value for Fleet & Field Service:** Gives commercial accounts and stranded drivers a dedicated SMS/phone dispatch line with multi-depot keypad routing, multilingual support, and AI job classification directly into the **Dispatcher Desk**.
+- **Value for Fleet & Field Service:** Gives commercial accounts and stranded drivers a dedicated SMS/phone dispatch line whose texts become pending jobs on the **Dispatcher Desk**, with AI job classification from **Enhanced AI** (guided voice intake also needs Enhanced AI). Multi-depot keypad routing and multilingual support are part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview; availability depends on your number, region, and approved capabilities.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
 
 ### Paid Add-On: Push-to-Talk (PTT) & Resgrid Relay, plus LMS Add-On

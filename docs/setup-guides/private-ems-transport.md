@@ -64,7 +64,7 @@ Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & A
 |---|---|---|
 | **Use Shift for Group Dispatch** | **On** | Ensures station/post pages only notify crews currently working today's shift — never off-duty medics. |
 | **Default Call Statuses** | Dispatched → *En Route to Pickup*; Released → *Available / Posting* | Automatically updates vehicle status on dispatch and release while leaving *Out of Service* ambulances untouched. |
-| **Close Call When Last Unit Clears** | **On** | Closes the transport automatically once the assigned ambulance marks *Available / Posting* or *In Quarters* — keeping the active dispatch board spotless. |
+| **Close Call When Last Unit Clears** | **On** | Closes the transport automatically once the last ambulance working it reports a back-in-service status (*Available / Posting*, *In Quarters*) **or an out-of-service status** (*Unavailable*, *Maintenance*) — keeping the active dispatch board spotless. Never closes a call with an active incident command ([conditions](../web-app/dispatch-calls#closing-a-call-automatically)). |
 | **Transport Destination Checks** | **On** | Prompts the crew for a brief reason if they select a different receiving hospital than the one assigned on the transfer call, logging the diversion/change directly in the call timeline. |
 | **Unit Status Timers** | Warn 3 min / Alert 5 min (dispatched without en route); Warn 20 min / Alert 30 min (*At Facility* wall-time) | Highlights overdue chute times and excessive hospital drop-off delays in amber/red on **Dispatch** and **Big Board** so supervisors intervene early. |
 | **Rest Period** | `10` minutes | Prevents closest-unit run cards from immediately re-assigning an ambulance that just cleared before it finishes restocking/cleaning. |
@@ -141,7 +141,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 
 **How to configure it:**
 1. **Dispatcher Desk (`Shifts → Dispatcher Desk → Settings`):** Enable **Route work to on-duty dispatchers**, route Pending Calls, Scheduled Calls (for pre-pickup review), Texts, and Emailed Calls, and put dispatchers on dedicated shifts with staggered break plans ([Dispatcher Desk Walkthrough](dispatcher-desk-scenarios#career-fire-ems)).
-2. **Email & Web Intake Channels (`Department Menu → Intake Channels`):** Connect a dedicated `transfers@yourcompany.com` email or hospital web portal form so incoming discharge requests automatically create Pending Calls offered on the Dispatcher Desk.
+2. **Email & Webhook Intake Channels (`Department Menu → Intake Channels`):** Create an email channel for a dedicated `transfers@yourcompany.com` address, or connect a hospital web portal form through a **Signed webhook** channel, so incoming discharge requests create Pending Calls offered on the Dispatcher Desk. Intake channels are being turned on for departments in stages; until yours is on, you can set channels up but they do not create calls yet ([Intake Channels](../web-app/intake-channels/overview)).
 3. **Scheduled & Recurring Calls (`Left Menu → Calls → Scheduled / Recurring`):** Build standing M/W/F and T/Th/Sa dialysis templates with pickup address, receiving clinic POI, and required unit level — Resgrid queues each run automatically ahead of pickup time.
 
 ![Summit Medical Transport Calls Dashboard showing live transport queue and unit locations](/img/setup-guides/summit-ems-calls.png)
@@ -175,8 +175,8 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 Private ambulance operators typically get rapid payback from the add-ons below (managed under **Department Menu → Subscription & Billing** — [Subscription & Billing](../web-app/subscription-billing)):
 
 ### Paid Add-On: Advanced Data Protection (ADP) — *Strongly Recommended for HIPAA*
-- **Value for Private EMS & IFT:** Interfacility dispatch requests routinely include patient names, dates of birth, room numbers, oxygen requirements, and clinical transfer summaries. **ADP** provides department-key envelope encryption on protected fields across calls, contacts, notes, and records, enforces step-up MFA before decryption, and logs every access event for HIPAA compliance audits.
-- **How to configure it:** Purchase ADP under **Subscription & Billing**, enroll your department key under **Security → Data Protection**, and designate which call fields and record types are protected.
+- **Value for Private EMS & IFT:** Interfacility dispatch requests routinely include patient names, dates of birth, room numbers, oxygen requirements, and clinical transfer summaries. **ADP** encrypts a defined set of fields with your department's own keys — call names, natures, notes and addresses, call attachments, contacts, and Records narratives and restricted fields — enforces step-up verification before they are revealed, and audits every read of a protected value. Call numbers, priorities, statuses, timestamps and unit names stay plaintext, so keep patient identifiers out of those. Review the [protection scope](../web-app/data-protection#what-is-protected--and-what-is-not) before entering patient identifiers; ADP supports, but does not replace, your own HIPAA compliance program.
+- **How to configure it:** The managing member purchases ADP under **Subscription & Billing** and completes the **Enrollment Wizard** (acknowledgements, preflight checks, and an overnight migration window). Once active, the fields above are protected automatically.
 - **Full setup & usage guide:** [Advanced Data Protection](../web-app/data-protection) · [Protected Workflows](../web-app/protected-workflows)
 
 ### Paid Add-On: Business Ops (Facility Contracts, Event Standby Bids, Invoicing, Stripe & Route Margin)
@@ -200,7 +200,7 @@ Private ambulance operators typically get rapid payback from the add-ons below (
 - **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Supervisor Review](../web-app/workforce-pro/supervisor-review) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Wellness & Exposures](/web-app/personnel/my-exposures)
 
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (24/7 Facility Intake & Multilingual Support)
-- **Value for Private EMS & IFT:** Gives hospital charge nurses, case managers, and SNFs one dedicated direct phone/SMS transfer line (with multi-site keypad routing and optional multilingual translation) that lands directly on your **Dispatcher Desk** with AI-assisted overflow triage during peak discharge rushes.
+- **Value for Private EMS & IFT:** Gives hospital charge nurses, case managers, and SNFs one dedicated direct phone/SMS transfer line whose texts become pending calls on your **Dispatcher Desk**, with AI-assisted overflow triage during peak discharge rushes. Guided voice intake needs **Enhanced AI**. Multi-site keypad routing and multilingual translation are part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview; availability depends on your number, region, and approved capabilities.
 - **How to configure it:** Provision your number under **Department Menu → Private Inbound Dispatch Number**, turn on **Enhanced AI** for voice/SMS triage and spam screening, and connect it to your Dispatcher Desk.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
 

@@ -51,11 +51,12 @@ When creating a shift, Resgrid asks for its **Assignment Type**:
 
 Tired of crews forgetting to switch their staffing level from *Off Duty* to *On Shift* at `07:00`?
 
-1. Open **Department Menu → Shift Settings** (or **Shifts → Staffing Automation**).
-2. Enable **Automatic Shift Staffing** so Resgrid automatically switches rostered members to **On Shift** (or **Available**) when their shift begins and back to **Off Duty** when their shift ends — while respecting approved Time Off and shift trades!
-3. *(Career/Platoon Agencies)* Combine this with **Department Menu → Dispatch Settings → Use Shift for Group Dispatch = On** so paging *Station 1* alerts only the platoon currently on duty instead of waking off-duty shifts at home.
+1. In the **Shifts** workspace, open **Settings → Staffing automation** (department admins only).
+2. Turn on **Set members' staffing from the shift schedule** so Resgrid automatically switches rostered members to **On Shift** (or **Available**) when their shift begins and back to **Off Duty** when their shift ends — while respecting approved Time Off and shift trades!
+3. Check for conflicting automation first: a **Personnel Staffing Reset** in Department Settings (or members' own **Staffing Schedules**) also changes staffing, and a nightly reset to *Unavailable* makes every shift start leave staffing as it is. Turn the reset off, or check the **History** tab after the first shift change to confirm members moved as expected ([Set staffing from the schedule](../web-app/shifts#set-staffing-from-the-schedule)).
+4. *(Career/Platoon Agencies)* Combine this with **Department Menu → Dispatch Settings → Use Shift for Group Dispatch = On** so paging *Station 1* alerts only the platoon currently on duty instead of waking off-duty shifts at home.
 
-![Automatic Shift Staffing settings showing on-shift and off-shift staffing transitions](/img/web-app/shifts/shift-staffing.png)
+![Staffing Automation settings showing on-shift and off-shift staffing transitions](/img/web-app/shifts/staffing-automation-settings.png)
 
 ---
 

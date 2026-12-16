@@ -69,7 +69,7 @@ Use this when you want to set someone's Group, Roles, and credentials before the
 
 ## Option C — Bulk Import a Roster from a Spreadsheet
 
-1. Open **Department Menu → Import & Migration**.
+1. Open **Department Menu → Import & Migration**. *(Import & Migration is a **Preview** feature: it is off by default and Resgrid turns it on per department during rollout. If the menu item is missing, ask Resgrid support to enable it, or use Option A or B instead.)*
 2. Upload your CSV/Excel roster (names, emails, phone numbers, station names, roles, ID numbers).
 3. Review the validation preview — Resgrid highlights missing columns or duplicates before saving anything.
 4. Commit the import; imported members remain dormant until you send their invites so nobody gets surprise emails during setup.

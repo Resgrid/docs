@@ -59,7 +59,7 @@ Click **Save** at the bottom of the page.
 ### 1.2 Keep the Menu Simple (Modules & Branding)
 Open **Department Menu → Module Settings** — see our easy step-by-step guide: **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)**.
 - **Turn On now:** Calls/Dispatch, Mapping, Personnel, Units, Messages, Calendar, Notes, Documents, Trainings, Checklists, Records/Logs, Reports.
-- **Keep Off until ready (or add-on active):** Maintenance/Work Orders (Readiness Pro), Business Ops (unless billing/cost recovery), Shifts (turn on only if you run volunteer duty-crew signups). Turning unused modules off keeps the sidebar clean and uncluttered for non-technical volunteers.
+- **Keep Off until ready (or add-on active):** Maintenance/Work Orders (Readiness Pro), Business Ops (unless billing/cost recovery), Shifts (turn on only if you run volunteer duty-crew signups). Turning unused modules off keeps the sidebar clean and uncluttered for non-technical volunteers. *Exception:* free **Certifications** (used in Step 4.6) stays under **Business Ops → Certifications** for administrators even with the Business Ops module off — the switch hides only invoicing, contractor billing, Cal OES MARS and Labor & Costing.
 - Upload your department patch/logo under **Department Menu → Department Profile** so emails and PDF reports look official.
 
 ### 1.3 Tighten Key Security & Permissions

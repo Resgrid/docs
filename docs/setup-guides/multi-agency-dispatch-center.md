@@ -7,7 +7,7 @@ title: Multi-Agency Dispatch Center
 
 This step-by-step guide takes a brand-new, empty Resgrid department and builds a **county/regional 911 dispatch center (PSAP), mutual-aid coordination center, or shared regional dispatch service** that pages, monitors, and coordinates **multiple independent fire, EMS, rescue, and emergency-management agencies** — while preserving every member agency's complete autonomy over its own roster, apparatus, internal records, and NERIS reporting.
 
-Every relevant core module (included free on every Resgrid plan) and optional **Paid Add-On** (including **Private Inbound Dispatch Number**, **Enhanced AI Multilingual Dispatch Intake**, **Push-to-Talk (PTT) / Relay**, **Workforce Pro**, **Incident Back Office**, **Business Ops**, **Advanced Data Protection**, **LMS**, and **Enterprise SSO/SCIM**) has its own dedicated section explaining **why it matters for a regional dispatch center**, **how to configure it**, and where to read the full setup & usage guide.
+Every relevant core module (Department Links needs an eligible plan for the center and every linked agency) and optional **Paid Add-On** (including **Private Inbound Dispatch Number**, **Enhanced AI Multilingual Dispatch Intake**, **Push-to-Talk (PTT) / Relay**, **Workforce Pro**, **Incident Back Office**, **Business Ops**, **Advanced Data Protection**, **LMS**, and **Enterprise SSO/SCIM**) has its own dedicated section explaining **why it matters for a regional dispatch center**, **how to configure it**, and where to read the full setup & usage guide.
 
 ---
 
@@ -65,10 +65,12 @@ Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
 
 ---
 
-## Step 3 — Core Multi-Agency Capabilities (Included Free)
+## Step 3 — Core Multi-Agency Capabilities
 
-### 3.1 Connect Every Member Agency via Department Links
+### 3.1 Connect Every Member Agency via Department Links (Eligible Plans Required)
 **Why it matters for Dispatch Centers:** Member fire departments and ambulance services refuse to give up ownership of their own rosters, trucks, or NERIS reports. **Department Links** gives your dispatch center seamless single-pane dispatch and live regional unit visibility while keeping every agency's data legally and operationally separate.
+
+**Before you start:** Department Links is plan-gated. The dispatch center **and every participating agency** need plans that support links — a department on the Free Plan cannot create or accept one, even if the center is on a paid plan ([Department Links](../web-app/department-links)).
 
 **How to configure it:** Each participating agency completes its own operational guide ([Fire](fire-department), [Volunteer Fire](volunteer-fire-department), [911 EMS](ems-agency), [SAR](search-and-rescue)). Then open **Department Menu → Links → New Link** ([Department Links](../web-app/department-links)):
 
@@ -99,11 +101,13 @@ Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
 ### 3.3 Dispatcher Desk, Minimum-Staffing Break Planner & Intake Channels (Included Free)
 **Why it matters for Dispatch Centers:** During storms or simultaneous incidents, incoming non-emergency requests, partner transfers, and call-taker queues pile up fast — and unplanned meal breaks can accidentally leave the floor understaffed. **Dispatcher Desk** routes incoming work fairly one-at-a-time to free on-console dispatchers while enforcing supervisor-approved minimum staffing.
 
-**How to configure it:** Open **Department Menu → Dispatch Settings → Dispatcher Desk** ([Dispatcher Desk](../web-app/dispatcher-desk)):
-1. Enable **Dispatcher Desk** and designate two **Desk Supervisors** per shift.
-2. Set **Minimum on desk** (for example, `4`) and switch **Prevent breaks below the minimum** to **On**.
+**How to configure it:** Open **Shifts → Dispatcher Desk → Dispatcher Desk Settings** ([Dispatcher Desk](../web-app/dispatcher-desk#desk-settings)):
+1. Turn on **Route work to on-duty dispatchers** (it is **Off** by default, and nothing is offered to dispatchers until it is on), tick the work types under **Send to the desk**, and click **Save settings**. On each dispatch shift's **Dispatch roster**, tick **Desk supervisor** for two dispatchers.
+2. Set **Minimum available** (for example, `4`; a shift's own **Minimum on desk** replaces it during that shift) and switch **Prevent breaks below the minimum** to **On**.
 3. At shift change, Desk Supervisors click **Plan Breaks** to automatically stagger 30- and 60-minute lunches across the entire shift without ever dipping below minimum floor coverage.
-4. Set up free **[Intake Channels](../web-app/intake-channels/overview)** (partner web intake forms, agency email gateways, and CAD/alarm feeds via [Call Import](../web-app/call-import)) so requests drop cleanly into the Dispatcher Desk queue rather than chaotic shared inboxes.
+4. Route each source deliberately so partner requests never page responders by accident:
+   - **Partner requests:** Once [Intake Channels](../web-app/intake-channels/overview) are turned on for your department (they are rolling out in stages), create an email channel for each partner agency, or connect a partner web form through a **Signed webhook** channel. Intake channels always create pending calls for the desk.
+   - **CAD / alarm email feeds:** Calls sent to the department's [dispatch import email](../web-app/call-import) go out **immediately** by default. If dispatchers should review them first, set **Emailed calls** to **Save as pending** in Dispatcher Desk Settings ([Email call mode](../web-app/dispatcher-desk#email-call-mode)).
 
 ![Dispatcher Desk board showing on-duty telecommunicators, active offers, queue depth, and break coverage](/img/web-app/dispatcher-desk/desk-board.png)
 
@@ -129,9 +133,9 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (Multilingual 24/7 Intake & AI Triage) — *High-Impact for PSAPs & Regional Centers*
 - **Value for Multi-Agency Dispatch Centers:** Gives your center a dedicated inbound voice and SMS dispatch number integrated right into **Dispatcher Desk** — and with **Enhanced AI**, transforms how your floor handles surge volumes and non-English callers:
   - **AI Overflow & Text Triage:** When all dispatchers are tied up during a storm or mass-casualty incident, Enhanced AI immediately engages incoming SMS texters to collect exact location, callback number, and nature of emergency, queuing a clean structured summary for the next free dispatcher to accept.
-  - **Real-Time Multilingual Voice & Text Translation:** Callers and texters communicate in their preferred language while dispatchers read and reply in English inside the **Dispatch** app — cutting language-line hold delays from minutes to seconds!
+  - **Multilingual Voice & Text Translation (Hosted Preview):** Callers and texters communicate in their preferred language while dispatchers read and reply in English inside the **Dispatch** app. This is part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) capability, as is multi-site keypad routing; availability depends on your number, region, and approved capabilities.
   - **AI Email & Intake Enrichment:** Automatically extracts structured addresses, call types, and caller details from messy alarm-company or partner intake emails.
-- **How to configure it:** Activate **Private Inbound Dispatch Number** and **Enhanced AI** under **Subscription & Billing**, provision your center's dedicated SMS/voice number under **Dispatch Settings → Intake Channels**, and enable **Multilingual Dispatch Intake** with your region's supported languages and AI overflow rules.
+- **How to configure it:** Activate **Private Inbound Dispatch Number** and **Enhanced AI** under **Subscription & Billing**, provision your center's dedicated SMS/voice number under **Department Menu → Private Inbound Dispatch Number** (guided voice intake needs Enhanced AI), and, where the hosted preview is available to you, enable **Multilingual Dispatch Intake** with your region's supported languages and AI overflow rules.
 
 ![Multilingual Dispatch Intake settings configuring automatic real-time caller translation and AI triage rules](/img/web-app/intake-channels/multilingual-settings.png)
 

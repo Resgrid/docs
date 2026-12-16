@@ -142,7 +142,7 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 ![Incident Back Office Command Desk showing active multi-period incident summary, inbound/outbound queues, lodging, and open resource requests](/img/web-app/incident-back-office/command-desk.png)
 
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (Multilingual Disaster Hotline)
-- **Value for Emergency Management:** Gives residents and municipal partners a dedicated disaster SMS/voice intake number (**Private Inbound Dispatch Number**) with multi-site keypad routing, real-time **Multilingual Translation**, AI voice/text overflow triage, and spam screening (**Enhanced AI**) straight into the EOC Dispatcher Desk — critical for serving diverse communities during storms and evacuations.
+- **Value for Emergency Management:** Gives residents and municipal partners a dedicated disaster SMS/voice intake number (**Private Inbound Dispatch Number**) with AI voice/text overflow triage and spam screening (**Enhanced AI**; guided voice intake needs it) straight into the EOC Dispatcher Desk — plus multi-site keypad routing and **Multilingual Translation** where the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview is available for your number and region — critical for serving diverse communities during storms and evacuations.
 - **How to configure it:** Provision your inbound number under **Department Menu → Private Inbound Dispatch Number**, activate **Enhanced AI**, configure your dispatcher language profiles and site routing menu, and connect it to Dispatcher Desk.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
 
@@ -170,6 +170,6 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 - [ ] Partial and Full Activation Call Templates and Weather Alert zones are verified.
 - [ ] EOC Duty Log, ESF Status Report, and Rapid Damage Assessment definitions are published.
 - [ ] At least one partner agency **Department Link** displays cleanly on the EOC map and **Big Board**.
-- [ ] One tabletop activation runs end-to-end from Activation Call → IC Board → Incident Back Office → SitRep Record → AAR.
+- [ ] One tabletop activation runs end-to-end from Activation Call → IC Board → SitRep Record → AAR (with an Incident Back Office stage between the IC Board and the SitRep if your department holds that add-on).
 
 Troubleshooting partner visibility, alerts, or offline field assessments? Visit the [Troubleshooting Hub](../troubleshooting/overview).

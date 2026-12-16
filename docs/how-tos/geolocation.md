@@ -31,4 +31,4 @@ Background Geolocation increases battery consumption. Disable it on personal pho
 
 ## Units, Apparatus, and Teams (Unit App)
 
-Mount a tablet running the [Resgrid Unit app](../apps/unit) in each vehicle or apparatus to broadcast continuous AVL telemetry for the unit. Administrators can configure how long unit and personnel pins remain visible on the map under **Department Settings → Mapping Settings** ([Department Settings](../web-app/department-settings#department-address-and-map-centre)).
+Mount a tablet running the [Resgrid Unit app](../apps/unit) in each vehicle or apparatus to broadcast continuous AVL telemetry for the unit. Administrators can configure how long unit and personnel pins remain visible on the map under **Department Settings → Mapping Settings** ([Department Settings → Mapping & Big Board settings](../web-app/department-settings#mapping--big-board-settings)).

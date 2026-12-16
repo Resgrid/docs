@@ -53,7 +53,7 @@ Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & A
 |---|---|---|
 | **Use Shift for Group Dispatch** | **On** | Pages only the on-shift crew at a station rather than waking off-duty medics. |
 | **Default Call Statuses** | Dispatched → *Responding*; Released → *Available* | Automatically puts cleared units back in service while leaving *Out of Service* units untouched. |
-| **Close Call When Last Unit Clears** | **On** | Automatically closes completed 911 calls once the final ambulance marks *Available* or *In Quarters*. |
+| **Close Call When Last Unit Clears** | **On** | Automatically closes a 911 call once the last ambulance working it reports a back-in-service status (*Available*, *In Quarters*) **or an out-of-service status** (*Unavailable*, *Maintenance*); never while an incident command is active ([conditions](../web-app/dispatch-calls#closing-a-call-automatically)). Leave **Off** if taking the last ambulance out of service should keep the call open. |
 | **Unit Status Timers** | *Responding* warn 2 min / alert 4 min; *At Hospital* warn 20 min / alert 30 min | Flags overdue chute times and hospital turnaround delays in amber/red on **Dispatch** and **Big Board**. |
 | **Rest Period** | `10` minutes | Prevents closest-unit auto-dispatch from hitting an ambulance the second it clears before crew finishes decon/restock. |
 | **Transport Destination Checks** | **On** | Prompts crews for a brief reason if they divert to a different hospital than assigned. |
@@ -76,7 +76,7 @@ Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[C
 ### 2.2 Configure EMS Types, MPDS Priorities & Templates
 Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**:
 - **Unit Types:** *ALS Ambulance*, *BLS Ambulance*, *Quick Response / Fly Car*, *Field Supervisor*, *Bariatric*, *Community Paramedic* (set **Unit Class** on each).
-- **Call Types:** *Cardiac Arrest*, *Chest Pain / STEMI*, *Stroke*, *Respiratory*, *Trauma*, *Overdose*, *OB / Childbirth*, *Behavioral*, *Fall / Lift Assist*, *MVC*, *Standby / Event*, *Mutual Aid*.
+- **Call Types:** *Cardiac Arrest*, *Chest Pain / STEMI*, *Stroke*, *Respiratory*, *Trauma*, *Overdose*, *OB / Childbirth*, *Behavioral*, *Assault*, *Fall / Lift Assist*, *MVC*, *Standby / Event*, *Mutual Aid*.
 - **Call Priorities:** Configure MPDS tiers (*Echo*, *Delta*, *Charlie*, *Bravo*, *Alpha*, *Omega*) or *Emergency / Urgent / Priority / Routine*, assigning loud Critical Alert tones to Echo/Delta.
 - **Call Note Templates:** Add 1-click clinical milestone notes (*Patient contact*, *12-lead ECG acquired*, *STEMI alert called*, *ROSC achieved*, *Transfer of care complete*).
 
@@ -116,7 +116,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 **How to configure it:**
 1. Under **Mapping → Manage POIs → Capabilities**, add *Trauma Center*, *Cath Lab*, *Stroke Center*, *Burn Center*, *Pediatric ED*, and *Helipad*.
 2. Create a **Hospitals** POI type with **Is Destination** enabled and map every regional receiving facility with its capabilities.
-3. Under **Destination Rules**, map *Chest Pain / STEMI* → requires **Cath Lab**; *Stroke* → requires **Stroke Center**; *Major Trauma* → requires **Trauma Center** (**Suggest destinations** or **Suggest and fill in**).
+3. Under **Destination Rules**, map *Chest Pain / STEMI* → requires **Cath Lab**; *Stroke* → requires **Stroke Center**; *Trauma* → requires **Trauma Center** (**Suggest destinations** or **Suggest and fill in**).
 
 ![Resgrid Dispatch Destinations screen showing hospital availability badges, Cath Lab diversion warning, and capability filters](/img/apps/dispatch/destinations.png)
 
@@ -171,8 +171,8 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 Manage these optional add-ons under **Department Menu → Subscription & Billing** ([Subscription & Billing](../web-app/subscription-billing)):
 
 ### Paid Add-On: Advanced Data Protection (ADP) — *Strongly Recommended for HIPAA*
-- **Value for 911 EMS:** Envelope-encrypts any patient names, DOBs, call narratives, QA reviews, and exposure logs stored in Resgrid with step-up MFA decryption and full HIPAA access audit logs.
-- **How to configure it:** Activate ADP under **Subscription & Billing**, enroll your department key under **Security → Data Protection**, and apply protection rules to calls and records.
+- **Value for 911 EMS:** Encrypts a defined set of fields with your department's own keys — call names, natures, notes and addresses, call attachments, contacts, Records narratives and restricted fields, and wellness and health record details — reveals them only after step-up verification, and audits every read of a protected value. Call numbers, priorities, statuses, timestamps and unit names stay plaintext, so never put patient identifiers in those. Review the [protection scope](../web-app/data-protection#what-is-protected--and-what-is-not) before entering patient identifiers; ADP supports, but does not replace, your agency's own HIPAA compliance program.
+- **How to configure it:** The managing member purchases ADP under **Subscription & Billing** and completes the **Enrollment Wizard** (acknowledgements, preflight checks, and an overnight migration window). Once active, the fields above are protected automatically.
 - **Full setup & usage guide:** [Advanced Data Protection](../web-app/data-protection) · [Protected Workflows](../web-app/protected-workflows)
 
 ### Paid Add-On: Readiness Pro (Fleet Work Orders & Biomed Equipment Service)

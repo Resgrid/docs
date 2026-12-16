@@ -24,7 +24,7 @@ Click your **Department Name** in the top-right bar → **Dispatch Settings** an
 | **Use Shift for Group Dispatch** | When dispatching a Station Group, pages **only the members currently scheduled on shift** at that station instead of everyone in the station. | **On** for career 24/7 platoons; **Off** for volunteer departments where everyone at the station responds. |
 | **Also Dispatch to Entire Group (on Unit Dispatch)** | When a unit (like *Engine 1*) is dispatched, also alerts all members of its assigned Station Group. | **On** for volunteer fire; **Off** if only the assigned unit's crew/tablet should alert. |
 | **Default Status on Call Dispatch / Release** | Automatically moves a dispatched unit to *Responding* (or *En Route*) and moves it back to *Available* when released or closed. | Set Dispatched → *Responding*, Released → *Available*. *(Units in **Out of Service / Maintenance** Meaning are never overwritten!)* |
-| **Close Call When Last Unit Clears** | Automatically closes an incident once the final assigned unit marks *Available* / *In Quarters*. | **On** for high-volume EMS/delivery/security; **Off** if officers manually review and close calls. |
+| **Close Call When Last Unit Clears** | Off by default. Closes an active call when the last unit working it reports a back-in-service status (*Available*, *In Quarters*) **or an out-of-service status** (*Unavailable*, *Maintenance*). A call with an active incident command is never closed this way. See [Closing a call automatically](../web-app/dispatch-calls#closing-a-call-automatically). | **On** for high-volume EMS/delivery/security if a final out-of-service status may close the call; **Off** if officers manually review and close calls. |
 | **Order by Driving ETA** | Ranks closest-unit recommendations by actual road driving time instead of straight-line distance. | **On** for almost all agencies (especially across rivers, highways, or rural roads). |
 
 ---
@@ -37,9 +37,9 @@ If a county 911 center, alarm monitoring station, or third-party dispatch platfo
 2. Copy your department's unique **Dispatch Email Address** (for example, `dispatch-xxxx@dispatch.resgrid.com`).
 3. Select the **Email Format** that matches your dispatch center (*Active911*, *IAmResponding*, a specific county CAD parser, or *Generic* — or *Generic with AI Enrichment* if you have the Enhanced AI add-on).
 4. Ask your county dispatch center (or configure [Resgrid Relay SMTP Dispatch](../apps/relay/smtp-dispatch)) to forward CAD emails to that address.
-5. Choose what happens when an email arrives (**Emailed Calls** mode):
+5. Choose what happens when an email arrives: open **Shifts → Dispatcher Desk → Dispatcher Desk Settings** and set **Emailed calls** ([Email call mode](../web-app/dispatcher-desk#email-call-mode)). This setting works whether or not the desk routes work:
    - **Dispatch Immediately** *(default)* — creates an active call and alerts responders immediately.
-   - **Save as Pending** — holds the call in **Pending Calls** (and offers it on the **Dispatcher Desk**) so an officer or dispatcher reviews and dispatches it first (ideal for SAR, security, or agencies that receive noisy mutual-aid emails).
+   - **Save as Pending** — holds the call in **Pending Calls** (and offers it on the **Dispatcher Desk** when the desk is routing emails) so an officer or dispatcher reviews and dispatches it first (ideal for SAR, security, or agencies that receive noisy mutual-aid emails).
 6. *(Optional)* To accept calls via SMS from a paging gateway, provision a department number under **Department Menu → Text Settings** ([Text Messaging](../web-app/text-messaging)) and whitelist your dispatch center's sending number(s) under **Text-to-Call Source Numbers**.
 
 ![Call Settings screen showing Call Import email address, parser format, and call numbering options](/img/web-app/department/call-settings.png)
@@ -67,7 +67,7 @@ Resgrid can automatically warn chiefs, supervisors, or dispatchers whenever staf
 1. Open **Left Menu → Calls → New Call**.
 2. Pick a **Call Template** (if you created one) or type:
    - **Name:** `TEST CALL — Please Disregard`
-   - **Priority:** Pick *Routine / Low* first, then test *Emergency* once ready.
+   - **Priority:** Pick a priority with **Force Notify All** turned off (start with *Routine / Low*). A priority with **Force Notify All** on alerts all personnel, whoever you select below, so test such a priority only in a separate test department.
    - **Address:** Enter a real street address in your district and click **Find Address** to verify the map pin drops in the right spot.
 3. Under **Who to Dispatch**, select yourself (and 1–2 test officers) or a test Unit.
 4. Click **Create and Dispatch Call**.
@@ -84,7 +84,7 @@ Never guess whether everyone's push tokens, SMS carriers, and email verification
 
 1. Open **Department Menu → Communication Tests** → **New Test**.
 2. Choose channels to verify (**Push**, **SMS**, **Email**, **Voice**) and target your active roster.
-3. Launch the test — every member taps a single link or replies to confirm receipt.
+3. Launch the test — members confirm receipt on each channel: reply to the SMS with the run code, click the link in the email, press **1** on the voice call, or open the push notification in the Resgrid app.
 4. Review the delivery report to spot anyone with an unverified mobile number, disabled phone notifications, or Android battery optimization blocking alerts, then fix them with [Troubleshooting Notifications & Alerts](../troubleshooting/notifications-and-alerts).
 
 ## Full Detailed Reference

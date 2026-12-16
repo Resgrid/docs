@@ -45,18 +45,18 @@ Out of the box, Resgrid keeps setup fast by leaving many permissions open to *Ev
 
 ## Step 2 — Optional: Enforce Group-Only Visibility (Client & Multi-Site Isolation)
 
-Running a **security company serving multiple clients**, a **multi-campus facilities team**, or a **large regional department** where Station A should not see Station B's calls, units, or members?
+Running a **security company serving multiple clients**, a **multi-campus facilities team**, or a **large regional department** where Station A should not see Station B's units or members?
 
-1. On **Department Menu → Security & Permissions**, locate the **Lock to Group / Only View Same Group** controls for **Calls**, **Personnel**, and **Units**.
-2. Enable group-scoping where needed so regular members and site supervisors only see people, posts/units, and incidents assigned to their own Station/Client Group — while Department Admins and central Dispatchers continue seeing everything.
+1. On **Department Menu → Security & Permissions**, choose **Group only** where it is offered for **Who can view users**, **Who can view units**, and **Who can see the location of personnel / units**.
+2. Sign in as a member of one site and as a central dispatcher to check what each can see, including call details. These **Group only** options limit the roster, unit list, and map locations; they are not a general filter on calls. If clients require their call records to be kept apart, use a separate department for each client.
 
 ---
 
 ## Step 3 — Set a Department Security Policy (2FA & Password Hygiene)
 
-1. Open **Department Menu → Security & Permissions → Security Policy**.
-2. Enable **Require Two-Factor Authentication (2FA)** for **Department Administrators** (recommended for every agency!) or **All Members** (recommended for EMS/HIPAA, enterprise, and government organizations).
-3. Configure session timeout and passkey policies if required by your agency's IT standards.
+1. On **Department Menu → Security & Permissions**, set **Require 2FA for admins** to *Department admins + managing user* (or *… + group admins*) — recommended for every agency. You and the managing user must both have 2FA on your own accounts before you can turn it on.
+2. To require it of every member (recommended for EMS/HIPAA, enterprise, and government organizations), open **Security Policy** and turn on **Require MFA for all members**. Members without MFA are prompted to enroll at their next login.
+3. On the same **Security Policy** page, set session timeout, concurrent sessions, allowed IP ranges, and password rules if your agency's IT standards require them.
 
 ![Department Security Policy screen showing 2FA enforcement and authentication policy controls](/img/web-app/security/security-policy.png)
 

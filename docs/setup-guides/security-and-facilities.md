@@ -49,7 +49,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 
 ### 1.3 Enforce Client Site Isolation & Role-Based Security
 Follow **[Configuring Security, Permissions & Access](../how-tos/security-and-permissions)**:
-- **Multi-Client Isolation:** Set **View Users**, **View Units**, and **View Calls** to **Group Only** when managing multiple external clients so guards at *Horizon Tech Campus* cannot view personnel, posts, or incidents at *Lakeside Medical Plaza* — while central SOC Dispatchers and Department Admins see everything.
+- **Multi-Client Isolation:** Set **View Users**, **View Units**, and the personnel and unit location permissions to **Group Only** when managing multiple external clients so guards at *Horizon Tech Campus* cannot see the officers or posts at *Lakeside Medical Plaza*. These options do not filter calls: sign in as a site officer and as a SOC dispatcher to check what each can see, and use a separate department for any client whose incident records must be kept apart.
 - **Call & Record Protection:** Restrict **Create / Close Calls** to *Admins, Dispatchers, & Site Supervisors* and **Delete Calls** to *Department Admins only* so incident evidence remains auditable.
 - **2FA & Dispatch Login:** Set **Dispatch App Login** to *Admins + SOC Dispatcher / Supervisor Roles* and enforce **2FA** under **Security → Security Policy**.
 
@@ -125,7 +125,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 **How to configure it:**
 1. **DAR & Incident Records (`Left Menu → Records`):** From the **Operational Report Templates** pack, publish *Security Patrol Log* (Quick Entry, group-scoped per site) and *Security Incident Report* (Review Required, involved persons restricted). Pair [Reports & Exports](../web-app/records/reports-and-exports) with [Workflows](../web-app/workflows) to email property managers a branded nightly DAR PDF automatically every morning.
 2. **Checklists & Gear Inventory (`Checklists` & `Inventory`):** Schedule *Patrol Vehicle Start-of-Shift* (Unit), *Post Orders Acknowledgement* (Group), and *Weekly Lighting & Camera Audit*; track serialized radios, body cameras, keys/fobs, and uniforms issued to officers.
-3. **Guard Card Enforcement (Free — `Business Ops → Certifications`):** Enforce *State Guard Card* (0-day grace) on *Security Officer* and *Armed Endorsement / Firearm Qualification* on *Armed Officer* so an expired guard is blocked before shift assignment or deployment.
+3. **Guard Card Enforcement (Free — `Business Ops → Certifications`):** Enforce *State Guard Card* (0-day grace) on *Mobile Patrol Officer*, *Unarmed Officer*, and *Armed Officer*, plus *Armed Endorsement / Firearm Qualification* on *Armed Officer*, so an expired guard is blocked before shift assignment or deployment.
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [Workflows](../web-app/workflows) · [Checklists](../web-app/checklists) · [Certifications](../web-app/business-ops/certifications)
 
@@ -143,7 +143,7 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 - **Full setup & usage guide:** [Business Ops Overview](../web-app/business-ops/overview) · [Contracts & Compliance](../web-app/business-ops/contracts-and-compliance) · [Rate Schedules](../web-app/business-ops/rate-schedules) · [Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard) · [Invoicing](../web-app/business-ops/invoicing) · [Field Costing](../web-app/business-ops/field-costing)
 
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (24/7 Tenant/Student Text & Voice Line)
-- **Value for Security & Facilities:** Gives tenants, students, hospital staff, and property managers one dedicated SMS/phone security number — supporting **multi-site keypad routing** (press 1 for Tower A, press 2 for Campus B), **real-time multilingual translation**, and AI spam screening / overflow triage straight into your SOC **Dispatcher Desk**.
+- **Value for Security & Facilities:** Gives tenants, students, hospital staff, and property managers one dedicated SMS/phone security number whose texts become pending calls on your SOC **Dispatcher Desk**, with AI spam screening and overflow triage from **Enhanced AI**. Guided voice intake needs Enhanced AI. **Multi-site keypad routing** (press 1 for Tower A, press 2 for Campus B) and **multilingual translation** are part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview; availability depends on your number, region, and approved capabilities.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
 
 ### Paid Add-On: Readiness Pro (Facility Maintenance Work Orders & NFPA Fire Watch)
@@ -168,7 +168,7 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 - [ ] Every patrol vehicle and fixed post exists as a Unit with active shift staffing.
 - [ ] One test alarm call dispatches the closest patrol unit and logs disposition notes.
 - [ ] One patrol checkpoint **Route** is completed end-to-end in the **Unit** app.
-- [ ] Guard Card certification enforcement is active on the *Security Officer* role.
+- [ ] Guard Card certification enforcement is active on the *Mobile Patrol Officer*, *Unarmed Officer*, and *Armed Officer* roles.
 - [ ] One nightly *Security Patrol Log* record is finalized and exported.
 
 Need to troubleshoot missing alerts, offline patrol sync, or GPS drift? Visit the [Troubleshooting Hub](../troubleshooting/overview).

@@ -45,6 +45,7 @@ Always create your **Unit Types** *before* adding individual Units. Each Unit Ty
    - **VIN / Plate / Four-Wheel Drive / Special Permit:** Optional vehicle metadata shown on the Unit profile and maintenance logs.
 4. **Add Unit Crew Roles (Seats):**
    - Click **Add Role** to define the seats assigned to this unit (for example, on *Engine 1*: `Officer`, `Driver/Operator`, `Firefighter 1`, `Firefighter 2`; on *Medic 2*: `Paramedic`, `EMT`; on *Van 14*: `Driver`).
+   - Mark each seat the unit cannot run without (such as `Driver` or `Paramedic`) as **required**. Only required seats make the unit show as partially staffed while they are empty; adding a role alone does not.
    - **Why Crew Roles matter:** Crews sign into their specific seat from the **Unit app** or **Units → Unit Staffing** on the web. Dispatchers, officers, and Big Board immediately see who is riding on every rig (`3 of 3 Roles`) — and on Run Cards or Deployments, Resgrid can flag when a required seat (like *Driver* or *Paramedic*) is empty.
 5. Click **Save Unit**.
 

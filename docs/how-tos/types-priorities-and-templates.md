@@ -16,7 +16,7 @@ Before dispatching your first call or job, take 10 minutes to set up your **Call
 **Call Priorities** control urgency, color badges, alert sounds, and which notification channels fire.
 
 1. Click your **Department Name** in the top-right bar → **Types** → **Call Priorities**.
-2. Review the built-in priorities (*Low*, *Medium*, *High*, *Emergency*) or click **New Call Priority** to create your own (for example, *STAT Transfer*, *Priority 1 Alarm*, *Same-Day Delivery*).
+2. Review the built-in priorities (*Low*, *Medium*, *High*, *Emergency*) or click **New Call Priority** to create your own (for example, *STAT Transfer*, *Priority 1 Alarm*, *Same-Day Delivery*). **Your own priorities replace the built-in list:** as soon as you add one, *Low*, *Medium*, *High* and *Emergency* no longer appear. Create every priority your dispatchers need (including your routine and emergency levels) before relying on the new list.
 3. Configure each priority carefully:
 
 | Field | What It Does & How It Impacts Alerts |

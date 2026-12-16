@@ -28,7 +28,7 @@ Just as important as the button text is assigning every status option its **Mean
 Whenever you create or edit a status option, Resgrid asks for its **Meaning (Base Type)**. **Never leave this set to `None`.**
 
 Resgrid's automation reads the **Meaning** — not your custom button text — to decide:
-- **Protecting Out-of-Service Units:** When a call closes, Resgrid returns dispatched units to *Available* **except** units whose current status has Meaning **Maintenance** or **Unavailable** (so a broken truck is never accidentally put back in service!).
+- **Protecting Out-of-Service Units:** When a call closes, Resgrid sets the units still working it to the department's **Unit Call Release Status** — by default each unit's *Cleared* option (else *Available*, else *In Quarters*); a department can instead pick a meaning such as *In Quarters*, or leave statuses unchanged ([Unit status on dispatch and release](../web-app/department-settings#unit-status-on-dispatch-and-release)). Units already back in service, out of service (**Maintenance**), **Unavailable** or on a break, or working another open call keep their status, so a broken truck is never accidentally put back in service.
 - **Closest-Unit Dispatch & Run Cards:** Units with Meaning **In Quarters** are measured from their Station's address; units with Meaning **Available** are measured from their live GPS coordinates; units with **Responding / On Scene / Transporting / Returning** are treated as busy.
 - **Availability & Low-Readiness Alerts:** Personnel counts and low-role notifications count people using their Status and Staffing Meanings.
 - **Big Board & Dispatch Highlighting:** Responding and On-Scene personnel sort to the top automatically based on Meaning.
@@ -88,7 +88,7 @@ Once your Custom Statuses and Staffing Levels are ready, check **Department Menu
 - **Disable Auto-Available:**
   - Leave **Off** if you want personnel who tap *Responding* to automatically return to *Available* after 1 hour (helpful for short volunteer calls when members forget to clear).
   - Turn **On** if your calls, patrols, shifts, or deliveries routinely last longer than 1 hour so members stay *On Scene* or *En Route* until cleared.
-- **Personnel Staffing Reset:** Turn **On** (for example, daily at `06:00` → Meaning *Available*) for volunteer teams so forgotten *Unavailable* statuses don't keep members muted permanently.
+- **Personnel Staffing Reset:** Turn **On** (for example, daily at `06:00` → Meaning *Available*) for volunteer teams so forgotten *Unavailable* statuses don't keep members muted permanently. If you also use [Staffing Automation](../web-app/shifts#set-staffing-from-the-schedule) to set staffing at shift start and end, the two can undo each other (a 06:00 reset to *Available* overrides the *Off Duty* that a shift ending at 05:00 just set). Choose one, or set times and staffing levels that do not conflict.
 - **Suppress Notifications For Staffing Levels:** Tick *Unavailable* or *Off Duty* if you want members on those staffing levels muted from routine calls (critical *Force Notify All* emergencies can still override this!).
 
 ![Custom Staffing Levels configuration showing Base Type Meanings for staffing options](/img/web-app/custom-statuses/staffing-meaning.png)
