@@ -64,6 +64,46 @@ Not sure which guide matches the **Organization Type** you picked at sign-up? Fi
 
 ---
 
+## Core Setup Building Blocks (Step-by-Step How-To Guides)
+
+Every organization setup guide listed above uses Resgrid's core building blocks. If you are configuring a feature for the first time, open the matching plain-English, step-by-step guide in [Core Setup How-Tos](../how-tos/overview):
+
+| Core Task | Easy Step-by-Step Guide |
+|---|---|
+| Turn off unused modules, rename labels (*Calls → Jobs*, *Units → Patrols*), upload logo | [Customizing Terminology & Modules](../how-tos/terminology-and-modules) |
+| Understand **Station vs. Organizational Groups**, create stations, assign Group Admins, draw geofences | [Creating Groups & Stations](../how-tos/groups-and-stations) |
+| Create capability roles (*Driver*, *Paramedic*, *Supervisor*), set icon order, assign roles to users | [Creating & Assigning Roles](../how-tos/roles-and-assignments) |
+| Invite users by email, create accounts directly, bulk-import CSVs, and verify contacts for alerts | [Adding & Inviting Users](../how-tos/adding-and-inviting-users) |
+| Create unit types, add apparatus/vehicles/posts, set crew seats, connect tablets or GPS trackers | [Adding Units & Crew Roles](../how-tos/units-and-crew-roles) |
+| Customize status & staffing buttons and assign **Meanings (Base Types)** so automation works | [Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings) |
+| Configure alert tones by priority, classify call types, and create one-click Call Templates | [Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates) |
+| Lock down permissions, isolate client/station visibility, require 2FA, and review Audit Logs | [Security, Permissions & Access](../how-tos/security-and-permissions) |
+| Connect CAD email/SMS Call Import, configure dispatch settings, add readiness alerts, run Comm Tests | [Dispatch, Call Import & Alerts](../how-tos/first-dispatch-and-notifications) |
+| Create Assigned vs. Signup shifts, platoon rotations, automated staffing, and Dispatcher Desk rosters | [Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules) |
+
+---
+
+## Resgrid Paid Add-Ons at a Glance
+
+Core Resgrid includes dispatch, maps, personnel, units, custom statuses, shifts, Dispatcher Desk, free checklists, inventory, free training & Academy, certifications, Deployment Finance, and Records (RMS) out of the box. Each organization guide also explains which **optional Paid Add-Ons** bring extra value to that specific operation:
+
+| Paid Add-On / Plan Tier | What Value It Adds | Organizations That Benefit Most | Full Detailed Guide |
+|---|---|---|---|
+| **Readiness Pro** | Automated maintenance **Work Orders** triggered by failed checklists or odometer/engine-hour meters, **Equipment Service** schedules, and NFPA **Fire Protection** impairments & hot-work watches. | Career/Volunteer Fire, 911 & Private EMS, Fleet/Delivery, Industrial ERT, Security, Lifeguard, Contractors | [Work Orders](../web-app/work-orders) · [Equipment Service](../web-app/equipment-service) · [Fire Protection](../web-app/fire-protection) |
+| **Business Ops** | Client **Rate Schedules**, **Contracts & Compliance** vaults, **Bids & Deployment Wizard**, **Invoicing** with PDF packets & **Stripe Online Payments**, **Cal OES MARS**, and **Labor & Field Costing** margin analysis. | Contract Services, Private EMS & IFT, Security & Facilities, Delivery/Field Service, Fire/EMS Standby & Cost Recovery | [Business Ops Overview](../web-app/business-ops/overview) |
+| **Workforce Pro** | **Tasks**, **Supervisor Review** (signed approvals on checks), **Shift Logs** (signed shift handovers), **Hiring Assistant** (overtime callbacks), **Shift & Vacation Bids**, **Labor Analytics**, and **Wellness & Exposures** (OSHA/carcinogen/bloodborne logs). | Career Fire, 911 & Private EMS, Industrial ERT, Security, Fleet, Lifeguard, Dispatch Centers | [Workforce Pro Overview](../web-app/workforce-pro/index.md) |
+| **LMS Add-On** | Multi-lesson course builder with hosted video & quizzes, **ISO FSRS** & **NREMT NCCP** reports, verifiable QR certificates, class sessions, **Skill Sheets & Task Books**, SCORM/cmi5/LTI, and **External Learners** portals. | Career/Volunteer Fire, EMS, Industrial ERT, SAR, IMT, Lifeguard, Security, Fleet, CERT | [LMS Add-On Overview](../web-app/trainings/lms/index.md) |
+| **Incident Back Office** | Extended NIMS/ICS multi-period desks (**Command, Planning, Logistics, Finance/Admin**), ICS 211 Check-In, lodging/feeding, resource requests, procurement, FEMA cost tracking, **Coordination Boards**, and Demobilization. | Emergency Management / EOC, IMTs, Career Fire (Major Incidents), SAR, Dispatch Centers, Industrial Turnarounds | [Incident Back Office Overview](../web-app/incident-back-office/overview) |
+| **Push-to-Talk (PTT)** | Encrypted real-time WebRTC voice channels built directly into Responder, Unit, Dispatch, and IC apps (with Bluetooth PTT buttons and **Resgrid Relay** VHF/UHF/LTE radio bridging). | Volunteer/Career Fire, Private EMS, Security, Fleet, SAR, IMT, Industrial ERT, CERT, Lifeguard, Contractors | [Voice & Audio](../web-app/voice-audio) · [Resgrid Relay](../apps/relay/index.md) |
+| **Private Inbound Dispatch Number** | Your department's own dedicated inbound phone/SMS number that turns public or client texts into tracked **Dispatcher Desk** conversations and pending calls. Guided voice intake needs **Enhanced AI**. Multi-site keypad routing and multilingual intake depend on [hosted preview availability](../web-app/intake-channels/multilingual-dispatch-intake). | Multi-Agency Dispatch, Private EMS, Security, Emergency Management, Fleet/Field Service, Volunteer Fire | [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) |
+| **Enhanced AI** | Plain-language **Assistant**, **AI Call Import Enrichment**, **AI Intake Spam Screening & Overflow Triage**, multilingual voice/text intake, and **Protocol Knowledge Answers / Flashcards**. | Dispatch Centers, Fire & EMS, Emergency Management, Security, Private EMS, Fleet | [Chat & Assistant](../web-app/chat) · [Multilingual Intake](../web-app/intake-channels/multilingual-dispatch-intake) · [Knowledge Answers](../web-app/protocols/knowledge-answers) |
+| **Advanced Data Protection (ADP)** | Department-key encryption of a [defined set of fields](../web-app/data-protection#what-is-protected--and-what-is-not) (call details and notes, contacts, member data, Records narratives and restricted fields, wellness and health records) with step-up verification and audited reads of protected values. Supports, but does not replace, a PHI/HIPAA compliance program. | 911 EMS, Private EMS & IFT, Career Fire, Industrial ERT, Emergency Management, SAR, Dispatch Centers | [Advanced Data Protection](../web-app/data-protection) |
+| **Enterprise Plan (SSO & SCIM)** | Corporate SAML/OIDC Single Sign-On and automated user/group lifecycle provisioning from Microsoft Entra ID, Okta, or Google Workspace. | Municipal/County Fire & EMS, Emergency Management, Industrial Plants, Multi-Site Security & Fleet | [Enterprise SSO & SCIM](../enterprise/sso-overview) |
+
+*(Manage plans and optional add-ons anytime under **Department Menu → Subscription & Billing** — see [Subscription & Billing](../web-app/subscription-billing).)*
+
+---
+
 ## The Setup Order That Prevents Rework
 
 Every guide follows this sequence because later screens depend on earlier ones:

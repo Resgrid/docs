@@ -1,5 +1,6 @@
 ---
-sidebar_position: 1
+sidebar_position: 15
+title: Suite Navigation
 ---
 
 # Suite Navigation
