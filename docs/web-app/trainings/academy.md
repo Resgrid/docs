@@ -79,11 +79,11 @@ Resgrid updates lessons with each release:
 
 The Academy also drives Resgrid's in-product guidance. These are free and need no add-on.
 
-- **Guided tours**: a short list of first-run tasks per role, each with a link to the page and an Academy lesson (**Watch lesson**). Tours exist for members (*Get started*: complete your profile, install the app, set your status, see your training), dispatchers (*Get ready to dispatch*), administrators (*Set up your department*) and training officers (*Run training*: create a training, assign Academy lessons, track certifications, review your protocols).
+- **Guided tours**: a short list of first-run tasks per role, each with a link to the page and an Academy lesson (**Watch lesson**). Tours exist for members (*Get started*: complete your profile, install the app, set your status, see your training), dispatchers (*Get ready to dispatch*) and training officers (*Run training*: create a training, assign Academy lessons, track certifications, review your protocols). Department administrators have no tour: the [Setup Wizard](/web-app/help-setup) is their one setup walkthrough, and it links the Academy lessons beside the features they teach.
 - **What's new**: a short lesson for each release, offered on the dashboard for 60 days after the release.
 - **Search help**: a keyword search over the Academy lessons your department can see and the product reference.
 
-Your role's tour and the newest What's new appear as a card on the home dashboard. Tick a task (**Mark done**) as you finish it, or select **Hide this tour** / **Hide**; Resgrid remembers your choice. **All tours** lists every tour; **Show this tour again** brings a hidden one back. The **Help** menu has **Search help**, **Guided tours** and **What's new**. With the Enhanced AI add-on, the help search also answers *How do I…?* questions using only the Academy lessons, with links to the lessons it used. See [Setup Wizard, Setup Report and Admin Assist](/web-app/help-setup).
+Your role's tour and the newest What's new appear as a card on the home dashboard; administrators see the Setup Wizard prompt there instead of a tour. Tick a task (**Mark done**) as you finish it, or select **Hide this tour** / **Hide**; Resgrid remembers your choice. **All tours** lists every tour; **Show this tour again** brings a hidden one back. The **Help** menu has **Search help**, **Guided tours** and **What's new**. With the Enhanced AI add-on, the help search also answers *How do I…?* questions using only the Academy lessons, with links to the lessons it used. See [Setup Wizard, Setup Report and Admin Assist](/web-app/help-setup).
 
 ![The guided tour and What's new card on the dashboard](/img/web-app/academy/academy-guidance-card.png)
 

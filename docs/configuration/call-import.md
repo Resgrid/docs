@@ -56,7 +56,7 @@ Each type reads a specific email layout. Choose the one that matches what your d
 | **Generic Page** | A subject containing `page`. | Name from the subject, nature from the subject and body. | None |
 | **Connect** | The body's first two lines. | Name from the subject, nature from the first lines. | None |
 | **Four Part Pipe** | A body of `\|`-separated parts, with `[LONGLAT:..]` coordinates in the third. | Name, coordinates, nature. | None |
-| **Active911** | A subject containing `active` and a plain-text body of `KEY: value` lines (`CALL`, `ADDR1`, `ID`, `MAP`, `NARR` …; any case). | Name, address, incident number, coordinates, nature. | `ID` line (built-in updates) |
+| **Active911** | A body of `KEY: value` lines (`CALL`, `ADDR1`, `ID`, `MAP`, `NARR` …; any case) with a `CALL:` line, under any subject; or any email whose subject contains `active`. Plain-text or HTML. A subject that says the call is closed, cancelled or cleared never creates a call. | Name, address, incident number, coordinates, nature. | `ID` line (built-in updates) |
 | **R&R** | A plain-text body with `Address:`, `Call Type:` and `Incident Numbers:` lines. | Name, address, type, priority (matched by name), incident number. | Incident number (built-in updates) |
 | **OttawaCounty** | A subject containing `active` and a plain-text body with `CFS#`, `Address`, `CallType` and `Details` lines. | CFS number, address, type (when it matches one of your call types), nature. | CFS number |
 | **OttawaKingstonToronto** | A plain-text, one-line-space-separated page with an `ALPHA 512` marker. | Incident number, name, nature. | Incident number (built-in updates) |
