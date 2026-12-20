@@ -1,5 +1,6 @@
 ---
-sidebar_position: 4
+sidebar_position: 14
+title: Calendar Sync & iCal Export
 ---
 
 # Calendar Sync & iCal Export

@@ -83,3 +83,7 @@ A group cannot be deleted while it has active members, child groups, units or sh
 | Data endpoints | `GetAllGroups`, `GetMembersForGroup?groupId=`, `GetGroupsForCallGrid`, `SaveGeofence` |
 | Model | `DepartmentGroup` (`Type` 1 = Station, 2 = Organisational), `DepartmentGroupMember`, `Address`, `Geofence` (polygon + colour) |
 | Events | `GroupAddedEvent`, `GroupUpdatedEvent`, `UserAssignedToGroupEvent` |
+
+:::tip Troubleshooting Group Visibility
+If members cannot see units, personnel, or calls outside their station, check group visibility permissions in [Troubleshooting Sign-In, Access & Permissions](../troubleshooting/sign-in-access-and-permissions).
+:::

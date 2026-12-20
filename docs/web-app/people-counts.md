@@ -16,6 +16,8 @@ Uses include beach and pool attendance for lifeguard agencies, crowding at conce
 
 **Department menu → People Counts.** The menu item appears for department admins always (so they can set it up) and for every member once the department has an active area.
 
+![People Counts live occupancy page showing area counts, capacities, and head-count entry](/img/web-app/people-counts/index.png)
+
 ## The live page
 
 The page lists active areas grouped by their [station or venue](groups-stations.md), refreshing every minute. Each area shows:

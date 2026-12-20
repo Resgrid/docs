@@ -1,124 +1,214 @@
 ---
-sidebar_position: 3
-title: EMS Agency
+sidebar_position: 5
+title: 911 EMS Agency
 ---
 
-# Setting Up an EMS Agency
+# Empty-to-Live Guide: 911 EMS Agency
 
-For ambulance services, fire-based EMS divisions, inter-facility transport companies and community-paramedicine programs. The emphasis is on **units and crews**, **controlled substances**, **expiring supplies** and **protecting patient information**.
+This step-by-step guide takes an empty Resgrid department and builds a complete operational configuration for a **municipal 911 EMS agency, county third-service ambulance district, community paramedicine program, or fire-based EMS division** — focusing on high-tempo closest-unit dispatch, hospital diversion & specialty capability routing, narcotics/medication compliance, clinical QA, crew accountability, and patient-data protection.
 
-:::caution Patient data
-Resgrid is not an ePCR. Keep patient care records in your ePCR system; use Resgrid calls, records and chat for dispatch, response, logistics and QA. Enrol in [Advanced Data Protection](../web-app/data-protection) if call notes or records will contain patient identifiers, and treat that as one control inside your own HIPAA program.
+Every relevant core module and optional **Paid Add-On** has its own section explaining **why it matters for a 911 EMS agency**, **how to configure it**, and where to read the full setup and usage guide.
+
+*(Operating a private interfacility transport, dialysis, or wheelchair company? Use [Private EMS & Interfacility Transport](private-ems-transport) instead.)*
+
+:::caution Patient Care Records (ePCR) & HIPAA
+Resgrid is a CAD, resource status, logistics, and operational compliance platform — **not** an ePCR. Keep patient clinical charts in your ePCR system. If dispatch notes, contacts, or operational records will include patient identifiers, enroll in [Advanced Data Protection](../web-app/data-protection) as part of your HIPAA compliance program.
 :::
 
-## 1 — Department settings
+---
 
-| Setting | Value |
-|---|---|
-| 24-hour time | On. |
-| Staffing reset | Off (crews are on shift, not on call). |
-| Require password reset via email | On. |
-| Modules | Shifts, Checklists, Inventory, Records on; Maintenance with Readiness Pro. |
-| Dispatch settings | Default statuses dispatched → *Responding*, released → *Available* (units already back in service or out of service keep their status); rest period 10 min; unit status timers 2 min (dispatched without en route) and 20 min (at hospital). Turn on **Close call when last unit clears** if crews report every status through to available, so a call closes when its last ambulance clears ([details](../web-app/dispatch-calls#closing-a-call-automatically)). |
+## How Resgrid Maps to a 911 EMS Agency
 
-## 2 — Types
+| Your EMS Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Station / Posting Hub** | **Station Group** (`Groups`) | Stores base/post street address and response geofence for closest-unit selection and System Status Management (SSM) coverage. |
+| **Medic / Ambulance / Supervisor** | **Unit** (`Units`) | Tracks ALS/BLS ambulances, quick-response vehicles, and shift supervisors with required crew seats and live GPS/AVL. |
+| **911 Dispatch / MPDS Determinant** | **Call** + **Call Priorities** (`Calls`, `Types`) | Routes Echo/Delta/Charlie/Bravo/Alpha dispatches with priority-specific alert tones and Critical Alerts. |
+| **Receiving Hospital / Trauma Center** | **Destination POI** (`Mapping → Destinations`) | Tracks *Trauma Center*, *Cath Lab*, *Stroke Center*, *Burn Center*, and live *Open / Limited / Diversion* status. |
+| **Shift Rig Check & Narcotics Count** | **Checklists** + **Inventory** | Enforces start-of-shift vehicle checks, two-person witnessed controlled-substance counts, and expiring medication alerts. |
+| **Cab MDC / Dispatch Console** | **Unit App** + **Dispatch App** | Gives crews one-tap transport statuses with automatic hospital suggestions, and gives dispatchers live chute/wall-time alerts. |
 
-| Type | Values |
-|---|---|
-| **Unit types** | ALS ambulance, BLS ambulance, Supervisor, Wheelchair van, Bariatric, Community paramedic. |
-| **Call types** | By nature: Cardiac, Respiratory, Trauma, Stroke, OB, Behavioral, Overdose, Fall, Sick person, Interfacility transfer, Standby / event, Mutual aid. |
-| **Call priorities** | If you use MPDS: Echo, Delta, Charlie, Bravo, Alpha, Omega (Echo/Delta = Emergency sound). Otherwise Emergency, Urgent, Routine, Scheduled. |
-| **Certification types** | EMR, EMT, AEMT, Paramedic, CPR/BLS, ACLS, PALS, PHTLS, Driver (EVOC). |
-| **Note categories** | Hospital diversion, Protocol updates, Drug shortages. |
+---
 
-## 3 — Groups, roles, statuses
+## Step 1 — Core Department Foundation & Dispatch Automation
 
-- **Stations**: one per base/post with address and geofence (used for closest-unit selection).
-- **Roles**: EMT, AEMT, Paramedic, Supervisor, Dispatcher, Driver.
-- **Custom statuses** (EMS template): units — Available · Responding · On scene · Transporting · At hospital · Returning · Out of service · Posting; personnel — On duty · Off duty · Responding · On scene. Add an *At station* unit status with base type **In Quarters** so closest-unit selection measures those units from their base, and keep a status for units available on the road (base type **Available**, not Returning). Give *Out of service* the base type **Unavailable** or **Maintenance** so closing a call never puts it back in service, and give the transport statuses **Transporting** and **At Hospital** ([base types and call automation](../configuration/custom-statuses#base-types-and-call-automation)).
+### 1.1 Configure Department Settings
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)).
 
-## 4 — Units and crews
+![Department Settings showing Time Zone, 24-Hour Time, Disable Auto-Available, and Staffing/Status Reset controls](/img/web-app/department/settings.png)
 
-Create each ambulance with roles **Driver/EMT** and **Attendant/Paramedic** (both required). Use **Unit staffing** at the start of every shift (or from the Unit app) so the crew is known — checklists, chat DMs to the unit and accountability rely on it. Add [hardware GPS tracking](../web-app/unit-tracking) bindings if the ambulances have trackers.
+| Setting | Recommended Value | What It Does & How It Impacts Your Agency |
+|---|---|---|
+| **Organization Type** | *EMS* (or *Community Paramedicine and Mobile Integrated Health*) | Sets EMS-tailored suggestions in Admin Assist and workflow templates. |
+| **Time Zone & 24-Hour Time** | Local zone + **24-Hour On** | Aligns ePCR times, dispatch timestamps, and QA reviews with military time. |
+| **Disable Auto-Available** | **On** | Prevents long rural transports or hospital wall-times from flipping a busy crew back to *Available* after 1 hour. |
+| **Personnel Staffing Reset** | **Off** | Shift schedules govern crew staffing so 12-hour/24-hour night shifts are never overwritten. |
+| **Require Password Resets by Email** | **On** | Ensures administrators never view or type member passwords (HIPAA audit best practice). |
+| **Default Map Center** | Center of primary service area | Centers Dispatch, Unit MDCs, Responder, and Big Board maps automatically. |
 
-## 5 — Dispatch
+### 1.2 Configure Call & Dispatch Automation
+Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & Alerts](../how-tos/first-dispatch-and-notifications)**):
 
-- Calls from your CAD by email import; or dispatchers use the **Dispatch app**.
-- **Run cards**: *ALS emergency* (Echo/Delta): ALS ambulance ×1 + Paramedic role ×1; *BLS*: BLS ambulance ×1; *MCI* alarm level 2 adds ALS ×2 + Supervisor ×1. Closest-unit mode, *Order by driving ETA* on, minimum staffing *Fully staffed*, auto-dispatch on with a 10-minute rest period. Set *In-quarters turnout* and *Mobile turnout* (for example 120 s and 30 s) so a crew already on the road can outrank a nearer crew that still has to leave the station.
-- **Adding resources** to a call already out (the Dispatch app's *Dispatch additional resources*, or **Update** on the website) shows what the run card still needs after the units already on the call. A unit's status in the Dispatch app starts on the call the unit is working, so dispatchers don't pick the incident for each status.
-- **Destinations**: create hospital and ED POIs under Mapping so crews pick a destination on the call.
-- **Protocols**: pre-arrival instruction protocols by chief complaint if you dispatch in-house.
+| Setting | Recommended Value | Operational Impact |
+|---|---|---|
+| **Use Shift for Group Dispatch** | **On** | Pages only the on-shift crew at a station rather than waking off-duty medics. |
+| **Default Call Statuses** | Dispatched → *Responding*; Released → *Available* | Automatically puts cleared units back in service while leaving *Out of Service* units untouched. |
+| **Close Call When Last Unit Clears** | **On** | Automatically closes a 911 call once the last ambulance working it reports a back-in-service status (*Available*, *In Quarters*) **or an out-of-service status** (*Unavailable*, *Maintenance*); never while an incident command is active ([conditions](../web-app/dispatch-calls#closing-a-call-automatically)). Leave **Off** if taking the last ambulance out of service should keep the call open. |
+| **Unit Status Timers** | *Responding* warn 2 min / alert 4 min; *At Hospital* warn 20 min / alert 30 min | Flags overdue chute times and hospital turnaround delays in amber/red on **Dispatch** and **Big Board**. |
+| **Rest Period** | `10` minutes | Prevents closest-unit auto-dispatch from hitting an ambulance the second it clears before crew finishes decon/restock. |
+| **Transport Destination Checks** | **On** | Prompts crews for a brief reason if they divert to a different hospital than assigned. |
 
-### Dispatcher desk
+### 1.3 Modules & Role-Based Security
+Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)** and **[Configuring Security, Permissions & Access](../how-tos/security-and-permissions)**:
+- Keep Dispatch, Personnel, Units, Mapping, Shifts, Checklists, Inventory, Protocols, Trainings, Records, and Reports **On**.
+- Set **Create/Close Calls** to *Admins, Dispatchers & Supervisors*; **Delete Calls** to *Department Admins only*; **View Personal Info** to *Admins & Supervisors*; **Dispatch App Login** to *Dispatcher & Supervisor roles*; require **2FA** under **Security Policy**.
 
-If you dispatch in-house, turn on the free [dispatcher desk](../web-app/dispatcher-desk): interfacility transfers (recurring and scheduled calls) come up for review before they go out, transfer requests from an [email intake channel](../web-app/intake-channels/overview) arrive as pending calls, and each is offered to a dispatcher on duty in the Dispatch app. Put your dispatchers on dispatch-only shifts with a desk supervisor and **Minimum on desk** 2, and let **Plan breaks** stagger their lunches. See [Career fire / EMS walkthrough](dispatcher-desk-scenarios#career-fire-ems).
+---
 
-## 6 — Shifts
+## Step 2 — Stations, Roles, Types, Transport Statuses & Fleet
 
-Assigned 12-hour or 24-hour shifts per station; supervisors approve trades. Turn on *Use shift for group dispatch* so a station page goes to the on-duty crew only. Create matching **workshifts** so checklists can run *each shift*.
+### 2.1 Build Stations, Divisions & Clinical Capability Roles
+Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
+1. Create **Organizational Groups** for operational districts (*North District*, *South District*, *Community Paramedicine*).
+2. Create **Station Groups** for every ambulance station and dynamic SSM posting hub with physical street addresses and response geofences.
+3. Create clinical **Roles** (*Medical Director*, *Field Supervisor*, *Paramedic*, *AEMT*, *EMT-Basic*, *FTO*, *Community Paramedic*, *Dispatcher*), set icon display order, and upload role map icons so Supervisors and Paramedics stand out immediately.
 
-## 7 — Checklists
+### 2.2 Configure EMS Types, MPDS Priorities & Templates
+Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**:
+- **Unit Types:** *ALS Ambulance*, *BLS Ambulance*, *Quick Response / Fly Car*, *Field Supervisor*, *Bariatric*, *Community Paramedic* (set **Unit Class** on each).
+- **Call Types:** *Cardiac Arrest*, *Chest Pain / STEMI*, *Stroke*, *Respiratory*, *Trauma*, *Overdose*, *OB / Childbirth*, *Behavioral*, *Assault*, *Fall / Lift Assist*, *MVC*, *Standby / Event*, *Mutual Aid*.
+- **Call Priorities:** Configure MPDS tiers (*Echo*, *Delta*, *Charlie*, *Bravo*, *Alpha*, *Omega*) or *Emergency / Urgent / Priority / Routine*, assigning loud Critical Alert tones to Echo/Delta.
+- **Call Note Templates:** Add 1-click clinical milestone notes (*Patient contact*, *12-lead ECG acquired*, *STEMI alert called*, *ROSC achieved*, *Transfer of care complete*).
 
-| Checklist | Target | Schedule | Notes |
+### 2.3 Configure Transport Custom Statuses with Base Types
+Follow **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**. Load the **EMS** template and verify every option's **Meaning (Base Type)** and **Next Statuses** flow:
+
+| Button Label | Meaning (Base Type) | Destination | System Impact |
 |---|---|---|---|
-| Ambulance start-of-shift | Unit | Each shift | Critical: drug box seals, O2 level, stretcher lock, monitor self-test. |
-| Controlled substance count | Unit | Each shift | **Witness required**, photo on failure, *Create work order on failure* off. |
-| Monitor / defib daily | Serialized equipment | Daily | Pads and battery expiry. |
-| Station restock weekly | Group | Weekly | |
+| **In Quarters** | **In Quarters** | None | Available at base; closest-unit ETA adds in-quarters turnout seconds. |
+| **Available** | **Available** | None | Available on the road / posting; closest-unit ETA uses live GPS + mobile turnout seconds. |
+| **Responding** | **Responding** | Calls | Marks active response; stops chute-time alert timer. |
+| **On Scene** | **On Scene** | Calls | Stamps arrival time; Next Statuses offer *Transporting* and *Available*. |
+| **Transporting** | **Transporting** | **POIs** | Opens ranked hospital list with capabilities (*Cath Lab*, *Stroke Center*) and Diversion warnings! |
+| **At Hospital** | **At Hospital** | **POIs** | Starts hospital wall-time timer on Dispatch & Big Board. |
+| **Returning** | **Returning** | None | Keeps unit busy while returning/restocking (excluded from closest-unit dispatch). |
+| **Out of Service** | **Maintenance** | Note **Required** | Never overwritten to Available when calls close. |
 
-## 8 — Inventory
+### 2.4 Add Ambulances, Crew Seats, Trackers & Roll Out All Five Apps
+Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles)** and **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)**:
+- Create every ambulance with two required roles (**Driver/EMT** and **Attendant/Paramedic**); bind hardware AVL trackers under **Units → Tracking** ([Hardware GPS Tracking](../web-app/unit-tracking)) if installed.
+- Invite staff, verify email & phone contacts, and roll out:
+  - **Every Ambulance Cab → [Unit App](../apps/unit):** Bound to that ambulance (**Shared Device** + **Keep Alive**). Crews assign shift seats, tap through transport statuses with hospital suggestions, and submit narcotics/rig checks.
+  - **Dispatch Center → [Dispatch App](../apps/dispatch):** Multi-panel dispatch console with Closest-Unit Run Cards, hospital availability controls, Unit Status Timers, and Dispatcher Desk.
+  - **Every Clinician → [Responder App](../apps/responder):** Shift schedules, shift trades, open-shift signups, critical alerts, protocols, and training courses.
+  - **Field Supervisor / MCI Command → [Incident Command (IC)](../apps/ic):** Triage/Treatment/Transport divisions, PAR timers, and live hospital diversion updates directly from POI details.
+  - **Operations Wall → [Big Board](../apps/big-board):** Live unit posting map and Unit Alerts widget highlighting chute-time and wall-time warnings.
 
-- Items with **lot tracking + expiration**: medications, IV fluids, airway supplies; set minimum and reorder point; run the **expiration** alert weekly.
-- **Controlled substances**: flag the items; every movement needs a witness; print the controlled-substance log monthly.
-- Serialized assets: monitors, ventilators, stretchers, radios, tablets.
-- Kits: jump bags per unit; issue to the unit at shift start.
-- Purchasing: suppliers from Contacts; receive against purchase orders.
+![Resgrid Unit app map screen showing live district map, ambulance status sidebar, active call, and Check-In timer](/img/apps/unit/map.png)
 
-## 9 — Records and QA
+---
 
-- Activate Records with the *Review required* preset; use **Run** records for response documentation that does not belong in the ePCR, **Unit activity** per unit per call.
-- **Quality review**: a rubric *Run report QA* (times complete, narrative matches interventions, protocol cited) sampling 10 per month.
-- Restrict narrative and participant fields; enrol in ADP; set the disclosure statutory clock to your state's value.
-- Analytics: response performance by call type; turnout target 60 s, travel target per your contract.
+## Step 3 — Core Operational Features for 911 EMS (Included Free)
 
-## 10 — Communication
+### 3.1 Receiving Hospitals, Specialty Capabilities & Diversion Routing
+**Why it matters for 911 EMS:** Routing a STEMI, acute stroke, or Level-1 trauma patient to the wrong ER costs golden-hour survival minutes. Centralizing hospital capabilities and live diversion alerts ensures dispatchers and medics share one real-time truth.
 
-- Messages with responses for shift coverage.
-- Notifications: *ALS unit available < 1* → supervisor; inventory alerts → logistics.
-- Workflows: *Call created* → API call to billing/ePCR; *Checklist failed (narcotics)* → email medical director; *Record finalized* → export template to the medical director weekly.
-- Chat: incident channels for handoffs; images off in general channels unless ADP is on.
+**How to configure it:**
+1. Under **Mapping → Manage POIs → Capabilities**, add *Trauma Center*, *Cath Lab*, *Stroke Center*, *Burn Center*, *Pediatric ED*, and *Helipad*.
+2. Create a **Hospitals** POI type with **Is Destination** enabled and map every regional receiving facility with its capabilities.
+3. Under **Destination Rules**, map *Chest Pain / STEMI* → requires **Cath Lab**; *Stroke* → requires **Stroke Center**; *Trauma* → requires **Trauma Center** (**Suggest destinations** or **Suggest and fill in**).
 
-## 11 — Business Ops
+![Resgrid Dispatch Destinations screen showing hospital availability badges, Cath Lab diversion warning, and capability filters](/img/apps/dispatch/destinations.png)
 
-- **Certifications** (free): NREMT EMT/AEMT/Paramedic **and** state licences as separate types (both mandatory on the *Paramedic* role), BLS/ACLS/PALS, annual MVR review; units: state ambulance permit, DOT inspection, registration, insurance. **Enforce** with a 0-day grace on licences — an expired licence must not run calls.
-- **Invoicing** (Business Ops): rate card *BLS transport*, *ALS transport* (flat per call), *Loaded mileage*, *Standby — event* (hourly unit); billing profiles per facility and event organizer (net 30, PO number noted, tax exempt where applicable); online payments through the company Stripe account; workflow *Invoice Overdue* → billing manager.
-- **Deployment Finance / bids** (Business Ops): event medical standby as a bid (ALS unit crew line × hours × days) → wizard → deployment; crews file time in the Responder app; generate the invoice after the event.
-- **Labor & Costing: pay data** (Business Ops + ADP): employer, establishments and job assignments for California agencies with 100+ employees; run the CRD report each spring.
+*Full setup & usage guide:* [Destinations](../web-app/destinations)
 
-See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+### 3.2 Closest-Unit Run Cards, CAD Import, Check-In Timers & Dispatcher Desk
+**Why it matters for 911 EMS:** High-volume 911 systems live on seconds saved. Driving-ETA run cards pick the fastest-arriving staffed unit (accounting for highway access and posting zones), while scene-safety check-in timers protect medics on behavioral/assault calls.
 
-## 12 — Workforce Pro
+**How to configure it:**
+1. **Closest-Unit Run Cards (`Calls → Run Cards`):** Enable **Order by Driving ETA**, **Minimum Staffing: Fully Staffed**, **In-Quarters Turnout: 120s**, and **Mobile Turnout: 30s** (*ALS Emergency* = 1 ALS Ambulance; *MCI Level 2* = +2 ALS + 1 Field Supervisor).
+2. **Scene-Safety Check-In Timers (`Department Menu → Call Settings → Check-In Timers`):** Auto-enable a **10-minute welfare check-in timer** on *Behavioral*, *Overdose*, and *Assault* calls so dispatch checks on crews automatically.
+3. **CAD Import & Relay:** Connect county 911 CAD emails via [Call Import](../web-app/call-import) or bridge radio/tone-out/SMTP with [Resgrid Relay](../apps/relay/use-cases.md#ems-agencies).
+4. **Dispatcher Desk (Free):** If dispatching in-house, run [Dispatcher Desk](../web-app/dispatcher-desk) on 24/7 dispatch-only shifts with minimum coverage and staggered breaks ([Career Fire / EMS Walkthrough](dispatcher-desk-scenarios#career-fire-ems)).
 
-- **Seats**: every field clinician whose needlestick and infectious-disease exposures you track, plus supervisors who assign tasks and review rig checks.
-- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): *Follow-up* tasks from calls (return borrowed equipment to a receiving hospital), a monthly recurring *Restock the supervisor vehicle* for the supervisor role, and *Corrective action* tasks opened by failed items on the ambulance start-of-shift check, with a photo required.
-- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): *Every run* of the controlled-substance and ambulance start-of-shift checks reviewed by the field supervisor role; clean runs acknowledged together from **My reviews**.
-- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): a log per station per shift with entries for unit swaps and out-of-service time, and a signed handover between crews.
-- **Wellness** ([Wellness & Exposures](../web-app/workforce-pro/wellness.md)): exposure cases with the designated officer workflow and post-exposure follow-up.
+![Resgrid Dispatch Console displaying live Active Calls, Units, District Map, Activity Log, and Personnel](/img/apps/dispatch/console.png)
 
-See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+*Full setup & usage guide:* [Run Cards](../web-app/run-cards) · [Check-In Timers](../web-app/call-checkin-timers) · [Dispatcher Desk](../web-app/dispatcher-desk)
 
-## Using Resgrid Relay
+### 3.3 12h/24h Shifts, Peak-Demand Coverage & Callbacks
+**Why it matters for 911 EMS:** Aligning ambulance staffing with daytime call peaks while managing 12h/24h rotations, sick calls, and trades prevents uncovered zones and late shift reliefs.
 
-With Relay, assignments the regional CAD emails to a group address per station or post (on your own domain) become calls for that crew, every Resgrid PTT transmission can be **recorded** for QA, and **dispatch tone-out** reads new calls aloud on the crews' PTT channel so they hear them on the Unit tablet. See [Relay for EMS agencies](../apps/relay/use-cases.md#ems-agencies).
+**How to configure it:** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
+- Build 12-hour or 24-hour **Assigned Shifts** plus **Peak-Demand Swing Shifts** (e.g., `10:00–22:00`), turn on **Staffing automation**, and configure [Callbacks & Emergency Recall](callbacks-and-emergency-recall) for sudden sick calls or MCI surge recall.
 
-## First-week checklist
+*Full setup & usage guide:* [Shifts](../web-app/shifts) · [Rotation Guides](../web-app/shifts-rotation-guides) · [Time Off](../web-app/time-off)
 
-- [ ] Every ambulance created with two required roles and a Unit tablet
-- [ ] Crews set unit staffing at shift start
-- [ ] Hospital destination POIs created
-- [ ] Every unit status has a base type (out of service → Unavailable or Maintenance; available → Available or In Quarters)
-- [ ] Narcotics checklist with witness runs each shift
-- [ ] Medication lots with expiry entered; expiration alert reviewed
-- [ ] ADP decision made and, if enrolled, verification prompt tested on the Dispatch console
-- [ ] Paramedic and EMT licence types enforced on the roles
-- [ ] Rate card and one billing profile created; a test invoice sent to yourself
+### 3.4 Controlled-Substance Witness Checks, Expiring Meds, Protocols & Licenses
+**Why it matters for 911 EMS:** DEA compliance, state ambulance inspections, and medical director oversight depend on airtight narcotics chain-of-custody, zero expired drugs on rigs, up-to-date field protocols, and zero lapsed paramedic licenses.
+
+**How to configure it:**
+1. **Checklists (`Left Menu → Checklists`):** Schedule *Ambulance Start-of-Shift* (O2, cardiac monitor self-test, stretcher lock, suction) and *Controlled Substance Count* (**Witness Required**, photo on seal mismatch).
+2. **Inventory (`Left Menu → Inventory`):** Track medications/IVs with **Lot Numbers + Expiration Dates** and weekly expiry alerts; flag narcotics as **Controlled Substances** (enforcing two-person witness logs); track cardiac monitors, ventilators, and powered stretchers as **Serialized Assets**.
+3. **Clinical Protocols (`Left Menu → Protocols`):** Publish standing orders (*STEMI*, *Stroke*, *Pediatric Resuscitation*, *Opioid Overdose*) linked by Call Type so medics open them offline in Responder and Unit.
+4. **License Enforcement (Free — `Business Ops → Certifications`):** Require *State Paramedic License*, *NREMT*, *BLS*, *ACLS*, and *PALS* on the *Paramedic* role and *Ambulance State Permit* on units with **Enforce (0-day grace)**.
+
+*Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Protocols](../web-app/protocols/) · [Certifications](../web-app/business-ops/certifications)
+
+### 3.5 Operational QA, Records & Response-Time Analytics
+**Why it matters for 911 EMS:** Medical directors and county contract monitors demand 90th-percentile response-time compliance (turnout, travel, total response) and documented clinical QA reviews.
+
+**How to configure it:**
+1. Activate **Records** (`Left Menu → Records`) with the **Review Required** preset for operational incident & supervisor reports.
+2. Build a monthly *Run Report QA* scoring rubric under [Quality Review](../web-app/records/quality-review).
+3. Configure 90th-percentile chute and travel benchmarks under [Records Analytics](../web-app/records/analytics) and manage subpoena/FOIA compliance with [Legal Holds & Disclosures](../web-app/records/legal-holds-and-disclosures).
+
+*Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [Quality Review](../web-app/records/quality-review) · [Analytics](../web-app/records/analytics)
+
+---
+
+## Step 4 — Optional Paid Add-Ons Valuable for 911 EMS Agencies
+
+Manage these optional add-ons under **Department Menu → Subscription & Billing** ([Subscription & Billing](../web-app/subscription-billing)):
+
+### Paid Add-On: Advanced Data Protection (ADP) — *Strongly Recommended for HIPAA*
+- **Value for 911 EMS:** Encrypts a defined set of fields with your department's own keys — call names, natures, notes and addresses, call attachments, contacts, Records narratives and restricted fields, and wellness and health record details — reveals them only after step-up verification, and audits every read of a protected value. Call numbers, priorities, statuses, timestamps and unit names stay plaintext, so never put patient identifiers in those. Review the [protection scope](../web-app/data-protection#what-is-protected--and-what-is-not) before entering patient identifiers; ADP supports, but does not replace, your agency's own HIPAA compliance program.
+- **How to configure it:** The managing member purchases ADP under **Subscription & Billing** and completes the **Enrollment Wizard** (acknowledgements, preflight checks, and an overnight migration window). Once active, the fields above are protected automatically.
+- **Full setup & usage guide:** [Advanced Data Protection](../web-app/data-protection) · [Protected Workflows](../web-app/protected-workflows)
+
+### Paid Add-On: Readiness Pro (Fleet Work Orders & Biomed Equipment Service)
+- **Value for 911 EMS:** Converts failed start-of-shift ambulance checks into tracked mechanic **Work Orders**, automatically pulls unsafe rigs **Out of Service**, and schedules recurring preventive maintenance for cardiac monitors, ventilators, powered stretchers, and ambulance mileage intervals.
+- **How to configure it:** Enable Readiness Pro under **Subscription & Billing**, turn on *Create a work order on failure* on rig checklists, and set annual/mileage service schedules under **Equipment Service**.
+- **Full setup & usage guide:** [Work Orders](../web-app/work-orders) · [Equipment Service](../web-app/equipment-service)
+
+### Paid Add-On: Workforce Pro (Supervisor Review, Shift Logs, Hiring Assistant, Shift Bids & Bloodborne Exposures)
+- **Value for 911 EMS:** Gives Field Supervisors a signed **Supervisor Review** workflow for narcotics counts and rig checks, replaces paper station pass-downs with **Shift Logs**, automates fair overtime callbacks (**Hiring Assistant**) and annual **Shift Bids**, and maintains confidential OSHA needlestick/bloodborne pathogen exposure cases and medical clearance under **Wellness & Exposures**.
+- **How to configure it:** Purchase Workforce Pro seat packs under **Subscription & Billing → Workforce Pro** and assign seats to supervisors and all field clinicians.
+- **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Supervisor Review](../web-app/workforce-pro/supervisor-review) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Hiring Assistant](../web-app/workforce-pro/hiring-assistant) · [Wellness & Exposures](/web-app/personnel/my-exposures)
+
+### Paid Add-On: LMS Add-On (NREMT NCCP Compliance, Clinical Courses & FTO Task Books)
+- **Value for 911 EMS:** Tracks **NREMT NCCP** National, Local, and Individual continuing education hours automatically, rolls out new medical director protocol updates with mandatory graded quizzes, and digitizes new-hire **FTO Skill Sheets & Task Books** with QR class check-in.
+- **How to configure it:** Purchase LMS seat packs under **Subscription & Billing → LMS**, link CE courses to certification credit mappings, and publish FTO evaluation sheets under **Trainings → Skills**.
+- **Full setup & usage guide:** [LMS Add-On Overview](../web-app/trainings/lms/index.md) · [Skills & Task Books](../web-app/trainings/skills-and-task-books) · [NREMT NCCP Reports](/web-app/trainings/hours-report)
+
+### Paid Add-On: Business Ops (Special Event Standby Billing & Mutual-Aid Cost Recovery)
+- **Value for 911 EMS:** Even tax-funded 911 EMS districts regularly provide dedicated ambulances for high-school football games, concerts, marathons, and state disaster strike teams. **Business Ops** quotes standbys via **Bids**, staffs them with license-checked crews via the **Deployment Wizard**, invoices promoters/municipalities with Stripe online payments, and tracks true overtime/unit cost under **Field Costing**.
+- **Full setup & usage guide:** [Business Ops Overview](../web-app/business-ops/overview) · [Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard) · [Invoicing](../web-app/business-ops/invoicing)
+
+### Paid Add-On: Push-to-Talk (PTT), Enhanced AI & Enterprise SSO/SCIM
+- **Push-to-Talk (PTT):** Encrypted supervisor/command/tactical voice channels over LTE/Wi-Fi plus VHF/UHF/P25 radio bridging via [Resgrid Relay](../apps/relay/radio-bridge). *Guide:* [Voice & Audio](../web-app/voice-audio).
+- **Enhanced AI:** Lets paramedics query medical protocols in plain English (**Knowledge Answers**), study medication dosages with **AI Flashcards**, and use AI intake triage on non-emergency/community paramedicine lines. *Guide:* [Knowledge Answers](../web-app/protocols/knowledge-answers) · [Protocol Flashcards](../web-app/protocols/flashcards-and-practice).
+- **Enterprise Plan (SSO & SCIM):** Connects county/city Microsoft Entra ID or Okta for automatic user provisioning and single sign-on. *Guide:* [Enterprise SSO & SCIM](../enterprise/sso-overview).
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Admin Assist → Setup Report** shows zero missing status meanings and valid map coordinates.
+- [ ] **Disable Auto-Available** is **On** and every ambulance has two required crew roles.
+- [ ] All receiving hospitals are entered as Destination POIs with accurate capabilities and rules.
+- [ ] A test *Chest Pain* call recommends the closest available ALS unit and suggests an open Cath Lab hospital on the Unit tablet.
+- [ ] Putting one hospital on **Diversion** immediately removes it from top suggestions and displays the Diversion badge in **Unit** and **Dispatch**.
+- [ ] One **Controlled Substance Count** is completed with two-person witness attestation.
+- [ ] State license enforcement is verified on Paramedic/EMT roles, and [Advanced Data Protection](../web-app/data-protection) decision is documented.
+
+Need help diagnosing alert sounds, wall-time timers, or GPS pins? Visit the [Troubleshooting Hub](../troubleshooting/overview).

@@ -316,7 +316,7 @@ The **Emailed calls** setting decides what a call emailed to the department's **
 - With **Emails (calls saved as pending)** ticked under **Send to the desk**, each held email is offered to a dispatcher as an **Email** item, with the email and an **Open call** button. Otherwise it waits on **Pending calls** like any pending call.
 - A follow-up email that updates a call still open updates it, and a pending call is never re-dispatched by it.
 - The setting covers the department's dispatch import email only. Groups' and stations' dispatch addresses still dispatch at once, and an [intake channel](intake-channels/overview) always makes pending calls.
-- The **Generic with AI enrichment** email type ([Call import](../configuration/call-import#generic-with-ai-enrichment)) enriches every call whatever this setting says.
+- The **Generic with AI enrichment** email type ([Call import](call-import#generic-with-ai-enrichment)) enriches every call whatever this setting says.
 
 Use **Save as pending** when your dispatch center emails calls that a person should check first (wrong-district calls, duplicate pages) before your members are paged.
 
@@ -324,7 +324,7 @@ Use **Save as pending** when your dispatch center emails calls that a person sho
 
 ### Texts to the department's text-to-call number
 
-When **Text messages** is ticked, a text to the department's [text-to-call number](../configuration/text-messaging) from **someone who is not a member** becomes a desk conversation:
+When **Text messages** is ticked, a text to the department's [text-to-call number](text-messaging) from **someone who is not a member** becomes a desk conversation:
 
 - **Members keep their text commands.** A member texting `responding` or `available` is handled as before.
 - **Dispatch centers keep text-to-call.** Texts from the **Text-to-Call Source Numbers** still create calls.
@@ -336,6 +336,8 @@ When **Text messages** is ticked, a text to the department's [text-to-call numbe
 The dispatcher holding it reads and answers the texts in the Dispatch app, adds notes for the desk (never sent), and uses **Create call** to make a call from it. If nobody is free it [overflows](#overflow) into a pending call.
 
 ### Texts to the Private Inbound Dispatch Number
+
+See [Multilingual dispatch intake](intake-channels/multilingual-dispatch-intake) for language profiles, private voice handoff and location review on eligible private numbers.
 
 A department with the [Private Inbound Dispatch Number](intake-channels/dedicated-number) add-on gets every text to that number as a pending call **and** a text conversation, continued from the main Resgrid number. The desk offers the conversation as a **Text message** item linked to the pending call:
 

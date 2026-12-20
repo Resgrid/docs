@@ -87,3 +87,7 @@ Validates department ownership.
 | **Dispatch** | Templates pre-fill call form; autofills insert into call notes |
 | **Types** | Call types and priorities used in template configuration |
 | **Check-In Timers** | Templates can pre-configure the check-in timers enabled state for new calls |
+
+:::tip Troubleshooting Call Templates
+If a call template is not notifying expected recipients or pre-filling priorities, see [Troubleshooting Dispatch, Calls & Run Cards](../troubleshooting/dispatch-calls-and-runcards).
+:::

@@ -1,11 +1,15 @@
 ---
-sidebar_position: 2
+sidebar_position: 12
+title: Full Department Setup Walkthrough
 ---
 
 # Setup Department
 
-:::tip Recipes by organization type
-This page is the generic, screen-by-screen walk-through. For concrete values — which unit types, call types, roles, statuses, run cards, checklists and records to create for a **fire department, EMS agency, SAR team, emergency management office, incident management team, CERT program, security company, industrial ERT, delivery/transit operator or multi-agency dispatch centre** — see the [Setup guides by organization](../setup-guides/overview).
+:::tip Prefer Focused, Step-by-Step Guides?
+If you want an easy, screen-by-screen guide for a single task, jump straight to our [Core Setup How-To Guides](overview):
+[Creating Groups & Stations](groups-and-stations) · [Adding & Inviting Users](adding-and-inviting-users) · [Creating & Assigning Roles](roles-and-assignments) · [Adding Units & Crew Roles](units-and-crew-roles) · [Custom Statuses & Meanings](custom-statuses-and-meanings) · [Call Types, Priorities & Templates](types-priorities-and-templates) · [Security & Permissions](security-and-permissions) · [Dispatch, Call Import & Alerts](first-dispatch-and-notifications) · [Shifts & On-Duty Rosters](shifts-and-schedules) · [Terminology & Modules](terminology-and-modules).
+
+For concrete values, feature recommendations, and add-on guides tailored to your industry, see the [Setup Guides by Organization](../setup-guides/overview).
 :::
 
 This guide walks you through every step needed to get your Resgrid department configured and ready for day-to-day use. Work through the sections in order — each one builds on the previous.
@@ -19,6 +23,10 @@ This guide walks you through every step needed to get your Resgrid department co
 When enabled for your deployment, department administrators can open **Setup Wizard** from the Department or Help menu. Choose your operating profile and areas to use now, learn about every product area and optional add-on, then follow links to the existing setup screens. Use **Setup Report** to verify fresh evidence after saving. Personal learning choices and feature interest never purchase, enable or send anything.
 
 Setup Report replaces the old setup score with verified, failed and unknown checks. Missing evidence is not a pass. Setup and the deterministic Admin Assist do not require an AI add-on. See [Help & Setup](../web-app/help-setup) for resumable progress, worklist review and add-on prerequisites. The examples below require local review; they are not approved staffing, clinical or response policy.
+
+![Admin Assist Setup Wizard walking department administrators step by step through initial configuration](/img/web-app/help/setup-wizard.png)
+
+![Admin Assist Setup Report showing verified setup checks and items needing attention](/img/web-app/home/setup-report.png)
 
 ## Before You Begin
 

@@ -73,7 +73,7 @@ There is nothing to set up per department, and no department gets its own Docume
 
 Department users never sign in to Documenso and never see a token; Resgrid is its only client.
 
-<!-- SHOT: /img/web-app/signatures/esign-settings.png | E-sign status showing which signing services this installation has and whether signing by link is available | /User/Signatures/ESign | Retake: the old image shows the per-department token form, removed 2026-12-04/05; the page is now E-sign status and does not name the platform. Core launch config resgrid-web-esigndocs (bin/esigndocs, fake config, fake PlatformApiToken) on the lmsdocs stack, admin dwhitlock, dept 101. -->
+![E-sign status showing which signing services this installation has and whether signing by link is available](/img/web-app/signatures/esign-settings.png)
 
 ## Request a signature by link
 
@@ -99,10 +99,6 @@ The signer receives an e-mail *(Department): a document for you to sign* — *(D
 5. **Done.** *Thank you. Your signature has been recorded. You can close this page.*
 
 A used, withdrawn or expired link shows *This signing link is no longer valid. It may have been used already, withdrawn or expired. Please ask the sender for a new link.*
-
-<!-- SHOT: /img/web-app/signatures/esign-signing-page-consent.png | The public signing page at the consent step, with the consent text and the Agree and send my code button | /Sign/(link token), after Continue | not taken: needs a live signing link (Documenso is not configured on the docs installation) -->
-
-<!-- SHOT: /img/web-app/signatures/esign-signing-page-code.png | The public signing page asking for the six-digit code, with attempts left and Send a new code | /Sign/Session/Step | not taken: needs a live signing link (Documenso is not configured on the docs installation) -->
 
 ### Limits on the signing page
 

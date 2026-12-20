@@ -144,7 +144,7 @@ See [Workforce Pro add-on](workforce-pro/index.md), [Workforce Pro seats](workfo
 
 The **Private Inbound Dispatch Number** card (*Your department's own number for texts and calls*) opens the add-on's billing page. It gives your department its own phone number: texts become pending calls with a text conversation, members can call it to reach the voice menu, and with Enhanced AI, callers who are not members leave a report by voice. Replies come from the main Resgrid number (inbound only).
 
-- **US$15 per month** on Stripe (US and Canadian numbers) or **€20 per month** on Paddle (a number in your country where available), billed monthly per department even on an annual plan.
+- Billed monthly per department, even on an annual plan. Check [Private Inbound Dispatch Number pricing](https://resgrid.com/features/private-inbound-dispatch-number) for current offers. Existing uninterrupted renewals retain their contracted price.
 - Needs an **active entity plan**. Cancelling the plan also cancels paid add-ons.
 - Only the **managing member** can buy or cancel it. It can also be bought straight from **Department → Private Inbound Dispatch Number**, which is where you then pick the number.
 - If payment stops, texts and calls stop after 3 days and the number is released 30 days after payment stopped, with warnings to the administrators along the way.

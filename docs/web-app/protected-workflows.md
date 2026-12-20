@@ -27,6 +27,8 @@ Protected Workflows send decrypted protected data, which may include protected h
 
 Go to **Department dropdown → Security & Permissions → Data Protection → Protected Workflows**.
 
+![Protected Workflows configuration screen under Data Protection](/img/web-app/protected-workflows/index.png)
+
 1. Tick **Enable Protected Workflows**.
 2. Read the warning and tick the acknowledgement. It is recorded with its version.
 3. Optionally tick **Require a second administrator to approve protected workflows** to turn on the two-person rule.

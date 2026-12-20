@@ -56,6 +56,59 @@ const config = {
     ],
   ],
 
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        hashed: true,
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        docsRouteBasePath: '/',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchResultLimits: 10,
+      },
+    ],
+  ],
+
+  plugins: [
+    [
+      '@docusaurus/plugin-client-redirects',
+      {
+        redirects: [
+          { from: '/configuration', to: '/web-app/department-settings' },
+          { from: '/configuration/setup', to: '/how-tos/setup-department' },
+          { from: '/configuration/department-settings', to: '/web-app/department-settings' },
+          { from: '/configuration/custom-statuses', to: '/web-app/custom-statuses' },
+          { from: '/configuration/types', to: '/web-app/types-configuration' },
+          { from: '/configuration/adding-personnel', to: '/web-app/personnel' },
+          { from: '/configuration/personnel-roles', to: '/web-app/personnel' },
+          { from: '/configuration/adding-units', to: '/web-app/units' },
+          { from: '/configuration/stations-groups', to: '/web-app/groups-stations' },
+          { from: '/configuration/permissions', to: '/web-app/security-permissions' },
+          { from: '/configuration/audio', to: '/web-app/voice-audio' },
+          { from: '/configuration/calendar-types', to: '/web-app/calendar' },
+          { from: '/configuration/call-import', to: '/web-app/call-import' },
+          { from: '/configuration/contact-verification', to: '/web-app/contact-verification' },
+          { from: '/configuration/distribution-lists', to: '/web-app/distribution-lists' },
+          { from: '/configuration/forms', to: '/web-app/forms' },
+          { from: '/configuration/inventory-types', to: '/web-app/inventory' },
+          { from: '/configuration/links', to: '/web-app/department-links' },
+          { from: '/configuration/mapping-layers', to: '/web-app/mapping' },
+          { from: '/configuration/notifications', to: '/web-app/notifications' },
+          { from: '/configuration/protocols', to: '/web-app/protocols/' },
+          { from: '/configuration/templates', to: '/web-app/templates' },
+          { from: '/configuration/text-messaging', to: '/web-app/text-messaging' },
+          { from: '/configuration/user-defined-fields', to: '/web-app/user-defined-fields' },
+          { from: '/configuration/workflows', to: '/web-app/workflows' },
+          { from: '/faqs', to: '/troubleshooting/overview' },
+          { from: '/apps/calendar', to: '/apps/overview' },
+        ],
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -76,7 +129,9 @@ const config = {
               {type: 'doc', docId: 'get-started/start', label: 'Quick Start'},
               {type: 'doc', docId: 'get-started/hosted', label: 'Hosted vs Self-Hosted'},
               {type: 'doc', docId: 'setup-guides/overview', label: 'Setup Guides by Organization'},
-              {type: 'doc', docId: 'how-tos/setup-department', label: 'Set Up a Department'},
+              {type: 'doc', docId: 'how-tos/overview', label: 'Core Setup How-Tos'},
+              {type: 'doc', docId: 'how-tos/setup-department', label: 'Full Department Walkthrough'},
+              {type: 'doc', docId: 'troubleshooting/overview', label: 'Troubleshooting'},
               {type: 'doc', docId: 'get-started/support', label: 'Support'},
             ],
           },
@@ -111,10 +166,11 @@ const config = {
             label: 'Apps',
             position: 'left',
             items: [
-              {type: 'doc', docId: 'apps/calendar', label: 'Apps Overview'},
+              {type: 'doc', docId: 'apps/overview', label: 'Apps Overview'},
               {type: 'doc', docId: 'apps/responder', label: 'Responder'},
               {type: 'doc', docId: 'apps/unit', label: 'Unit'},
               {type: 'doc', docId: 'apps/dispatch', label: 'Dispatch'},
+              {type: 'doc', docId: 'apps/ic', label: 'Incident Command (IC)'},
               {type: 'doc', docId: 'apps/big-board', label: 'Big Board'},
               {type: 'doc', docId: 'apps/relay/index', label: 'Relay'},
             ],
@@ -124,9 +180,13 @@ const config = {
             label: 'Administer',
             position: 'left',
             items: [
-              {type: 'doc', docId: 'configuration/setup', label: 'Configuration'},
+              {type: 'doc', docId: 'web-app/help-setup', label: 'Setup Wizard & Report'},
               {type: 'doc', docId: 'web-app/department-settings', label: 'Department Settings'},
-              {type: 'doc', docId: 'web-app/types-configuration', label: 'Types & Statuses'},
+              {type: 'doc', docId: 'web-app/types-configuration', label: 'Types & Priorities'},
+              {type: 'doc', docId: 'web-app/custom-statuses', label: 'Custom Statuses'},
+              {type: 'doc', docId: 'web-app/call-import', label: 'Call Import'},
+              {type: 'doc', docId: 'web-app/text-messaging', label: 'Text Messaging'},
+              {type: 'doc', docId: 'web-app/contact-verification', label: 'Contact Verification'},
               {type: 'doc', docId: 'web-app/notifications', label: 'Notifications'},
               {type: 'doc', docId: 'enterprise/sso-overview', label: 'Enterprise SSO & SCIM'},
               {type: 'doc', docId: 'web-app/data-protection', label: 'Advanced Data Protection'},
@@ -163,6 +223,12 @@ const config = {
               {type: 'doc', docId: 'reference/overview', label: 'Reference'},
               {type: 'doc', docId: 'reference/feature-flags', label: 'Feature Flags'},
             ],
+          },
+          {
+            type: 'doc',
+            docId: 'troubleshooting/overview',
+            label: 'Troubleshooting',
+            position: 'left',
           },
           {
             href: 'https://academy.resgrid.com/',

@@ -159,7 +159,7 @@ The call map draws only the **available** units and personnel, colored by their 
 
 Where the installation has live traffic, the New Call, Update Call and Add Archived Call maps show it from the start; the car button on the map turns it off, and your choice is remembered on this device ([Live traffic](mapping#live-traffic)).
 
-Press **Create Call**. Notifications go out immediately through the queue: push to the apps, SMS, email and voice according to each member's [notification preferences](profile-account) and [contact verification](../configuration/contact-verification) status. Notification text is generic when the department is enrolled in [Advanced Data Protection](data-protection). A call saved as pending or scheduled for later sends nothing until it is dispatched, and opens on the *Pending calls* page instead of the Calls dashboard.
+Press **Create Call**. Notifications go out immediately through the queue: push to the apps, SMS, email and voice according to each member's [notification preferences](profile-account) and [contact verification](contact-verification) status. Notification text is generic when the department is enrolled in [Advanced Data Protection](data-protection). A call saved as pending or scheduled for later sends nothing until it is dispatched, and opens on the *Pending calls* page instead of the Calls dashboard.
 
 ## Working an active call
 
@@ -194,7 +194,7 @@ A call that is being run under an **active incident command** cannot be closed f
 
 ### Closing a call automatically
 
-With **Close call when last unit clears** on ([Dispatch Settings](department-settings#call--dispatch-settings), off by default), an active call closes on its own when the last unit dispatched to it goes from working the call to back in service or out of service: a status whose [base type](../configuration/custom-statuses) is Available, In Quarters, Cleared, Completed or On Patrol, or Unavailable, Not Responding or Maintenance. An ambulance going *On Scene, Departing to Hospital, Arrived Hospital, Radio Available* closes the call when it reports *Radio Available*, as long as every other unit on the call has also cleared.
+With **Close call when last unit clears** on ([Dispatch Settings](department-settings#call--dispatch-settings), off by default), an active call closes on its own when the last unit dispatched to it goes from working the call to back in service or out of service: a status whose [base type](custom-statuses) is Available, In Quarters, Cleared, Completed or On Patrol, or Unavailable, Not Responding or Maintenance. An ambulance going *On Scene, Departing to Hospital, Arrived Hospital, Radio Available* closes the call when it reports *Radio Available*, as long as every other unit on the call has also cleared.
 
 The call stays open for the dispatcher to close when:
 
@@ -216,8 +216,8 @@ Sometimes a resource is no longer needed but the call goes on. The ambulance arr
 Where to find it:
 
 - **View Call** (web): a **Release** button beside each unit and person on the call.
-- **Dispatch app** (Omni): the **−** button on a unit or person row while the console is filtered to a call, and on the call's **Dispatched** tab. The Incident Command app's **Dispatched** tab has it too.
-- **Unit app** (Omni): **Release from call** on the active call card releases the crew's own unit.
+- **Dispatch app**: the **−** button on a unit or person row while the console is filtered to a call, and on the call's **Dispatched** tab. The Incident Command app's **Dispatched** tab has it too.
+- **Unit app**: **Release from call** on the active call card releases the crew's own unit.
 
 ![View Call: Engine 1 and a member released from the call, Brush 1 still on it with its Release button](/img/web-app/dispatch/view-call-release.png)
 
@@ -253,7 +253,7 @@ Only an open call that has gone out has resources to release. A pending or sched
 
 ### Transport destinations
 
-A call's **Destination** (a hospital or other destination POI, chosen when the call is created or edited) is where its patient or load is taken. When a unit's status has the [base type](../configuration/custom-statuses) **Transporting** or **At Hospital** and the status offers points of interest as destinations, the Omni, Unit and Dispatch apps pre-select the call's destination instead of the call, marked *Assigned to call* in the list. The crew or dispatcher only confirms it. The call's destination must be a destination POI the status offers; otherwise the status starts on the call as before. A call whose destination is a [destination location](#locations-destinations-and-routes) rather than a point of interest has nothing to pre-select, so the status starts on the call, unless *Suggest and fill in the destination* starts it on the suggested destination instead (below); the call's map in the apps can switch to the destination. The Dispatch app does the same when a dispatcher sets a unit's status: it starts on the destination of the call the console is filtered to, or else of the call the unit is working. A unit already transporting to a hospital (its current status is Transporting or At Hospital with that hospital) starts on that hospital instead, so a crew that changed hospital on *Departing to Hospital* keeps it for *Arrived Hospital*.
+A call's **Destination** (a hospital or other destination POI, chosen when the call is created or edited) is where its patient or load is taken. When a unit's status has the [base type](custom-statuses) **Transporting** or **At Hospital** and the status offers points of interest as destinations, the Omni, Unit and Dispatch apps pre-select the call's destination instead of the call, marked *Assigned to call* in the list. The crew or dispatcher only confirms it. The call's destination must be a destination POI the status offers; otherwise the status starts on the call as before. A call whose destination is a [destination location](#locations-destinations-and-routes) rather than a point of interest has nothing to pre-select, so the status starts on the call, unless *Suggest and fill in the destination* starts it on the suggested destination instead (below); the call's map in the apps can switch to the destination. The Dispatch app does the same when a dispatcher sets a unit's status: it starts on the destination of the call the console is filtered to, or else of the call the unit is working. A unit already transporting to a hospital (its current status is Transporting or At Hospital with that hospital) starts on that hospital instead, so a crew that changed hospital on *Departing to Hospital* keeps it for *Arrived Hospital*.
 
 Choosing another point of interest shows *Differs from the call's assigned destination* with the call's destination, so the dispatcher can confirm the change by radio. In the Omni dispatch console, a unit whose transport status points somewhere other than its call's destination shows the call's destination in red under its row.
 
@@ -280,7 +280,7 @@ Crews often set a status without choosing a call: they tap *On Scene* and carry 
 
    With more than one call left, the status is not linked to any.
 
-A *clear* is a status whose [base type](../configuration/custom-statuses) is Available, In Quarters, Completed, On Patrol, Cleared, Returning, Unavailable, Not Responding or Maintenance, plus the built-in unit statuses Available, Unavailable, Out of Service, Returning, Cancelled and Released and the built-in personnel statuses Available, Not Responding and Available Station.
+A *clear* is a status whose [base type](custom-statuses) is Available, In Quarters, Completed, On Patrol, Cleared, Returning, Unavailable, Not Responding or Maintenance, plus the built-in unit statuses Available, Unavailable, Out of Service, Returning, Cancelled and Released and the built-in personnel statuses Available, Not Responding and Available Station.
 
 For example, Medic 12 is dispatched to 26-153, clears *In Quarters* at its station while 26-153 stays open for the engine, then reports *Responding* without picking a call. That status is not put on 26-153. If Medic 12 has been dispatched to 26-160 since it cleared, the status goes on 26-160.
 

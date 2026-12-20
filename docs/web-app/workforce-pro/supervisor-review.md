@@ -21,7 +21,7 @@ Supervisor review is part of the [Workforce Pro add-on](./index.md).
 - **Review policy**: open a checklist and select **Edit draft**. The **Review policy** box is below the editor.
 - **Supervisor review** panel: on a submitted run's page (**Checklists → run details**).
 - **My reviews** in the left menu, below **Tasks**.
-- **My reviews** in the Responder app (Omni). See [Omni](#omni).
+- **My reviews** in the [Responder app](/apps/responder). See [Responder app](#omni).
 
 The review never changes the run. Its answers, files, state and submission hash stay exactly as submitted, and checklists keep working without Workforce Pro.
 
@@ -129,9 +129,9 @@ In a department with [Advanced Data Protection](../data-protection.md), review c
 | **Licensed**, or **payment failed** within the 7-day grace | Full. |
 | **Not licensed** | **Read-only**: *Workforce Pro has lapsed: supervisor review is read-only. Reviews can still be opened and read; nothing can be reviewed or changed.* No new reviews open and no overdue notices go out. The Checklist runs, Task verification and Shift logs lanes leave My reviews; the other lanes stay. |
 
-## Omni
+## Responder app {#omni}
 
-The Responder app (Omni) has **My reviews** while supervisor review is available:
+The Responder app has **My reviews** while supervisor review is available:
 
 - The lanes with their counts. Checklist runs open on the run sheet; tasks, work orders and trade approvals open their own screens; the other lanes say to open them on the web.
 - The run sheet shows the review panel: **Acknowledge**, **Approve** and **Return** (a comment is required to return), online only. A run whose policy asks for an approval signature is approved on the web.

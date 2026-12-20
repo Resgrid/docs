@@ -20,7 +20,7 @@ Shift logs are part of the [Workforce Pro add-on](./index.md).
 
 - **Shift logs** in the left menu, below **My reviews**. The page strip has **Logs**, **Awaiting review** (managers with a seat) and, for department and group admins, **Log schedule**.
 - The **Shift logs** lane of [My reviews](./supervisor-review.md#my-reviews).
-- **Shift logs** in the Responder app (Omni). See [Omni](#omni).
+- **Shift logs** in the [Responder app](/apps/responder). See [Responder app](#omni).
 - **Open in Records** on a log, and the record type **Shift log** in [Records](../records/overview.md).
 
 Shift logs need Records to be turned on: each log is stored as a Records record.
@@ -155,9 +155,9 @@ Entry text and the handover summary are classified **Protected** in the Shift lo
 | **Licensed**, or **payment failed** within the 7-day grace | Full. |
 | **Not licensed** | **Read-only**: *Workforce Pro has lapsed: shift logs are read-only. Every log can still be opened and read; nothing can be added or changed.* No logs open and nothing can be reviewed. When Workforce Pro comes back, logs open for new windows only. |
 
-## Omni
+## Responder app {#omni}
 
-The Responder app (Omni) has **Shift logs** while shift logs are available:
+The Responder app has **Shift logs** while shift logs are available:
 
 - **My crew's log**: the current and recent logs of the crews you are on.
 - A log's page: the window in department time, the crew, the activity counts (calls, units, checklist runs, tasks and work orders open in the app; other lines say to open them on the web), the open tasks carried over and the entries. Protected entry text shows the unlock prompt.

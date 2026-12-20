@@ -1,208 +1,161 @@
 ---
 sidebar_position: 2
+title: Responder
 ---
 
 # Responder
 
-Resgrid Responder is a cross-platform application designed for **individual first responder personnel**. It enables emergency responders to manage their status, view dispatch calls, communicate with team members, track their location in real-time, use push-to-talk voice channels, and coordinate through shifts and calendars — all from a single mobile interface.
+**Resgrid Responder** is the mobile and web application built for **individual personnel** — firefighters, EMTs, paramedics, search & rescue members, security officers, field technicians, and volunteers. Every member uses their own account to update status and staffing, receive dispatch alerts, view calls and pre-plans, navigate to scenes, coordinate shifts and calendar events, run checklists and field records, and talk on push-to-talk (PTT) voice channels.
 
 <AcademyVideo id="04-apps" />
 
 ## Ideal Use Cases
 
-- **On-Scene First Responders** — Volunteer firefighters, EMS personnel, or search & rescue team members who need to quickly update their status (responding, available, on-scene), view dispatch call details, and navigate to incident locations.
-- **Push-to-Talk Field Communication** — Teams needing walkie-talkie-style voice communication via WebRTC voice channels, with Bluetooth PTT headset support or media button toggle.
-- **Real-Time Personnel Tracking** — Departments needing GPS tracking of personnel on a shared map, with background location reporting and real-time updates.
-- **Dispatch & Call Management** — Field-based call creation with multi-mode location entry, photo/file attachments, call notes, and dispatch selection of specific personnel, units, groups, or roles.
-- **Shift & Calendar Coordination** — Responders managing their shift sign-ups and RSVP-ing to department calendar events.
-- **Offline & Low-Connectivity Environments** — The offline queue ensures status updates and critical actions are queued and automatically synced when connectivity is restored, making it suitable for rural or disaster scenarios.
+- **On-Call & Volunteer First Responders** — Receive instant dispatch pages that bypass Do Not Disturb, tap **Responding to Station** or **Responding to Scene**, and let officers see who is coming in real time.
+- **Career & Shift Personnel** — View upcoming platoon schedules, sign up for open shift days, bid on shifts, complete assigned start-of-shift checklists, and file field records.
+- **Mobile Patrol, Field Service & SAR Teams** — Report live GPS position on the department map, queue status updates offline in dead zones, and download offline map packs before entering remote terrain.
+- **Push-to-Talk Voice** — Join department voice channels with built-in audio, wired headsets, or paired Bluetooth PTT microphones.
 
 ## Supported Platforms
 
 | Platform | Support Level | Details |
 |----------|:------------:|---------|
-| **iOS** | ✅ Full | Primary target with CallKeep VoIP for background PTT and critical alerts |
-| **Android** | ✅ Full | Primary target with foreground services for background location, audio, and BLE |
-| **Web** | ⚠️ Partial | Sidebar/navigation supported; background features (BLE, CallKeep) unavailable. Docker deployment available |
+| **iOS** | Full | iPhone and iPad, with Critical Alerts (bypass Do Not Disturb) and CallKeep VoIP background PTT |
+| **Android** | Full | Phones and tablets, with priority notification channels and foreground services for background GPS, audio, and Bluetooth PTT |
+| **Web (Browser)** | Full (core ops) | Runs in modern desktop and mobile browsers; native background Bluetooth PTT and CallKeep VoIP require the mobile app |
 
-## Operations & Features
+## Step-by-Step: Getting Started
 
-### Status & Staffing Management
-- Set your **personnel status** from department-configured options (e.g., Available, Responding, On Scene, Not Responding) with optional destination (call or station) and notes
-- Set your **personnel staffing** level (e.g., On Shift, Available, Off Duty) with notes
-- GPS coordinates are automatically captured with each status change
-- Your **current status** is outlined in red with a **Current** tag; when it has [next statuses](../configuration/custom-statuses#next-statuses) configured, the Home status buttons offer only those, with a **Show all statuses** link
-- **Hold to set**: with the department's *Hold to Set Status* setting on, press and hold a status button for two seconds to set it (a fill and countdown show progress; letting go early cancels). Statuses that need a note or a destination open that step, and its Save button is held the same way
-- **Offline queue** persists status changes when offline and automatically retries when connectivity returns
+### 1. Sign In
 
-### Home Dashboard
-- Current user status and staffing cards with colour-coded indicators
-- Department statistics overview (active calls, available units, on-duty personnel)
-- Quick-action status and staffing buttons
+1. Open **Resgrid Responder** on your phone, tablet, or browser.
+2. Enter your **Username** and **Password** (or tap **Sign in with SSO** if your organization uses Single Sign-On).
+3. Only tap **Change Server URL** if your organization runs a self-hosted Resgrid server — hosted Resgrid Cloud users leave the default server unchanged.
+4. Accept the **Notifications** and **Location** permission prompts so dispatch pages and map positioning work immediately.
 
-### Calls
-- View all **active dispatch calls** with priority indicators and search. Calls a dispatcher has saved as pending (not yet dispatched) never appear; they show up once they are sent
-- **Create new calls** with:
-  - Name, nature/description, priority, and type
-  - Contact name and information
-  - **Five location input methods**: address search (Google Geocoding), GPS coordinate entry, [what3words](https://what3words.com) word search, Plus Code search, and interactive map picker
-  - **Dispatch selection**: multi-select personnel, groups, roles, units, or everyone. If nobody is picked, the call is created for information only and pages nobody: choose *Everyone* to page the whole department.
-- **Call detail view** with tabbed content: info, contact, protocols, dispatched resources, and timeline
-- Add **notes**, **images**, and **file attachments** to calls
-- **Route to call** for turn-by-turn navigation, in the app chosen under **Settings → Navigation App** (the device's default, Google Maps, Apple Maps or Waze)
-- Edit and close existing calls (permission-gated) — **Notify everyone on the call** (on by default) tells the dispatched personnel, groups, roles, units and command team it closed; a call under an active incident command is refused with the reason shown
+![Resgrid Responder sign-in screen showing Username, Password, Login, Change Server URL, and Sign in with SSO](/img/apps/responder/sign-in.png)
 
-### Personnel & Units
-- View all **department personnel** with status, staffing, group, and role information
-- **Filter** personnel by group, role, or status
-- View all **department units** with current statuses
-- Filter units by type and status
+:::tip Check Notifications Right Away
+After signing in, open **Settings → Push Notifications** to verify your device shows registered. If alerts do not arrive, see [Troubleshooting: Notifications & Alerts](../troubleshooting/notifications-and-alerts).
+:::
 
-### Messaging
-- **Inbox and sent messages** with search
-- **Compose new messages** with recipient selection (users, groups, roles)
-- Reply and respond to messages
+### 2. Update Your Status and Staffing (Home Screen)
 
-### Map
-- Full **Mapbox GL** interactive map with pins for personnel, units, calls, stations, and POIs
-- Pins use the department's [uploaded icons](../web-app/mapping#custom-map-icons) for unit types, call types, POI types and personnel roles (a person shows their first role, in role order, with an icon); personnel cards show that role icon beside the name
-- Call pins take the color of the call's priority and unit and personnel pins the color of their status ([icons by status and priority](../web-app/mapping#icons-by-status-and-priority))
-- A **legend** button (top right of the map) opens the [map icon legend](../web-app/mapping#map-icon-legend) as a sheet: every icon the map can show, by call type and priority, unit type and status, and role and status, with the status and priority colors and stations and points of interest. The names and icons are the department's own (custom call types, priorities, statuses, unit types and status sets, and uploaded icons) and load fresh each time the legend opens. Members who can't see personal information don't see personnel pins, so their legend leaves out personnel too
-- **Real-time updates** via SignalR for live position tracking
-- **Heading-locked navigation mode** with tilted perspective for turn-by-turn orientation
-- Recenter button to snap camera to current GPS position
-- Tap pins for detail modals with type-specific information
+The **Home** screen is designed for one-handed use when tones drop:
 
-### Push-to-Talk (PTT) Voice
-- **LiveKit WebRTC** voice channels for real-time communication
-- Join and leave department voice rooms
-- Microphone toggle (mute/unmute)
-- **Audio routing**: Bluetooth, speaker, or earpiece
-- **CallKeep integration** for OS-level VoIP call handling (background audio on iOS)
-- **Bluetooth PTT headsets**: scan, discover, and connect supported BLE devices (AINA PTT, B01 Inrico, HYS)
-- **Media button PTT**: AirPods or wired headset media button triggers push-to-talk
+- **Top summary cards** show your current **My Status** (short-term response state, like *Available*, *Responding to Scene*, or *On Scene*) and **My Staffing** (longer-term availability, like *On Shift*, *On Call*, or *Off Duty*), plus live counters for **Active Calls**, **Calls I'm On**, **Weather Alerts**, and **Check-Ins**.
+- **Due checks banner** at the top alerts you whenever personal or station checklists are due.
+- Switch between **Status** and **Staffing** using the segmented control, then tap a button to update your state.
 
-### Audio Streams
-- Listen to **department audio streams** (scanner feeds, dispatch audio)
-- Play/pause streaming audio with sidebar indicator
+![Responder Home screen showing Status buttons, My Status, My Staffing, and active call counters](/img/apps/responder/home.png)
 
-### Calendar & Shifts
-- View **department calendar events** with daily and upcoming views
-- **RSVP** to calendar events (sign up or cancel attendance)
-- View **shift schedules** and today's shifts, by **Month** or, with the [Shifts workspace](../web-app/shifts.md#shifts-workspace) on, by **Week**: each date lists its shift days (with tours that continue from the day before), staffing, open needs and who is on the roster
-- Dates and times follow the department's time zone, not the phone's, and weeks start on your locale's first day. Calendar marks differ by shape as well as color: a check for your days, a ring for open days, a dot for full days
-- **Sign up for shift days**
-- **Day board** (shift supervisors, Shifts workspace on): **Open day board** on a shift day to add, move and remove members, choosing **This day only** or **From this day on**. Labor rule findings show and a reason is asked for when a rule needs one. Read-only when the day has passed, when you cannot change it, or when you are offline. See [Board](../web-app/shifts.md#board)
-- A shift push (a change to a day you work, or a reminder) opens that shift day
-- Shift screens refresh by themselves when the roster changes. Offline, they show the last roster read and when it was read. On a tablet the calendar shows the month beside the chosen day
+![Responder Home screen switched to the Staffing tab showing On Shift, Available, On Call, Delayed, Committed, and Off Duty](/img/apps/responder/staffing.png)
 
-### Contacts, Notes & Protocols
-- **Contact directory** with detail views and notes per contact
-- **Department notes** list with detail view
-- **Emergency protocols/SOPs** with detail sheets
+- Your **current status** is outlined with a border and tagged **Current**. When your administrator configures [next statuses](../web-app/custom-statuses#next-statuses), only the valid next steps appear first (with a **Show all statuses** link if you need an exception).
+- **Hold to Set Status**: When enabled by your department, press and hold any status button for two seconds (a fill bar counts down; releasing early cancels) to prevent accidental pocket taps.
+- **Destination & Notes**: Statuses that require a call, station, or note automatically prompt you before saving. GPS coordinates are attached automatically when location is permitted.
+- **Offline Queue**: If you lose cell service, status updates save locally and sync automatically once signal returns.
 
-### Notifications
-- **Push notifications** via Firebase Cloud Messaging with Notifee
-- Android notification channels mapped to call priorities (emergency, high, medium, low, custom)
-- iOS critical alert support to bypass Do Not Disturb
-- **In-app notification inbox** powered by Novu with unread badges
+### 3. View, Navigate To, and Create Calls
 
-### Real-Time Updates
-- Two persistent **SignalR WebSocket** connections:
-  - **Eventing Hub**: personnel status/staffing updates, unit status updates, call added/updated/closed
-  - **Geolocation Hub**: live personnel and unit location updates
-- Auto-reconnect with token refresh
+Tap the **Calls** tab in the bottom bar to see all active calls (color-coded by priority with filter pills and search). Pending calls that a dispatcher has not sent yet never appear here.
 
-### Chat & Assistant
+![Responder Calls screen showing color-coded active calls with priority filters and dispatched tags](/img/apps/responder/calls.png)
 
-Department, station, group and incident channels, direct messages (to people or to a unit's crew), threads, reactions, urgent messages with acknowledgement, and the **Assistant** for plain-language commands. Push notifications follow the web routing matrix (mentions, DMs and urgent messages push; open channels do not). Requires the `Chat.System` feature flag. See [Chat & Assistant](../web-app/chat).
+Tap any call to open **Call Details**:
 
-### Checklists
+![Responder Call Details screen showing emergency badge, embedded street map, action buttons, and Info/Protocols/Dispatched tabs](/img/apps/responder/call-detail.png)
 
-Personal and assigned checks (start-of-shift, personal gear, station duties) run from the app with photos, signatures, N/A reasons and offline progress; due checks appear on the home screen. See [Checklists](../web-app/checklists).
+- **Map preview & Route button** — Tap **Route** to open turn-by-turn directions in your chosen navigation app (**Settings → Navigation App**).
+- **Notes, Images, Files, and Audio** — Review dispatcher updates, attached scene photos, pre-plan files, and audio clips, or add your own notes and photos from the field.
+- **Tabs** — Switch across **Info**, **Protocols**, **Steps**, **Dispatched**, **Contact / Site Info** (including pre-plan shutoffs, water supply, and hazards), and **Activity** timeline.
+- **Create or Close Calls** (permission-gated) — Tap the **`+`** button to open **New Call** with five location entry methods (address search, GPS coordinates, [what3words](https://what3words.com), Plus Code, or interactive map picker) and multi-select dispatch recipients (personnel, groups, roles, units, or *Everyone*). Leaving recipients blank saves an informational call without paging anyone. When closing a call, **Notify everyone on the call** is on by default; calls under an active Incident Command session cannot be closed until command ends.
 
-### Field Records
+### 4. View the Live Department Map
 
-When `Records.Field.Responder` is enabled, members author Records in the field (run reports, training records, department definitions such as SAR clue reports or damage assessments) with offline drafts, attachments and sync; finalisation can be handed to the System. See [Records](../web-app/records/overview).
+Open **Map** from the side menu to see your live blue GPS dot alongside active calls, units, personnel, stations, hydrants, and points of interest.
 
-### Deployments
+![Responder Map showing street tiles, live user position, Ladder 1 apparatus marker, hydrants, and active incident pins](/img/apps/responder/map.png)
 
-With `Operations.Deployments` enabled the **Deployments** entry in the sidebar lists every deployment the member is rostered on (status, finance mode, window, incident and request numbers). Per deployment the member can:
+- Pins use your department's [uploaded map icons](../web-app/mapping#custom-map-icons) and automatically take the color of each call's priority or each unit/person's current status ([icons by status and priority](../web-app/mapping#icons-by-status-and-priority)).
+- Tap the **layer button** (bottom left) to switch map styles or toggle overlays, and tap the **info (`i`) button** (bottom right) to open the live [map icon legend](../web-app/mapping#map-icon-legend) tailored to your department's own statuses, roles, and icons.
+- Tap any pin for details, crew rosters, or one-tap directions.
+- Members restricted from viewing personal information do not see personnel pins on the map or in the legend.
 
-- **Time** — start the day's **daily time report** and add their own entries (*Deployment / Standby / Travel*, from–to, unpaid break, notes); the app checks for overlaps and end-before-start before **Submit report**. Approval stays on the web. Reports are listed by the number the department issues them: `#3` with the built-in numbers, or its own format such as `DTR-2026-0003` when one is set under [Document numbering](../web-app/department-settings#document-numbering).
-- **Usage** — record **odometer, engine hours and fuel** readings for a unit by phase (*Mobilization, Standby, Incident, Return*); conflicting readings are marked *Needs review*.
-- **F-42** (Cal OES MARS, cost-recovery deployments) — draft the F-42 from the submitted time reports and **Validate** it against the portal rules; the handoff and every observation are web-only.
+### 5. Monitor Department Personnel and Units
 
-Contacts attached to a call show the **pre-plan** (construction, shutoffs, water supply, access, hazards) and **site files** on the call's Site Info tab. See [Deployment Finance](../web-app/business-ops/deployment-finance), [Cal OES MARS](../web-app/business-ops/cal-oes-mars) and [Contacts](../web-app/contacts).
+- **Personnel tab** — Lists every member's current status, staffing, station/group, and role icons, with instant filters by group, role, or status.
+- **Units tab** — Lists every apparatus/vehicle with its current status and station, filterable by unit type and status.
 
-### Tasks, reviews and shift logs (Workforce Pro)
+### 6. Manage Shifts, Calendar, and Messages
 
-With the [Workforce Pro add-on](../web-app/workforce-pro/index.md) and its feature flags, the side menu has (Omni):
+Open **Shifts**, **Calendar**, or **Messages** from the side menu:
 
-- **Tasks**: **My tasks** with the same four lanes as the web (assigned to me, my roles, groups and units, created by me, Record work). Claim, start, block, complete (with a photo from the camera or library), comment and create tasks work offline and are sent when the device reconnects. Task managers with a seat can create tasks for others, and see the **Board** on tablets. A task whose category asks for a signature is completed on the web. See [Tasks](../web-app/workforce-pro/tasks.md#omni).
-- **My reviews**: the review lanes with their counts; checklist runs open on the run sheet with **Acknowledge**, **Approve** and **Return** (online only), and clean runs can be acknowledged together. The submitter starts a correction run from the sheet. See [Supervisor review](../web-app/workforce-pro/supervisor-review.md#omni).
-- **Shift logs**: **My crew's log** with the activity counts, the open tasks carried over and the entries. **Add entry** works offline; signing, acknowledging the handover and finalizing need a connection. See [Shift logs](../web-app/workforce-pro/shift-logs.md#omni).
-- **Bids**: **My bid rounds** with your place and whether it is your turn. On your turn, pick vacation days (the calendar shows places left and full days) or one of the offered shifts, relief groups or positions, or **Finish my turn**. A push tells you when your turn starts and opens the round. Picking needs a connection; a pick retried after a dropped connection is recorded once. Running rounds and the seniority list are on the web. See [Bids and seniority](../web-app/workforce-pro/shift-bids.md#bidding).
+![Responder Shifts screen showing A Platoon, B Platoon, and Event Standby Crew with Today, My Shifts, Sign Up, and Calendar tabs](/img/apps/responder/shifts.png)
 
-Everything stays readable after the add-on lapses; nothing can be changed.
+- **Shifts** — View today's active shifts, your assigned shifts, open sign-ups, and a **Month** or **Week** calendar (in your department's time zone). Calendar marks use both shape and color (check = your days, ring = open days, dot = full days). Shift supervisors with the [Shifts workspace](../web-app/shifts.md#shifts-workspace) enabled can open the **Day board** to add, move, or remove members for *This day only* or *From this day on* with live labor-rule checks.
+- **Calendar** — Browse upcoming department trainings, meetings, and events and RSVP directly.
+- **Messages** — Read inbox and sent messages, reply, or compose new messages to individuals, groups, or roles.
 
-### Department terminology
+### 7. Additional Field Modules in the Side Menu
 
-Names a department sets under [Terminology](../web-app/department-settings#terminology) replace the app's own labels for every member, in every language: the side menu (Contacts, Map, Notes, Calendar, Shifts, Checklists, Records, Work orders), the **People**, **Units** and **Calls** tabs on the home screen, those modules' screen titles, and record types in Field Records (the list, the new-record chooser and record headings). Anything not renamed keeps the app's own, translated label. The app loads the names when it starts or a member signs in and keeps the last ones it received while offline.
+Depending on your department's enabled modules and permissions, the side menu also gives you access to:
 
-![Responder with Contacts renamed Pre-Plans and Units renamed Apparatus](/img/apps/responder/terminology.png)
+- **Chat & Assistant** — Department, station, group, and incident channels, direct messages (to individuals or a unit's crew), threads, reactions, urgent messages with acknowledgement, and the plain-language **Assistant**. See [Chat & Assistant](../web-app/chat).
+- **Checklists** — Complete personal gear, station duty, or assigned checklists with photos, signatures, N/A reasons, and offline draft support. See [Checklists](../web-app/checklists).
+- **Protocols & Training** — Read department SOPs, medical protocols, and assigned training courses (available offline after sync). See [Protocols](../web-app/protocols/) and [Trainings](../web-app/trainings/).
+- **Field Records** — Author run reports, training logs, or custom department records (such as SAR clue logs or damage assessments) offline and sync when connected. See [Records](../web-app/records/overview).
+- **Contacts & Notes** — Search the department contact directory and station/policy notes.
+- **Push-to-Talk (PTT) Voice & Audio Streams** — Join LiveKit WebRTC voice channels (with Bluetooth PTT headset support for AINA PTT, B01 Inrico, and HYS devices, plus AirPods/wired headset media-button PTT) or listen to live department radio/scanner audio streams.
+- **Workforce Pro (Tasks, Reviews, Shift Logs, Bids)** — Manage **My tasks** offline (claim, start, block, complete with photos), review checklist runs under **My reviews**, contribute to **My crew's shift log**, and submit **Shift & Vacation Bids** when your turn opens. See [Workforce Pro](../web-app/workforce-pro/index.md).
 
-## Settings & Configuration
+### Deployments {#deployments}
 
-| Setting | Description |
-|---------|-------------|
-| **Server URL** | Custom API endpoint for self-hosted deployments |
-| **Login Info** | Update username and password |
-| **Theme** | Light, Dark, or System |
-| **Language** | English, Spanish, Swedish, German, Greek, French, Italian, Polish, Ukrainian or Arabic |
-| **Keep Alive** | Prevent screen from sleeping |
-| **Navigation App** | App this device opens for directions to a call, destination or map pin: *Device default* (Android: the default maps app or the system chooser; iOS: Apple Maps), *Google Maps*, *Apple Maps* (iOS only) or *Waze*. If the chosen app isn't installed the next option is tried; Waze then opens its web link. A call without usable coordinates is navigated to by its address. Kept when someone signs out. |
-| **Realtime Geolocation** | Send GPS position to API in real-time |
-| **Background Geolocation** | Track location when app is backgrounded |
-| **Bluetooth Device** | Scan and pair BLE PTT headsets |
+When [Deployment Finance](../web-app/business-ops/deployment-finance) is enabled, rostered members can open **Deployments** in the side menu to submit personal **daily time reports** (*Deployment / Standby / Travel*), log **unit usage** (odometer, engine hours, fuel), and draft/validate Cal OES MARS **F-42** forms directly from the field.
+
+### Department Terminology
+
+When your administrator renames modules under [Terminology](../web-app/department-settings#terminology) (for example, renaming *Contacts* to *Pre-Plans* and *Units* to *Apparatus*), Responder automatically updates the side menu, Home tabs, screen titles, and Field Records labels across every language.
+
+![Responder displaying customized department terminology with Contacts renamed Pre-Plans and Units renamed Apparatus](/img/apps/responder/terminology.png)
+
+## Settings, Offline Maps & Sync
+
+Open **Settings** from the side menu to customize Responder and verify your connection and offline storage.
+
+![Responder Settings screen showing Account, Preferences, Navigation App, and Push Notifications](/img/apps/responder/settings.png)
+
+![Responder Storage and Sync screen displaying local database usage, pending offline changes, and sync status](/img/apps/responder/storage-sync.png)
+
+| Setting | Default | What It Does | How It Impacts Your Experience |
+|---------|---------|--------------|-------------------------------|
+| **Server** | Resgrid Cloud | Sets the API server URL. | Hosted users keep the default; self-hosted agencies enter their own server URL. |
+| **Login Info** | Signed-in account | Displays your username and lets you re-enter credentials. | Keeps your session authenticated for push notifications and real-time updates. |
+| **Sign-in and security** | Password | Configures passkeys, biometric unlock, and active sessions. | Speeds up daily sign-in without typing long passwords. |
+| **Approve sign-in?** | On demand | Approves quick sign-in requests on shared apparatus tablets or wall displays. | Lets you sign in a station computer without typing your password on a shared keyboard. |
+| **Theme** | System | Chooses Light, Dark, or System appearance. | Dark mode reduces screen glare during night responses. |
+| **Language** | English | Selects app interface language (English, Spanish, Swedish, German, Greek, French, Italian, Polish, Ukrainian, or Arabic). | Translates built-in menus while preserving department custom terminology. |
+| **Navigation App** | Device default | Picks the navigation app launched by **Route** (*Device default*, *Google Maps*, *Apple Maps* on iOS, or *Waze*). | Persists across sign-outs; falls back automatically if the selected app is not installed. |
+| **Push Notifications** | Registered on login | Shows whether push alerts are registered and lets you re-register or test alerts. | First place to check if a member is missing dispatch pages. |
+| **Realtime & Background Geolocation** | Off until opted in | Sends live GPS position to the department map while open or in the background. | Enables officers and dispatchers to see responder locations; uses additional battery when background tracking is on. |
+| **Keep Alive** | Off | Prevents the screen from sleeping while Responder is open. | Helpful when plugged into a vehicle charger on long incidents. |
+| **Bluetooth Device** | None | Scans and pairs supported BLE PTT microphones (AINA PTT, B01 Inrico, HYS). | Maps physical headset PTT button presses directly to your active LiveKit voice channel. |
+| **Offline Maps** | None downloaded | Downloads map tile packs for your response district. | Ensures street maps still load when responding in rural or disaster dead zones. |
+| **Storage & Sync** | Auto-sync | Displays local cache size, **Pending changes** (waiting/failed/stuck), and manual sync/cleanup controls. | Shows immediately if offline edits are waiting to upload after a connectivity drop. |
 
 ## Hardware & Permission Requirements
 
-### Required Hardware
-| Hardware | Required | Purpose |
-|----------|:--------:|---------|
-| GPS | **Yes** | Personnel tracking and map positioning |
-| Internet | **Yes** | API, SignalR, LiveKit, push notifications |
-| Speaker | Recommended | Audio streams and voice playback |
-| Microphone | Recommended | PTT voice communication |
-| Camera | Optional | Taking photos for call documentation |
-| Bluetooth LE | Optional | External PTT headset devices |
+| Permission / Hardware | Required? | Why Responder Uses It |
+|-----------------------|:---------:|----------------------|
+| **Internet (Cellular / Wi-Fi)** | Required | Live calls, real-time SignalR status sync, PTT voice, and push notifications |
+| **Notifications (incl. iOS Critical Alerts / Android Priority Channels)** | Strongly recommended | Ensures emergency dispatches sound even when the phone is locked or on Do Not Disturb |
+| **Location (When In Use / Always)** | Recommended | Centers the map, stamps GPS on status updates, and powers optional live personnel tracking |
+| **Microphone & Audio / CallKeep** | Optional (required for PTT) | Enables two-way push-to-talk voice channels and background audio |
+| **Camera & Photos** | Optional | Attaches scene photos to calls, checklists, tasks, and field records |
+| **Bluetooth** | Optional | Connects external BLE push-to-talk headsets |
 
-### iOS Permissions
-| Permission | Reason |
-|------------|--------|
-| Location When In Use | Show current position on map |
-| Location Always | Background GPS tracking for personnel positioning |
-| Microphone | Voice PTT communication via LiveKit channels |
-| Camera | Take photos for call documentation |
-| Photos Library | Attach images to calls |
-| Bluetooth | BLE PTT headset connectivity |
+## Related Documentation
 
-**Background Modes**: remote-notification, audio, bluetooth-central, voip
-
-**Entitlements** (production): Critical alerts and time-sensitive notifications
-
-### Android Permissions
-| Permission | Reason |
-|------------|--------|
-| Fine/Coarse Location | GPS tracking for map and personnel positioning |
-| Background Location | Background GPS tracking |
-| Record Audio | Microphone input for PTT voice |
-| Capture Audio Output | Audio routing for PTT/voice |
-| Post Notifications | Push notifications (Android 13+) |
-| Wake Lock | Keep device awake for active calls/PTT |
-| Foreground Service | Background location tracking |
-| Foreground Service (Microphone) | Background PTT voice |
-| Foreground Service (Connected Device) | Background BLE headset |
-| Foreground Service (Media Playback) | Background audio stream playback |
-| Phone / CallKeep | System call integration for background audio |
+- [Apps Overview](overview) — Compare all five Resgrid apps to see which app fits each role.
+- [Troubleshooting: Notifications & Alerts](../troubleshooting/notifications-and-alerts) — Fix missing push alerts or quiet call sounds.
+- [Troubleshooting: Apps, Offline & Voice](../troubleshooting/apps-offline-and-voice) — Fix stuck offline queues, sync errors, or PTT audio issues.

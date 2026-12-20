@@ -195,7 +195,7 @@ Kit health (from rick1):
 
    ![Resgrid login page served by the kit with no internet](/img/self-hosted/rick-login-offline.png)
 
-4. Choose **Create an account** to create your department, then add personnel, units, stations and roles ([department setup](../configuration/setup)). The kit sends no email, so set each person's password under **Personnel > Add Person**.
+4. Choose **Create an account** to create your department, then add personnel, units, stations and roles ([department setup](../how-tos/setup-department)). The kit sends no email, so set each person's password under **Personnel > Add Person**.
 5. Turn sign-up off: set `RESGRID__SystemBehaviorConfig__AllowSignupWithoutBilling=false` in `.env`, then `./rick.sh sync` and `./rick.sh cluster start`.
 
 Dispatching works exactly as online; calls, statuses and locations update live on every connected screen:

@@ -89,6 +89,8 @@ Without the add-on, choose **Call template**: the call is built from the message
 
 ## Text conversations
 
+See [Multilingual dispatch intake](multilingual-dispatch-intake) for optional language support on eligible hosted private numbers.
+
 A text to your [Private Inbound Dispatch Number](dedicated-number) does more than create a pending call: it opens a **text conversation** with the texter, continued from the main Resgrid number. Enhanced AI or a dispatcher talks with them while the call is being worked, and everything they write is added to the call's notes. See [Private Inbound Dispatch Number → Text conversations](dedicated-number#text-conversations).
 
 ![View Call for a call from the Private Inbound Dispatch Number: the via banner and the Text conversation panel with the texter's messages, the welcome and a dispatcher reply](/img/web-app/intake-channels/view-call-text-thread.png)

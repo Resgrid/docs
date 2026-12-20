@@ -11,6 +11,8 @@ The data comes from public NOAA services, so it covers **United States waters on
 
 **Department menu → Marine Conditions.** The menu item appears for every member once a station has sources, and for department admins of a department whose [operating profile](department-settings.md) includes *Lifeguard and aquatic safety* so they can set it up.
 
+![Marine Conditions dashboard showing NOAA buoy, tide, and surf zone forecast sources](/img/web-app/marine-conditions/index.png)
+
 ## What it shows
 
 For each station with sources, in name order:

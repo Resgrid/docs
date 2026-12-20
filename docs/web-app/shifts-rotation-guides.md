@@ -17,7 +17,7 @@ Each guide follows the same order: the pattern, one shift per crew with its anch
 
 | What | Where | Why |
 |---|---|---|
-| **Manage rotations** (147) | Department menu → Security and Permissions | Patterns, a shift's rotation, relief days and positions. With no saved rule, department admins only. Patterns and role coverage need someone not limited to a group ([Permissions](../configuration/permissions.md)). |
+| **Manage rotations** (147) | Department menu → Security and Permissions | Patterns, a shift's rotation, relief days and positions. With no saved rule, department admins only. Patterns and role coverage need someone not limited to a group ([Permissions](security-permissions)). |
 | A role for every seat | Personnel → Roles | Positions are filled by role. Give each role its **Required certifications** ([role requirements](business-ops/certifications.md#3-role-requirements)): the seat check reads them. |
 | Each crew's members on its shift | The shift's groups | Seats are filled from the shift day's roster: the members on the shift's groups, sign-ups and trades. |
 | **Certification checks** | Shifts → Roster Settings | *Warn* (default) lets each position choose Warn or Block. *Block* makes every seat Block. *Off* skips the check ([Roster settings](shifts.md#roster-settings)). |
@@ -32,6 +32,8 @@ Rotations are on for every department (feature flag `Shifts.Rotations`).
 ### 1. Pattern {#fire-pattern}
 
 On **Shifts → Rotations**, under **Presets**, press **Use** beside **24/48 with Kelly days**. It fills in a 3-day cycle, crews **A, B, C** and one 24-hour tour (`W`, from 07:00) per crew: A on cycle day 1, B on day 2 and C on day 3. Rename the crews if you call your platoons something else (for example *Red, Black, Gold*). **Check** should show one crew on every day and no gap days. Then **Save pattern**.
+
+![Shift Rotations screen showing rotation presets including 24/48 with Kelly days, Pitman 2-2-3, and DuPont](/img/web-app/shifts/rotations.png)
 
 The plain **24/48** preset generates the same days. The Kelly preset's help reminds you to add the relief rule, which you set on each shift in step 3.
 

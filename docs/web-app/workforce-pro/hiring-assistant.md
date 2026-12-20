@@ -20,7 +20,7 @@ Operators roll the Hiring Assistant out with the flag `Workforce.HiringAssistant
 
 **Where to find it:** managers open **Callback lists** from **Shifts → Callbacks**. Ranked callbacks, overtime postings and forced hire start from a vacancy on **Callbacks**. Every member sees their own place under **My lists**, next to **My offers**.
 
-<!-- Screenshots pending for this page: list index, list editor, ranking, ranked start preview, forced hire preview, replay, My lists, metrics. -->
+![Callback lists overview in Workforce Pro Hiring Assistant](/img/web-app/workforce-pro/hiring-lists.png)
 
 ## Who can do what {#who-can-do-what}
 
@@ -46,7 +46,7 @@ A list is a named ranking of members with its own rules:
 
 Every saved change gives the list a new version. Snapshots and ledger rows record the version they used.
 
-<!-- SHOT: /img/web-app/workforce-pro/hiring-list-editor.png | List editor with style, seed, fills, eligibility, charge policy, resets and fallback chain | /User/CallbackLists | not taken: screenshots pending -->
+![Callback list editor showing list style, seed order, fills, eligibility, charge policy, and fallback rules](/img/web-app/workforce-pro/hiring-list-editor.png)
 
 ### Styles {#styles}
 
@@ -189,8 +189,6 @@ The preview shows the chain, the members in offer order with their list place an
 - **Evidence first.** At the start Resgrid seals a [snapshot](#snapshots-and-replay) of each chain list's ranking as used. Every offer records its list, its place on the list and its snapshot.
 - Every offer, answer, no answer and contact error is charged under the list's [charge policy](#charge-policy).
 
-<!-- SHOT: /img/web-app/workforce-pro/hiring-ranked-preview.png | Ranked callback preview with the chain, members in list order with their wave, and members passed over with the reason | /User/ShiftCallbacks | not taken: screenshots pending -->
-
 ### Several vacancies at once {#several-vacancies-at-once}
 
 Start one ranked callback for up to 10 vacancies, for example several seats on the same day at different stations. Each member hears once, with one message for the whole batch, and picks the seat (work site or position) they want under **My offers**. Accepting one seat withdraws the member's other offers of the batch; declining declines them all. A refusal is charged once, when the member's last open offer of the batch closes, at the most hours offered to them across it.
@@ -224,8 +222,6 @@ A forced hire charges no hours unless the list's **Forced hire** hours say other
 When the system forces a seat (an [escalation](#escalation) or the last step of a fallback chain), it takes the next member and passes over anyone a labor rule would stop.
 
 Forced hire is audited (*Forced hire assigned*) and raises **Vacancy filled** (347, with `filled_via` *ForcedHire*) and **Forced hire assigned** (364).
-
-<!-- SHOT: /img/web-app/workforce-pro/hiring-forced-hire.png | Forced hire preview with the next member on the mandatory list and the members passed over | /User/ShiftCallbacks | not taken: screenshots pending -->
 
 ## Escalation {#escalation}
 
@@ -286,7 +282,7 @@ Every member sees, for each list they are on:
 
 **Offer history** lists their callback offers with the list, the vacancy and the outcome. Members never see another member's place or charges. **My lists** stays readable after a lapse. A member's own data download always includes their list settings and ledger rows (`callback_lists.json`), whatever the flag or the add-on's state.
 
-<!-- SHOT: /img/web-app/workforce-pro/hiring-my-lists.png | My lists with the member's place, hours this period and their own charges | /User/CallbackLists | not taken: screenshots pending -->
+![My lists showing a member's ranking position, period hours, and personal offer ledger](/img/web-app/workforce-pro/hiring-my-lists.png)
 
 ## Metrics {#metrics}
 
@@ -298,6 +294,8 @@ Every member sees, for each list they are on:
 - hours offered and hours charged by rank.
 
 Voided rows count for nothing.
+
+![Callback list metrics summarizing fill rates, offer counts, and overtime hours](/img/web-app/workforce-pro/hiring-metrics.png)
 
 **Equalization**, for one list: each member's hours this period, the average, the spread between the most and the least, and the standard deviation. For overtime **worked** compared within each rank, see [Labor analytics → Equalization](./labor-analytics.md#equalization).
 

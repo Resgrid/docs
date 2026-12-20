@@ -27,7 +27,7 @@ These scenarios show which [modes](index.md#the-five-modes) to run for each kind
 The sample configurations are `relay.user.json` fragments (what the desktop app saves) or `RESGRID__RELAY__` environment files for Linux and Docker. Every sample also needs the [Resgrid credentials](connect-to-resgrid.md); they are left out to keep the samples short.
 
 :::warning Radio licensing
-The radio bridge puts what app users say on the air. Only bridge a channel or talk group your members are allowed to transmit on, and check the rules of the radio service. Amateur and GMRS rules, for example, restrict connecting a radio to the internet and passing other people's traffic. To let members only **listen** to a channel, use a Resgrid [audio stream](../../configuration/audio.md#audio-streams) instead of a bridge.
+The radio bridge puts what app users say on the air. Only bridge a channel or talk group your members are allowed to transmit on, and check the rules of the radio service. Amateur and GMRS rules, for example, restrict connecting a radio to the internet and passing other people's traffic. To let members only **listen** to a channel, use a Resgrid [audio stream](../../web-app/voice-audio#audio-streams) instead of a bridge.
 :::
 
 ## Fire departments
@@ -36,7 +36,7 @@ The radio bridge puts what app users say on the air. Only bridge a channel or ta
 
 **What to run.**
 
-- **SMTP dispatch** (or Resgrid's own [Call Import](../../configuration/call-import.md)): the CAD emails `station1@groups.your-fd.org` and `station2@groups.your-fd.org`, and each email becomes a call for that station, with the run card attached.
+- **SMTP dispatch** (or Resgrid's own [Call Import](../../web-app/call-import)): the CAD emails `station1@groups.your-fd.org` and `station2@groups.your-fd.org`, and each email becomes a call for that station, with the run card attached.
 - **Tone detect** as a backup that doesn't depend on email: a scanner on the county fire channel, a watcher per station, and the voice dispatch attached to the call. If the CAD email arrives as well, you get two calls; use tone detect where the county doesn't email, or for the stations it doesn't email.
 - **Radio bridge** on the department's fireground channel, so officers in the Responder or Dispatch app hear and talk with crews on portables.
 - **Dispatch tone-out** on a *Station Alerting* PTT channel, so members with the app open hear each new call read out.

@@ -1,92 +1,204 @@
 ---
-sidebar_position: 12
+sidebar_position: 14
 title: Contract Services Provider
 ---
 
-# Setting Up a Contract Services Provider
+# Empty-to-Live Guide: Contract Services Provider
 
-For companies that send people and equipment out **under contract and get paid for it**: wildland fire contractors (engines, hand crews, water tenders, dozers), private fire-protection and standby companies, private ambulance and event-medical providers, and specialized rescue or safety contractors. The operational side (calls, units, personnel, statuses, checklists, records) follows the [fire](fire-department), [EMS](ems-agency) or [security](security-and-facilities) guide; this guide covers the **business** side that runs on the [Business Ops](../web-app/business-ops/overview) modules.
+This step-by-step guide takes a brand-new, empty Resgrid department and sets up the **complete operational and commercial contracting workflow** for organizations that deploy crews, engines, or specialized teams under contract and bill for their work — including **wildland fire contractors (engines, hand crews, water tenders, dozers, fallers), private fire-protection and standby companies, contract ambulance and event-medical operators, and specialized industrial rescue contractors**.
 
-In Resgrid a **customer or agency is a contact with a billing profile**, a **resource order or event is a bid**, the work is a **deployment with a call**, each day is a **daily time report**, and payment is an **invoice with a packet**.
+Every relevant core module (included free on every Resgrid plan) and optional **Paid Add-On** — especially **Business Ops** (Rate Schedules, Contracts, Quotes/Bids, Deployment Wizard, Invoicing, Online Payments, Cal OES MARS, and Labor & Field Costing), **Readiness Pro**, **Workforce Pro**, **LMS**, and **Push-to-Talk (PTT) / Relay** — has its own dedicated section explaining **why it is valuable for a contracting company**, **how to configure it**, and where to read the full setup & usage guide.
 
-## What you will end up with
+*(For specialized fire, ambulance, or site-security dispatch details, pair this guide with [Career & Combination Fire](fire-department), [Private EMS & IFT](private-ems-transport), or [Security & Facilities](security-and-facilities).)*
 
-| Piece | You will have |
-|---|---|
-| Certifications | Every crew member's qualifications with expiry, enforced on the roles that seat them. |
-| Rate schedules | Your rate tables per season / customer, explicit dollars per band. |
-| Contracts | One per agency or client, with document requirements and compliance documents kept current. |
-| Bids → deployments | A quote that becomes the call, the deployment and the roster in one step. |
-| Time and expenses | Crews file daily time reports and receipts from the apps; an approver signs them off. |
-| Invoices | Generated from approved time, sent with the packet, paid by cheque, ACH or online. |
-| Costs | What each job cost you and the margin it made. |
+---
 
-## 1 — Department settings and add-on
+## How Resgrid Maps to Contract Services Operations
 
-| Setting | Value |
-|---|---|
-| Time zone | Your home base; deployments carry their own incident time zone. |
-| Modules | Shifts, Checklists, Inventory, Records on; **Business Ops on**. |
-| Add-on | **Subscription and Billing → Business Ops → Buy** (managing member). Certifications and Deployment Finance are free; everything else here needs it. |
-| Flags | `Operations.Deployments`, `Business.Operations`, `Invoicing.CustomerInvoicing`, `Invoicing.ContractorBilling` (and `Invoicing.OnlinePayments` if you want pay links) — hosted customers ask support; self-hosted operators use `Resgrid.Console --FeatureFlags`. |
-| Permissions | *Manage deployments* and *Approve time reports* → operations managers; *Manage bids* / *Manage contracts* / *Manage invoicing* → the office; *View invoicing* → owners. |
-| Billing settings | Invoicing → Billing settings: legal name, remit-to address, tax registration(s), SAM UEI / CAGE / workers' comp account, invoice footer. |
+| Your Contracting Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Home Base / Equipment Yard / Staging Base** | **Station Groups** (`Groups`) | Stores physical yard/shop addresses, geofences, station apparatus, and stockrooms. |
+| **Crew Division / Hand Crew / Strike Team** | **Organizational Groups** (`Groups`) | Organizes logical crew divisions (*Engine Division*, *Type 2 IA Hand Crew*, *Event Medics*) without requiring a physical address. |
+| **Agency / Client (USFS, VIPR, Utility, Promoter)** | **Contact + Billing Profile** (`Contacts`, `Invoicing`) | Holds AP email, payment terms (Net 30/45), tax rules (including multi-component GST/PST), and default rate schedule. |
+| **Season Rate Agreement / VIPR / EERA Schedule** | **Rate Schedule** (`Business Ops → Rate Schedules`) | Encodes explicit hourly/daily/mileage rates, OT bands (0–8h, 8–14h, 14h+), rounding, minimums, and night/hazard premiums. |
+| **Standing Agreement & COI / Bond / SAM Vault** | **Contracts & Compliance** (`Business Ops → Contracts`) | Links each agency/client contract to its rate schedule, submission email, and required compliance documents with expiry warnings. |
+| **Quote / Resource Order (IROC, VIPR, EMAC)** | **Bids → Deployment Wizard** or **External Orders** | Turns an accepted quote or agency order into the Dispatch Call, Deployment, Certified Roster, and Calendar entry in one step. |
+| **Daily Time Report (DTR), Mileage & Receipts** | **Responder / Unit App → Deployments** | Field crews log daily hours, unpaid breaks, odometer/engine hours, and receipt photos — even offline in remote fire camps — with dual signatures. |
+| **Billing Packet & True Job Margin** | **Invoicing + Field Costing** | Previews billable charges, sends PDF invoices + backup packets, accepts Stripe/ACH/check payments, and compares actual crew/fleet cost against revenue. |
 
-## 2 — Certifications
+---
 
-- **Types** from the template gallery: wildland — NWCG FFT2/FFT1/CRWB/ENGB/DIVS, Red Card, RT-130, WCT, First Aid/CPR; private fire — FF1/FF2, DO-Pumper, Hazmat Ops; ambulance — NREMT + state licences, BLS/ACLS; all — CDL where drivers need it, DOT medical, MVR review. Units: DOT inspection, registration, insurance, pump test.
-- **Role requirements**: *Crew member* = FFT2 + RT-130 + WCT; *Crew boss* = CRWB; *Engine boss* = ENGB; *Paramedic* = NREMT-P + state licence. **Enforce** with a short grace — an agency will refuse an unqualified seat and the deployment wizard flags it in red.
-- Settings: notify holders 60/30/14/7 days and the office with the nightly digest; *Certification Expiring* workflow → training coordinator.
+## Step 1 — Department Identity, Modules, Terminology & Role Separation
 
-## 3 — Customers, contracts and compliance
+### 1.1 Configure Department Settings & Operating Defaults
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)):
 
-- **Contacts**: each agency or client as a *Location or Company* contact with the AP e-mail; **billing profile** with terms (net 30–45), tax treatment (GST + PST components for Canadian agencies), the default rate card for ad-hoc work and the **default rate schedule**.
-- **Compliance documents**: COI (annual, 30-day alert), workers' comp clearance, SAM registration and CAGE code, business licence, bonds — the contracts list warns before they lapse.
-- **Contracts**: one *Standing arrangement* per agency (VIPR region, BCWS, state forestry, municipality) with the season's rate schedule, terms, **invoice submission e-mail**, max deployment days, response time and point of hire; document requirements: COI + WCB at *Deployment start*, signed DTR at *Daily time report*, packet at *Invoice submission*. Activate it.
+| Setting | Recommended Value | What It Does & How It Impacts Your Company |
+|---|---|---|
+| **Organization Type** | *Contract Services* (or *Wildland Fire*, *Private EMS*) | Tailors Admin Assist checks and starter templates to contracting workflows. |
+| **Time Zone & 24-Hour Time** | Home office zone + **24-Hour On** | Standardizes shift tickets, Daily Time Reports (DTRs), and IROC/VIPR dispatch timestamps in 24-hour military time. |
+| **Disable Auto-Available** | **On** | Critical for contractors: prevents deployed crews on 14-day assignments from resetting back to *Available* after 1 hour. |
+| **Security Policy** | Require **2FA / MFA** for Operations Managers & Billing Staff | Protects client contracts, employee pay rates, invoicing data, and Stripe payout configuration. |
 
-## 4 — Rate schedules
+### 1.2 Modules, Terminology & Clean Duty Separation
+Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)** and **[Configuring Security, Permissions & Access](../how-tos/security-and-permissions)**:
+- **Modules:** Turn **On** Dispatch, Units, Personnel, Shifts, Mapping, Checklists, Inventory, Records, Business Ops, Documents, and Calendar.
+- **Terminology (Optional):** Rename *Stations* → **Yards / Bases**, *Calls* → **Deployments / Assignments**, or *Members* → **Crew**.
+- **Security & Permissions (Separate Field Ops from Office Billing):**
+  - **Operations Managers / Superintendents:** Grant *Manage Deployments*, *Approve Time Reports*, *Create Call*, and *Manage Shifts*.
+  - **Office / Billing Administrators:** Grant *Manage Bids, Contracts & Invoicing* and *Manage Certifications*.
+  - **Company Owners / Executives:** Grant *Department Admin* + *View Invoicing* + *View Labor & Field Costing*.
+  - **Crew Bosses / Engine Bosses:** Grant *Group Admin* for their assigned crew/yard and *Log Unit Status*.
 
-One schedule per season or per agency rate agreement (**clone** last season's and change *effective on*):
+---
 
-- **Policy**: 30-minute rounding, overtime basis *consecutive hours*, 4-hour cancellation minimum, unsafe stand-down 8 h, travel cap 12 h/day, no-clear-8 carry-over on, portal-to-portal only where the contract says so, fuel deduction per litre if the agency supplies fuel.
-- **Premiums**: *Night*, *Hazard*, *Lead* as flat hourly adders per band.
-- **Entries**: personnel per certification code (FFT2, FFT1, CRWB, ENGB, EMT, PARAMEDIC) with deployment 0–8 h, OT1 8–14 h, OT2 14 h+; crew family `type2-crew` sizes 4/6/8 with daily tiers and required certifications; vehicles (engine, tender, dozer, ambulance) daily + mileage with free km; equipment (chainsaw, pump, monitor) daily; service lines (mobilization fee).
+## Step 2 — Yards, Crew Divisions, Roles, Apparatus & Mobile Apps
 
-## 5 — Bids and deployments
+### 2.1 Create Yards (Station Groups) & Crew Divisions (Organizational Groups)
+Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
+1. Create a **Station Group** for each physical equipment yard, shop, or regional base (*Main Yard — Medford*, *Northern Base — Missoula*) with its street address and geofence. Assign apparatus and stockroom inventory to the yard where they stage.
+2. Create **Organizational Groups** for mobile divisions that move from incident to incident (*Type 6 Engine Division*, *Water Tender Division*, *20-Person Hand Crew*, *Event Standby Medics*), naming each division superintendent as **Group Admin**.
 
-1. **Bid** per resource order or event: customer, contract, lines from the schedule (crew × hours/day × days, engine, mileage), valid until, requested window, delivery location; **Send bid** as PDF.
-2. **Mark as accepted** → **Schedule deployment call**: the wizard sets the call, ticks the units, seats the crew (certification colours and overlapping deployments visible), equipment, rates & premiums, and creates the call + deployment + roster + calendar item.
-3. Agency-ordered work without a bid: **Deployments → New Deployment** (*Billable*, contact, contract, identifiers), or **Deployments → External orders → New external order** when the agency sent a resource order (IROC, VIPR, EMAC); the order creates the linked deployment.
+### 2.2 Set Up Qualification Roles, Unit Types, Call Types & Custom Statuses
+Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
+- **Personnel Roles (used both for mobilization and mandatory certification checks!):**
+  - *Wildland:* `ENGB` (Engine Boss), `CRWB` (Crew Boss), `FFT1` (Squad Boss), `FFT2` (Firefighter), `Tender Operator`, `EMT-F`, `Operations Manager`, `Billing Admin`.
+  - *Private Standby / Medical / Rescue:* `Lead Paramedic`, `EMT`, `Safety Standby Tech`, `Rescue Tech`, `Site Supervisor`.
+- **Unit Types:** *Type 3 Engine*, *Type 6 Engine*, *Tactical Water Tender*, *Crew Carrier*, *Support Pickup*, *Event Ambulance*, *Rescue Trailer*.
+- **Call Types:** *Wildland Resource Order*, *Prescribed Burn / Rx*, *Standby / Event Protection*, *Industrial Turnaround Standby*, *Emergency Mobilization*, *Pre-Season Inspection*.
+- **Custom Statuses (with Exact Base Types):**
+  - **Personnel:** *Available for Dispatch* (`Available`), *Mobilizing* (`Responding`, Destination: *Calls*), *Deployed / On Assignment* (`On Scene`), *R&R / Mandatory Rest* (`Unavailable`), *Off-Season* (`Unavailable`).
+  - **Units:** *Available (Ready in Yard)* (`Available`), *En Route to Incident* (`Responding`, Destination: *Calls*), *Assigned / On Fireline* (`On Scene`), *Demobilizing* (`Returning`), *Out of Service / Red-Tagged* (`Maintenance`, Note **Required**).
 
-## 6 — Time, expenses and approval
+### 2.3 Add Apparatus, Invite Seasonal/Core Crews & Roll Out Apps
+Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)**:
+- Add every engine, tender, crew carrier, and support truck with exact seat roles (*Engine Boss*, *Driver/Operator*, *FFT2*) so crew staffing and billing tie directly to each vehicle.
+- Use **Bulk CSV Import** at the start of fire/event season to onboard dozens of seasonal crew members in minutes, and verify every member's mobile number and email ([Contact Verification](../web-app/contact-verification)).
+- **Deploy the right apps to every role:**
+  - **Every Crew Member → [Responder App](../apps/responder):** Availability toggles, mobilization alerts, personal certifications, and individual Daily Time Reports (DTRs) — works offline in remote camps.
+  - **Every Engine / Tender / Crew Carrier → [Unit App](../apps/unit):** Whole-crew apparatus DTRs, vehicle odometer/engine-hour/fuel usage, pre-trip mobilization checklists, and live GPS tracking.
+  - **Strike Team / Task Force Leaders → [Incident Command (IC) App](../apps/ic):** Multi-crew field accountability and tactical board on large contract assignments.
+  - **Home Office Dispatch & Yard Wall → [Dispatch App](../apps/dispatch) + [Big Board](../apps/big-board):** Live board showing every deployed engine, crew assignment, remaining 14-day assignment countdown, and yard availability.
 
-- Crews use the **Responder** app (own row) or the **Unit** app (whole crew) to file the **daily time report** each day — deployment / standby / travel entries, breaks, km, no-clear-8 and stand-down flags — and to log **usage** (odometer, engine hours, fuel) and **expenses** with receipts (per diems with meal codes, accommodation, fuel, ferry).
-- The crew boss **signs as contractor** and records the **customer signer name** from the paper DTR.
-- An operations manager with *Approve time reports* approves each report (or voids it with a reason); *Time Report Submitted* workflow → approver channel.
-- Files: signed service requests, agency forms and manifests on the deployment's **Files** tab; **File manifest PDF** at mobilization.
+---
 
-## 7 — Invoicing and collection
+## Step 3 — Core Operational Features for Contractors (Included Free)
 
-- **Billing tab → Charge preview** weekly (or at demobilization): fix anything listed as unpriced, then **Generate invoice**; review the draft, **Send with packet** to the contract's submission e-mail.
-- Ad-hoc jobs: **Invoicing → New invoice → Add call** with the rate card.
-- **Record payment** for cheques / ACH; connect **Stripe** under Billing settings → Online payments so private clients pay from the link.
-- **Aging** weekly; workflow *Invoice Overdue* → owner; the deployment-finance digest lists approved time unbilled for 21 days.
+These essential contracting tools are **included free on every Resgrid plan** (no paid add-on required):
 
-## 8 — Costs and margin
+### 3.1 Enforced Crew & Apparatus Certifications (Included Free)
+**Why it matters for Contractors:** An agency inspector at fire camp or an industrial site gate will reject an engine or hand crew on arrival if even one person's Red Card, RT-130, Work Capacity Test, CDL, or vehicle DOT inspection has expired — costing you thousands in lost mobilization and daily guarantee revenue.
 
-- **Labor & Costing**: employee compensation profiles (hourly base, OT multipliers, per-OT-hour components, employer costs) or a department default for estimates; **resource cost profiles** for every engine and tender (acquisition cost, life, fuel per mile, maintenance from work orders).
-- **Cost runs**: *Estimate bid cost* before quoting; *Calculate deployment cost* with revenue source *Customer invoice* before sending the invoice — the **Internal cost** tab on the deployment shows estimate vs. actual.
+**How to configure it:** Open **Business Ops → Certifications** ([Certifications](../web-app/business-ops/certifications)):
+1. **Load from the Template Gallery:** Pick pre-built regional certification templates:
+   - *Wildland:* NWCG `FFT2`, `FFT1`, `CRWB`, `ENGB`, `DIVS`, Red Card, Annual `RT-130`, Work Capacity Test (Pack Test), First Aid/CPR.
+   - *Private Fire / EMS / Standby:* FF1/FF2, Driver/Operator, NREMT + State Licenses, BLS/ACLS, Confined-Space/HAZWOPER.
+   - *Fleet & Drivers:* CDL Class A/B, DOT Medical Card, Annual MVR Review, DOT Vehicle Inspection, Registration, Insurance, NFPA Pump Test.
+2. **Enforce on Seat Roles & Units:** Map required credentials to each Personnel Role (e.g., *Engine Boss* = `ENGB` + `RT-130` + `WCT` + `CDL`) and each Unit Type (*Type 6 Engine* = `DOT Annual` + `Insurance` + `Pump Test`) and set enforcement to **Enforce** so mobilization workflows flag unqualified seats in red *before* trucks roll out of the yard.
+3. **Automate Expiry Alerts:** Turn on holder warnings at **60 / 30 / 14 / 7 days**, enable the nightly office compliance digest, and check the **Compliance Report** every Monday before dispatching crews.
 
-## Using Resgrid Relay
+![Certifications Compliance Report highlighting expiring and non-compliant crew and vehicle credentials before mobilization](/img/web-app/certifications/compliance-report.png)
 
-Relay can turn the assignments agencies email to a group address per crew into calls, join your company's LTE push-to-talk talk group to Resgrid PTT through a cabled **donor radio** so the office talks with crews from the app, and **record** transmissions for contract compliance. See [Relay for contract services](../apps/relay/use-cases.md#contract-services).
+*Full setup & usage guide:* [Certifications](../web-app/business-ops/certifications)
 
-## First-week checklist
+### 3.2 Free Deployment Finance, External Resource Orders & Offline Field DTRs (Included Free)
+**Why it matters for Contractors:** Even before you activate automated invoicing, Resgrid includes free **Deployment Finance** so field crews can stop losing paper shift tickets (OF-288 / OF-297) and soggy gas receipts in truck cabs.
 
-- [ ] Business Ops add-on active; billing settings filled in
-- [ ] Certification types added; role requirements enforced; every crew member's cards entered
-- [ ] Compliance documents uploaded with alert leads
-- [ ] One contract active with its rate schedule; a second schedule cloned for the next season
-- [ ] Bid → accept → wizard → deployment tested; crew filed a DTR from the app; report approved
-- [ ] Charge preview checked; invoice generated and sent with packet to yourself
-- [ ] Stripe connected (if collecting online); a test pay link opened
+**How to configure it:** Open **Business Ops → Deployments** ([Deployment Finance](../web-app/business-ops/deployment-finance)):
+1. **Create Deployments from Agency Resource Orders:** For agency resource orders without a prior quote (IROC, VIPR, EMAC, or utility standby dispatch), open **Business Ops → Deployments → External Orders → New External Order** and enter the agency order number (`E-142`), incident name, and assigned units/crew. Resgrid creates the linked Dispatch Call and Deployment automatically.
+2. **Capture Daily Time Reports (DTRs), Equipment Usage & Receipts Offline:**
+   - Crew members submit individual rows from **[Responder](../apps/responder)**, or Engine/Crew Bosses submit whole-crew apparatus DTRs from **[Unit](../apps/unit)** covering *Deployment*, *Standby*, and *Travel* hours, unpaid meal breaks, mileage, no-clear-8 flags, vehicle odometer/engine-hour/fuel usage, and photographed receipts — even with zero cell signal.
+   - Crew bosses sign digitally as contractor and capture the agency/client supervisor's signature right on the tablet; Operations Managers review and approve (or void with reason) from the Web System.
+3. **Generate the Mobilization Packet:** From the deployment's **Files** tab, export the **File Manifest PDF** containing your roster, crew qualifications, and vehicle documents for check-in at incident base.
+
+*Full setup & usage guide:* [Deployment Finance](../web-app/business-ops/deployment-finance) · [Signatures](../web-app/signatures/index.md)
+
+### 3.3 Mobilization Checklists, Inventory, Shifts & Pre-Deployment Readiness (Included Free)
+**Why it matters for Contractors:** Ready-to-roll apparatus, complete cache kits (chainsaws, hose packs, shelters, medical bags), and accurate on-call availability rosters let you accept short-notice agency resource orders inside a 2-hour mobilization window.
+
+**How to configure it:**
+1. **Mobilization & Pre-Trip Checklists (`Checklists`):** Build a *Pre-Mobilization Truck & Equipment Inspection* (signed by Engine Boss) and a *Demobilization Restock & Damage Check* linked to every unit type.
+2. **Equipment & Cache Inventory (`Inventory`):** Track fire shelters, Nomex PPE, chainsaws, Mark-3 pumps, radios, and expendable medical supplies by yard and by engine, with low-stock alerts so nothing is missing when a resource order hits.
+3. **Availability Roster & Callbacks (`Shifts` & `Callbacks`):** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)** to run **Signup Shifts** for seasonal availability windows (e.g., *Available for 14-Day Dispatch — Week of July 15*) and use [Callbacks & Emergency Recall](callbacks-and-emergency-recall) to fill emergency crew seats in minutes.
+4. **Incident & Safety Records (`Records`):** Record field incidents, vehicle near-misses, and crew debriefs under [Records](../web-app/records/overview).
+
+*Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Shifts](../web-app/shifts) · [Callbacks & Emergency Recall](callbacks-and-emergency-recall)
+
+---
+
+## Step 4 — Optional Paid Add-Ons Valuable for Contract Services Providers
+
+Manage optional add-ons under **Department Menu → Subscription & Billing** ([Subscription & Billing](../web-app/subscription-billing)). For contract services companies, **Business Ops** is the centerpiece commercial suite that turns field operations directly into fast, accurate revenue and real-time profit visibility.
+
+### Paid Add-On: Business Ops — Rate Schedules, Standing Contracts & Compliance Vault — *Essential for Contractors*
+- **Value for Contract Services Providers:** Eliminates error-prone spreadsheets, missed overtime/hazard premiums, and delayed agency payments caused by expired Certificates of Insurance (COIs) or misapplied VIPR/EERA contract rules. Every quote, shift ticket, and invoice automatically enforces the exact contract terms you signed with each agency or corporate customer.
+- **How to configure it:**
+  1. **Activate Business Ops:** Switch on **Business Ops** under **Department Menu → Subscription & Billing**.
+  2. **Client Contacts & Billing Profiles (`Contacts` + `Invoicing`):** Create each agency, utility, or event promoter as a *Location or Company* contact with their Accounts Payable email, then configure their **Billing Profile** (Net 30/45 payment terms, tax rules including multi-component GST/PST, default ad-hoc rate card, and default Rate Schedule).
+  3. **Company Compliance Vault (`Business Ops → Contracts → Compliance`):** Upload your COI, Workers' Compensation clearance, SAM registration / UEI / CAGE code, state business licenses, and surety bonds with **30-day renewal reminders** so Resgrid warns you *before* a compliance gap blocks an invoice.
+  4. **Build Rate Schedules (`Business Ops → Rate Schedules`):** Create one schedule per agency/season (next year, just **Clone** and bump the effective date):
+     - **Policy Rules:** 30-minute rounding, consecutive-hours OT basis, 4-hour cancellation minimum, 8-hour unsafe stand-down guarantee, 12-hour travel cap, no-clear-8 carryover, and agency-supplied fuel deductions.
+     - **Premiums:** Flat hourly adders for *Night*, *Hazard*, and *Lead/Supervisor*.
+     - **Rate Entries:** Personnel by certification code (`FFT2`, `ENGB`, `PARAMEDIC`) across Regular / OT1 / OT2 bands, crew family daily tiers, apparatus daily + mileage (with free miles/km), equipment daily rates, and mobilization/demobilization fees.
+  5. **Activate Standing Contracts (`Business Ops → Contracts`):** Create one *Standing Arrangement* contract per agency/client tying together its Rate Schedule, AP submission email, max deployment days, mobilization response window, and required milestone documents (COI at start, signed DTR daily, full packet at invoice).
+- **Full setup & usage guide:** [Business Ops Overview](../web-app/business-ops/overview) · [Rate Schedules](../web-app/business-ops/rate-schedules) · [Contracts & Compliance](../web-app/business-ops/contracts-and-compliance)
+
+### Paid Add-On: Business Ops — Quotes (Bids) & One-Step Deployment Wizard
+- **Value for Contract Services Providers:** Cuts quoting time from hours to minutes and eliminates double data entry between sales/office and dispatch. The moment a client approves your quote, one guided wizard checks every crew member's certifications and schedule conflicts, locks in agreed pricing, and builds the entire operational deployment automatically.
+- **How to configure & use it:**
+  1. Open **Business Ops → Bids → New**, pick the customer and standing contract, add line items straight from the Rate Schedule (crew × hours/day × days, engine, estimated mileage, mobilization fee), and click **Send Bid** as a branded PDF.
+  2. When awarded, click **Mark as Accepted → Schedule Deployment Call**.
+  3. Step through the **Deployment Wizard** — review automatic certification and double-booking checks, seat personnel onto units, confirm rates/premiums, and click finish to generate the **Dispatch Call**, **Deployment**, **Roster**, and **Calendar Event** simultaneously.
+
+![Deployment Wizard turning an accepted bid into a certified roster, assigned apparatus, locked pricing, and live dispatch call](/img/web-app/bids/wizard.png)
+
+- **Full setup & usage guide:** [Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard)
+
+### Paid Add-On: Business Ops — Contractor Billing, Invoice Packets, Stripe Online Payments & Cal OES MARS
+- **Value for Contract Services Providers:** Cuts weeks off your billing cycle and stops agencies from bouncing incomplete invoices. Instead of manually assembling 60 pages of PDFs after demobilization, Resgrid prices every approved DTR and mileage entry against the contract's Rate Schedule, bundles the invoice with signed shift tickets, receipts, and compliance docs into one packet, lets private clients pay online by card/ACH, and exports state-specific packets like **Cal OES MARS**.
+- **How to configure it:**
+  1. **Billing Identity & Online Payments (`Business Ops → Invoicing → Settings`):** Enter your legal entity name, remit-to address, tax registration numbers, SAM UEI/CAGE/WCB account, invoice footer, and connect **Stripe** if private/commercial customers pay by card or ACH.
+  2. **Charge Preview → Generate Invoice:** Weekly (or at demobilization), open the deployment's **Billing** tab to inspect every auto-calculated charge, fix any unpriced lines, and click **Generate Invoice**.
+  3. **Send with Full Backup Packet:** Review the draft invoice and click **Send with Packet** to deliver the invoice plus signed DTR PDFs, receipts, and required contract milestone attachments straight to the contract's AP email.
+  4. **Aging & Cal OES MARS:** Review **Invoicing → Aging** weekly, enable an *Invoice Overdue* workflow to the owner, and — if you contract with California OES — enable the **Cal OES MARS** billing packet generator.
+
+![Invoicing Settings screen showing company billing details, tax configuration, and Stripe online payment integration](/img/web-app/business-ops/online-payments.png)
+
+![Invoicing list tracking draft, sent, overdue, and paid contractor invoices across active deployments](/img/web-app/invoicing/index.png)
+
+- **Full setup & usage guide:** [Contractor Billing](../web-app/business-ops/contractor-billing) · [Invoicing](../web-app/business-ops/invoicing) · [Online Payments](../web-app/business-ops/online-payments) · [Cal OES MARS](../web-app/business-ops/cal-oes-mars)
+
+### Paid Add-On: Business Ops — Labor & Field Costing & Pay Data Reporting (True Job Margin)
+- **Value for Contract Services Providers:** Knowing what you *billed* isn't enough — you need to know whether a 14-day assignment actually made money after overtime, employer burden (taxes/workers' comp), per diem, fuel, and apparatus wear. Labor & Field Costing shows estimated margin *before* you send a bid and actual margin *before* you finalize the invoice.
+- **How to configure it:**
+  1. Open **Business Ops → Labor & Costing** and enter employee compensation profiles (base hourly/daily rates, overtime rules, burden percentage) and apparatus/equipment operating cost profiles (daily ownership + per-mile/hour rate).
+  2. Run **Estimate Bid Cost** on quotes to protect your target margin, and run **Calculate Deployment Cost** on active/completed deployments to compare actual crew + vehicle cost side by side against billed revenue.
+  3. If your business operates in jurisdictions with statutory payroll/pay-data filings, configure **Pay Data Reporting** directly from your workforce profiles.
+
+![Deployment Cost Run comparing actual crew labor, burden, and apparatus operating costs against billed contract revenue](/img/web-app/workforce/cost-run.png)
+
+- **Full setup & usage guide:** [Labor & Costing](../web-app/business-ops/workforce) · [Field Costing](../web-app/business-ops/field-costing) · [Pay Data Reporting](../web-app/business-ops/pay-data-reporting)
+
+### Paid Add-On: Readiness Pro (Fleet Work Orders, Engine-Hour PM & Equipment Service)
+- **Value for Contract Services Providers:** A broken pump or overdue DOT/service check on a remote incident takes an engine out of pay status immediately. Readiness Pro ties failed mobilization checklists straight to tracked **Work Orders**, schedules mileage and engine-hour preventive maintenance automatically from field DTR odometer updates, and tracks serialized equipment calibration/service routes.
+- **Full setup & usage guide:** [Work Orders](../web-app/work-orders) · [Equipment Service](../web-app/equipment-service)
+
+### Paid Add-On: Workforce Pro (Officer Check Reviews, Shift Handovers, Time & Pay & Smoke/Injury Exposures)
+- **Value for Contract Services Providers:** Gives field superintendents structured **Shift Handover Logs** across multi-shift deployments, **Supervisor Review** sign-off queues for critical apparatus/safety checks, **Wellness & Exposures** logs for wildland smoke/heat/injury and OSHA reporting, and **Time & Pay** exports for payroll processing.
+- **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Time & Pay](../web-app/workforce-pro/time-and-pay) · [Wellness & Exposures](/web-app/personnel/my-exposures)
+
+### Paid Add-On: LMS Add-On & Push-to-Talk (PTT) / Resgrid Relay
+- **LMS Add-On:** Automates annual **RT-130 Wildland Fire Safety Refreshers**, company safety onboarding, and digital NWCG/company **Task Books** for seasonal hires — auto-granting certifications on completion so crews stay dispatch-ready. *Guide:* [LMS Add-On Overview](../web-app/trainings/lms/index.md) · [Skills & Task Books](../web-app/trainings/skills-and-task-books).
+- **Push-to-Talk (PTT) & Resgrid Relay:** Connects company LTE/VHF push-to-talk radios into Resgrid PTT channels for nationwide convoy and staging communications, with full transmission recording for contract compliance and dispute resolution. *Guide:* [Voice & Audio](../web-app/voice-audio) · [Relay for Contract Services](../apps/relay/use-cases.md#contract-services).
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Department Settings**, **Yards (Station Groups)**, **Crew Divisions (Organizational Groups)**, and **Security & Permissions** cleanly separate field ops from billing staff.
+- [ ] All crew & unit **Certification Types** are set to **Enforce** on seat roles and unit types; company COI, WCB, and SAM documents are uploaded under **Contracts → Compliance**.
+- [ ] **Business Ops** add-on is active, **Invoicing → Settings** has your legal entity, remit-to, and tax rules, and at least one **Rate Schedule** and **Standing Contract** are active.
+- [ ] Full dry run completed: **Bid → Accepted → Deployment Wizard → Responder/Unit DTR (offline test) → Manager Approval → Charge Preview → Invoice PDF with Full Packet**.
+- [ ] **Labor & Field Costing** compensation and vehicle profiles verified on a test Deployment Cost Run; **Stripe** test payment link verified (if collecting online payments).
+
+Need help resolving unpriced billing lines, offline DTR sync, or certification blocks? Visit the [Troubleshooting Hub](../troubleshooting/overview).

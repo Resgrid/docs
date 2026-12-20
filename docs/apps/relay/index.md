@@ -27,7 +27,7 @@ Relay does five different jobs, called **modes**. A machine can run one mode or 
 | `dispatch` | Windows, Linux, macOS, Docker | Tones out each new Resgrid call on a PTT channel: alert tones, then the call read out by Resgrid's text-to-speech. | [Dispatch tone-out](dispatch-tone-out.md) |
 | `audio` | Windows | Listens to a scanner or radio on a sound card for two-tone or single-tone pages and creates a Resgrid call with the recorded dispatch audio attached. | [Tone detect](tone-detect.md) |
 
-The `radio`, `record` and `dispatch` modes are the **voice modes**: they join Resgrid PTT channels, so your department needs the [Push To Talk](../../configuration/audio.md) add-on, and Relay must sign in as a user (see [Connect to Resgrid](connect-to-resgrid.md)).
+The `radio`, `record` and `dispatch` modes are the **voice modes**: they join Resgrid PTT channels, so your department needs the [Push To Talk](../../web-app/voice-audio) add-on, and Relay must sign in as a user (see [Connect to Resgrid](connect-to-resgrid.md)).
 
 ## Which mode do you need?
 
@@ -44,7 +44,7 @@ The `radio`, `record` and `dispatch` modes are the **voice modes**: they join Re
 The [use cases](use-cases.md) page walks through complete setups for fire departments, EMS agencies, search and rescue teams, emergency management, industrial teams and others.
 
 :::tip Resgrid already imports dispatch email
-Every department has a **dispatch import email** address that turns email into calls with no software to run (see [Call Import](../../configuration/call-import.md)). Use Relay's `smtp` mode when you want the dispatch addresses on **your own domain**, need to receive mail on your own network (a CAD that can only reach a local mail server), or run a self-hosted Resgrid installation.
+Every department has a **dispatch import email** address that turns email into calls with no software to run (see [Call Import](../../web-app/call-import)). Use Relay's `smtp` mode when you want the dispatch addresses on **your own domain**, need to receive mail on your own network (a CAD that can only reach a local mail server), or run a self-hosted Resgrid installation.
 :::
 
 ## Desktop app, console or Docker
@@ -65,7 +65,7 @@ All builds are self-contained: you don't need to install .NET.
 
 - A Resgrid department, and a member account for Relay to sign in as. A dedicated account (for example *Relay – Station 1*) makes it clear in Resgrid what Relay created and who is talking on PTT. See [Connect to Resgrid](connect-to-resgrid.md).
 - An API client id and secret, and a refresh token for that account.
-- For the voice modes: the Push To Talk add-on and at least one [voice channel](../../configuration/audio.md#voice-channels).
+- For the voice modes: the Push To Talk add-on and at least one [voice channel](../../web-app/voice-audio#voice-channels).
 - For the radio bridge and tone detect: a Windows PC with the audio and radio interface described on the [radio bridge](radio-bridge.md) and [tone detect](tone-detect.md) pages.
 
 ## Next steps

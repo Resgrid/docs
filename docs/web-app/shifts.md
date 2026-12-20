@@ -266,7 +266,7 @@ The link is shown **only once**, when it is made. If it is lost or someone else 
 
 ### Department feeds, live roster links and station displays
 
-Members allowed to **Share shift rosters** ([permission 152](../configuration/permissions.md#shifts); department admins when no rule is saved) make these on the same page:
+Members allowed to **Share shift rosters** ([permission 152](security-permissions#shifts); department admins when no rule is saved) make these on the same page:
 
 | Kind | What it is | Choices |
 |---|---|---|
@@ -624,7 +624,7 @@ Everyone can see a day's segments. Members who can manage the shift's group add 
 
 **Shifts → Labor Rules** checks sign-ups, assignments, trades and callback offers against work and rest limits. A rule can inform, warn, need a reason, or block. Labor rules are free, part of Shifts, and on for every department (feature flag `Shifts.LaborRules`). Tabs: **Rule sets**, **Opt-outs** and **Overrides**.
 
-Members with **Manage labor rules** (148) add, change, activate and retire rule sets (department admins by default). Members with **Override labor rules** (149) can go past a rule that blocks. See [Permissions](../configuration/permissions.md).
+Members with **Manage labor rules** (148) add, change, activate and retire rule sets (department admins by default). Members with **Override labor rules** (149) can go past a rule that blocks. See [Permissions](security-permissions).
 
 ### Packs
 

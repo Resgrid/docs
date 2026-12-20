@@ -40,16 +40,12 @@ Knowledge answers are part of the **Enhanced AI** add-on ([Plan add-ons](../subs
 4. Read the answer. Each part refers to its **Sources**, listed below it with the kind (*Protocol*, *Protocol file*, *Training*, *Course*, *Document*, *Resgrid Academy*), title, section, *version 2.0*, *in effect since ...* and an excerpt. Select **Open** to go to the exact section.
 5. Select **Helpful** or **Not helpful**. *Not helpful* adds the question to the knowledge gaps report.
 
-<!-- SHOT: /img/web-app/protocols/protocol-knowledge-ask.png | Ask panel on the protocol library with an answer citing two protocol sections | /User/Protocols | not taken: needs Enhanced AI knowledge answers with a configured AI model -->
-
 When two sources disagree, both are shown under *These sources disagree*. Other notices you may see:
 
 - *Doses are quoted exactly as the source writes them. Nothing was calculated. Check the source and your dosing tool.* with **Open the department's dosing tool** when the department has set one;
 - *The search service did not answer in time, so the sources were found by keywords only.*;
 - *Your offline copy of a cited item is older than the version cited.*;
 - *Answered for this call: its protocols, type, priority, determinant and location type.*
-
-<!-- SHOT: /img/web-app/protocols/protocol-knowledge-call.png | Ask about this call panel on View Call answering from the call's cited protocol | /User/Dispatch/ViewCall?callId=5201 | Call 26-341 with CP-10 Chest pain v2.0 cited, determinant CP-E; question "What do we tell the caller while the ambulance is on the way?"; answer citing the After dispatch section; the call context notice below -->
 
 ## What it will not do
 

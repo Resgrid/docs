@@ -353,8 +353,6 @@ In most departments nothing changes. In a department enrolled in [Advanced Data 
 - **Wall display never reveals.** Entering wall display conceals anything revealed and hides the Verify chip.
 - While revealed, those widgets refresh on live events or **Refresh** only, at most every 2 minutes. A widget that needs verification before it can show anything at all reads *Protected data. Verify to view.*
 
-<!-- screenshot: dashboard/protected.png — ADP-enforced department, department admin, before verifying: header chip "Protected data hidden — Verify to reveal"; Inbox widget showing "Protected message" in place of subjects; Personnel Status Board with shield markers in the staffing note column; crop to the header and those two widgets. (Optional second capture after Verify: the same widgets with the "Revealed" badge and the Conceal button.) -->
-
 ## Live updates and refresh
 
 The dashboard opens one live connection for the whole page. Widgets marked **live** refresh within a couple of seconds of a change — new, updated or closed calls; unit and personnel status; staffing; unit crew changes; unit status alerts; run card requirements; incident command; checklists; chat — and a burst of changes (twenty units changing status at once) is combined into one refresh. If the connection drops, widgets show the amber *reconnecting* marker and fall back to their timer, and everything refreshes when it reconnects. Widgets without live events refresh on their interval while the page is visible; a hidden browser tab pauses refreshing and catches up when you come back. **Refresh** in a widget's menu reloads it now.

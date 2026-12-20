@@ -104,7 +104,7 @@ Some event variables are arrays (e.g., `call.unit_dispatches`, `call.notes_list`
 Hover over an array variable to see the child properties available inside each iteration.
 :::
 
-See the [Workflows Configuration](../configuration/workflows) page for the full template variable reference.
+See the [Workflows Configuration](workflows) page for the full template variable reference.
 
 :::tip Escaping values in structured payloads
 Pass free text through `json_escape`, `xml_escape` or `hl7_escape` when you put it inside a JSON string, an XML document or an HL7 v2 field, for example `"notes": "{{ call.notes | json_escape }}"`. A quote or line break in the value then can't break the payload. `fhir_datetime` and `hl7_ts` format a date in UTC for FHIR and HL7. See [Workflow Variables](../reference/workflow-variables#template-helpers).

@@ -37,7 +37,7 @@ Two ways:
 | **Roles** | Tick the [roles](#roles) the person holds. |
 | **Notify user** | Send the welcome email with login details. |
 
-New accounts start with every contact method **pending verification**; the member verifies email and phone from their profile before dispatches and messages are sent to those channels ([contact verification](../configuration/contact-verification)). Adding is blocked when the plan's personnel limit is reached.
+New accounts start with every contact method **pending verification**; the member verifies email and phone from their profile before dispatches and messages are sent to those channels ([contact verification](contact-verification)). Adding is blocked when the plan's personnel limit is reached.
 
 :::tip Have a spreadsheet?
 To bring in a whole roster at once — from a spreadsheet or the system you are leaving — use [Import & Migration](import-and-migration/overview) (**Department menu → Import & Migration**, department administrators, where it is turned on). Every row is checked before anything is saved, and imported people stay dormant until you invite them. See the [People field reference](import-and-migration/people).
@@ -81,6 +81,23 @@ From the personnel list (or the [Dashboard](dashboard)) you can set a member's *
 - **Required certifications** — which [certification](business-ops/certifications) types a member must hold for the role, with any-of groups and a grace period; enforcement (off / warn / enforce) is set under Certifications → Settings.
 
 Roles are used by call dispatch (dispatch to a role), [run cards](run-cards) (role requirements), [notifications](notifications) (low-availability alerts), [shifts](shifts) (role quotas), [checklists](checklists) and [work orders](work-orders) (assignment), [certification requirements](business-ops/certifications#3-role-requirements), deployment seats, security permissions (*Admins + selected roles*) and reports.
+
+### Role order and map icons {#role-order-and-map-icons}
+
+Give a role a **custom map icon** on **Personnel → Manage Roles → Add Role** (or **Edit**). The picker shows the image rules and previews the icon on a light map, dark map, and list before saving (same image rules as [unit and call type icons](mapping#choosing-an-image)).
+
+![Role icon picker](/img/web-app/personnel/role-icon.png)
+
+Because a member can hold multiple roles, their map pin uses the icon of **the first role they hold, in role order, that has an icon**. On **Personnel → Manage Roles**, drag rows or click the order arrows and click **Save order**. Put the highest-priority visibility roles first (for example *Chief Officer* above *Paramedic* above *Firefighter*) so an officer who is also a paramedic displays the officer icon on the map and in the apps.
+
+You can also assign status-specific icons per role (**Edit** → **Status map icons**): while a member is in that status, their pin shows that status icon; otherwise it shows the role icon with a status-colored badge. Role order and icons sync automatically across the web map and the Responder, Unit, IC, and Dispatch apps.
+
+### Roles vs. Groups
+
+| Concept | Purpose | Membership | Example |
+|---|---|---|---|
+| **Role** | Functional capability, qualification, or permission tier | A person can hold **multiple** roles | *Firefighter*, *Paramedic*, *Driver/Operator*, *Dispatcher* |
+| **Group / Station** | Physical location or organizational unit | A person belongs to **one** primary group | *Station 1*, *B Platoon*, *Client Site A* |
 
 ## Ranks
 

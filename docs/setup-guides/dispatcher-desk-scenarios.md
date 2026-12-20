@@ -1,5 +1,5 @@
 ---
-sidebar_position: 13
+sidebar_position: 16
 title: Dispatcher Desk Walkthroughs
 ---
 
@@ -8,6 +8,8 @@ title: Dispatcher Desk Walkthroughs
 The [dispatcher desk](../web-app/dispatcher-desk) offers pending calls, scheduled calls, texts and phone calls to the dispatchers on duty in the [Dispatch app](../apps/dispatch#dispatcher-desk), one at a time, and keeps their breaks covered. These walkthroughs show how eight different kinds of organization set it up, and what a day on the desk looks like for each. Pick the one closest to you; the settings mix and match.
 
 Every setting named here is on **Shifts → Dispatcher Desk → Dispatcher Desk Settings** unless it says otherwise. The full list, with defaults and limits, is in [Desk settings](../web-app/dispatcher-desk#desk-settings).
+
+![Dispatcher Desk Settings screen showing queue routing, break rules, and escalation controls](/img/web-app/dispatcher-desk/desk-settings.png)
 
 ## Before any walkthrough
 

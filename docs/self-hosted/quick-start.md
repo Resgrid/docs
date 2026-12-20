@@ -52,7 +52,7 @@ Open `https://<web hostname>`, choose **Create an account**, and fill in the for
 
 ![Sign up form](/img/self-hosted/sign-up.png)
 
-Then turn self-service sign-up off (`RESGRID__SystemBehaviorConfig__AllowSignupWithoutBilling=false` in `~/resgrid/.env`, then `docker compose up -d`), set up your department ([setup guide](../configuration/setup)) and [connect the mobile apps](./apps).
+Then turn self-service sign-up off (`RESGRID__SystemBehaviorConfig__AllowSignupWithoutBilling=false` in `~/resgrid/.env`, then `docker compose up -d`), set up your department ([setup guide](../how-tos/setup-department)) and [connect the mobile apps](./apps).
 
 ## 5. Keep it running
 

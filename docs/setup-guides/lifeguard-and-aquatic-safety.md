@@ -1,159 +1,198 @@
 ---
-sidebar_position: 8.5
+sidebar_position: 13
 title: Lifeguard & Aquatic Safety
 ---
 
-# Setting Up a Lifeguard or Aquatic Safety Agency
+# Empty-to-Live Guide: Lifeguard & Aquatic Safety Agency
 
-For ocean and lake beach lifeguard agencies, marine safety departments, waterfront and water park operators, and large pool programs. In Resgrid a **beach or pool is a station group**, a **lifeguard tower, rescue watercraft, rescue boat or beach patrol vehicle is a unit**, a **rescue, medical aid or lost child is a call**, and the daily tower log and incident reports are **records**.
+This step-by-step guide takes a brand-new, empty Resgrid department and configures it for an **ocean or lake beach lifeguard agency, marine safety department, waterfront/water-park safety team, or municipal aquatic program** — combining tower/watercraft dispatch, NOAA marine conditions, public beach-flag pages, USLA annual statistics, beach attendance analytics, and automated foot-traffic people counts.
 
-Start by ticking **Lifeguard and aquatic safety** in the [operating profile](../web-app/help-setup#operating-profile) (and *Seasonal* operating hours with your season dates if you are seasonal). Admin Assist then suggests the modules lifeguard agencies use, the lifeguard templates are badged in the protocol, course and training category libraries, and the [department import](../web-app/import-and-migration/configure.md) suggests calling calls *Incidents* and personnel *Lifeguards*. Set the organization type to **Lifeguard and Aquatic Safety** under [Department Settings](../web-app/department-settings#organization-types) (a description only; nothing is hidden by it).
+Every relevant core module and optional **Paid Add-On** (Readiness Pro for saltwater craft/AED maintenance, Workforce Pro for tower handover logs & exposure records, LMS for rookie academies & Junior Guards, PTT/Relay, and Business Ops for aquatic event standbys) has its own dedicated section explaining **why it adds value to an aquatic safety agency**, **how to configure it**, and where to read the full setup & usage guide.
 
-## 1 — Department settings
+---
 
-| Setting | Value |
-|---|---|
-| Time zone, address, map centre | The agency headquarters; centre the map on the beach. |
-| 24-hour time | Your choice; most agencies log rescues to the minute. |
-| [Call numbering](../web-app/department-settings#call-numbering) | Your own incident numbers: pattern `LG-{YYYY}-{SEQ}` with 4 sequence digits writes `LG-2026-0153` and starts again each year (or at your fiscal or season year start). |
-| Staffing reset | At the end of the guarded day → *Off duty*. |
-| Suppress notifications for | *Off duty*. |
-| Mapping settings | Personnel location TTL 15 min; unit (vehicle and watercraft) tracking on. |
-| Modules | Shifts, Checklists, Records, Trainings, Certifications, Inventory and Weather alerts on; Routes on if you run beach patrol routes. |
-| Security policy | View users / units **group only** if several beaches are run by different supervisors; seasonal staff with the *User* role. |
+## How Resgrid Maps to Lifeguard & Aquatic Safety
 
-## 2 — Types
+| Your Lifeguard / Marine Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Beach / Pool / District** | **Station & Organizational Groups** (`Groups`) | Stores each beach's geofence, NOAA buoy/surf zone links, beach captain (Group Admin), and public beach-flag listing. |
+| **Lifeguard Tower / RWC / Rescue Boat / Beach Truck** | **Units** (`Units`) | Tracks fixed towers and GPS-tracked rescue craft/vehicles with required operator seats and cab/tower **Unit** tablets. |
+| **Water Rescue / Lost Child / Medical Aid** | **Calls + Run Cards** | Dispatches closest tower + rescue watercraft + supervisor with coastal weather alerts automatically attached. |
+| **Daily Tower Log & USLA Tallies** | **Records (Lifeguard Pack)** | Tracks daily flags, hourly attendance counts, water rescue details, and one-click USLA annual statistics (CSV/PDF). |
+| **Public Beach Warning Flags & Surf** | **Public Conditions + Marine Conditions** | Publishes live beach flags (*Green / Yellow / Red / Double Red*), NOAA buoy/tide/rip-current data, and embeddable city widgets. |
+| **Beach Crowd / Pool Deck Capacity** | **People Counts** (`Department → People Counts`) | Tracks live zone occupancy from counters or manual tower counts with high-capacity supervisor workflow alerts. |
 
-| Type | Values |
-|---|---|
-| **Unit types** | Lifeguard Tower (class *Rescue*), Rescue Watercraft (*Watercraft*), Rescue Boat (*Watercraft*), Beach Patrol (*Patrol*: truck, UTV or ATV), Supervisor Truck (*Command*). The meaning is suggested from the name. |
-| **Call types** | Water Rescue, Swimmer in Distress, Rip Current Rescue, Submerged Victim / Missing Swimmer, Boat in Distress, Medical Aid – Minor, Medical Aid – Major, Marine Life Sting, Lost Child / Lost Person, Ordinance Enforcement, Lightning – Clear the Water, Public Assist. Classes (*Rescue*, *Medical*, *Law enforcement*, *Disaster / weather*) are suggested from the names. |
-| **Priorities** | Low, Medium, High, Emergency (built-in) are enough; Emergency for any person in the water. |
-| **Certifications** | From the **Lifeguard and aquatic** category of the [certification type templates](../web-app/business-ops/certifications.md): Open Water Lifeguard, Pool / Waterfront Lifeguard, Lifeguard Physical Requalification, Rescue Watercraft Operator, Rescue Boat Operator, Emergency Oxygen Administration, Spinal Injury Management, Lifeguard Instructor; plus BLS (CPR/AED) and NREMT EMR / EMT where your lifeguards hold them. |
+---
 
-## 3 — Groups, roles, statuses
+## Step 1 — Operating Profile, Department Settings & Security
 
-- **Station group per beach or pool** with its address and a geofence; an **organisational group** per district or season crew. Beach supervisors are group admins.
-- **Roles**: Lifeguard, Senior Lifeguard, Lifeguard Supervisor, RWC Operator, Boat Operator, Dispatcher, EMT, Junior Lifeguard Instructor.
-- **Custom statuses** (lifeguard templates):
-  - *Lifeguard Tower* (units): Guarded · Responding · In Water · Water Closed · Unguarded.
-  - *Lifeguard Rescue Craft and Vehicles* (units): Available · On Patrol · Responding · On Scene · Returning · Out of Service.
-  - *Lifeguard* (personnel): On Tower · On Patrol · Responding · In Water · On Break · Off Duty.
-  - Staffing: *On / Off Duty* (On Duty · On Call · On Break · Off Duty).
+### 1.1 Configure Operating Profile & Department Settings
+1. Start in **Admin Assist → Setup Wizard → Department Operating Profile** ([Setup Wizard & Report](../web-app/help-setup#department-operating-profile)): tick **Lifeguard and aquatic safety** (and *Seasonal* with your season dates if you run seasonally). This badges lifeguard templates across Protocols, Trainings, Courses, and Import & Migration.
+2. Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)):
 
-## 4 — Units and the roster
+| Setting | Recommended Value | What It Does & How It Impacts Your Beaches |
+|---|---|---|
+| **Organization Type** | *Lifeguard and Aquatic Safety* | Tags your agency for setup suggestions without restricting any modules. |
+| **Time Zone & 24-Hour Time** | Beach local zone + **24-Hour On** | Logs rescue dispatch-to-water times accurately to the minute. |
+| **Call Numbering** | Pattern `LG-{YYYY}-{SEQ}` (4 digits) | Generates clean annual incident numbers (`LG-2026-0153`) resetting each year or season ([Call Numbering](../web-app/department-settings#call-numbering)). |
+| **Personnel Staffing Reset** | **On** — End of guarded day → *Off Duty* | Automatically transitions guards off duty after towers close so overnight alerts never wake seasonal guards. |
+| **Suppress Notifications For** | Tick **Off Duty** | Keeps off-duty guards quiet between guarded days. |
+| **Personnel Location TTL** | `15` minutes (`Mapping Settings`) | Keeps roving patrol and rescue craft pins accurate on the district map. |
 
-- One unit per **tower** (placed at the tower with its fixed location) and per **rescue craft and vehicle** (GPS tracked from the Unit app or a hardware tracker).
-- **Unit roles** from the lifeguard templates: *Lifeguard Tower* (two Tower Lifeguards), *Rescue Watercraft* (RWC Operator and Rescue Swimmer), *Lifeguard Rescue Boat*, *Beach Patrol Vehicle*. Requiring the certification on the role keeps an unqualified operator off the watercraft.
-- **Editable rosters**: build the season in [Shifts](../web-app/shifts.md) — one shift per beach with the towers' seats, rotating patterns for full-time staff, signups and trades for seasonal staff. Each tower's tablet runs the Unit app and records who is on the tower in its [unit role assignments](../apps/unit.md#unit-role-assignments), so the dispatcher sees who is on which tower.
+### 1.2 Modules, Branding & Permissions
+Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)** and **[Configuring Security, Permissions & Access](../how-tos/security-and-permissions)**:
+- **Modules:** Turn **On** Calls, Mapping, Shifts, Checklists, Records, Trainings, Certifications, Inventory, Weather Alerts, Marine Conditions, Public Conditions, People Counts (and Routes if you patrol beaches).
+- **Security:** Set **View Users / Units** to *Group Only* if separate supervisors manage independent beaches or pools; restrict **Delete Calls / Records** to *Admins only*; set **Dispatch App Login** to *HQ Dispatchers & Supervisors*.
 
-## 5 — Calls and dispatch
+---
 
-- Dispatchers (or the headquarters tower) use the **Dispatch app** or the web; towers can start a call themselves from the Unit or Responder app with the location from the map.
-- **Run cards** from the lifeguard templates: *Water rescue (guarded area)* sends the closest tower and a rescue watercraft, or two towers and a supervisor when no watercraft is within three minutes; *Submerged victim / missing swimmer* sends every close tower, both craft, a rescue boat, a supervisor and an ambulance, with a second level for dive teams and aircraft; *Lost child* and *Medical aid on the beach* send beach patrol.
-- **Command boards** for big incidents: *Submerged Victim Search* (water line search, rescue craft, shoreline search, zone cover, medical) and *Mass Rescue / Multiple Victims*.
-- **Live incident updates**: call notes, status changes and attachments reach every app as they happen; incident chat channels for the crews on the call.
-- **Weather on calls**: with weather alerts on, the alerts for the call location are attached to the call.
+## Step 2 — Beaches, Roles, Aquatic Types, Lifeguard Statuses & Units
 
-## 6 — Records
+### 2.1 Build Beaches (Station Groups) & Districts (Organizational Groups)
+Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
+1. Create **Organizational Groups** for districts or seasonal divisions (*North Coast District*, *Junior Lifeguard Staff*).
+2. Create one **Station Group** per **Beach or Pool** with physical access coordinates, drawn beach-zone **Geofence**, and Beach Captain as **Group Admin**. *(Station Groups link directly to NOAA Marine Conditions and Public Beach Flag listings!)*
 
-From the **Lifeguard and Aquatic Safety Pack** in [Records](../web-app/records/definitions.md):
+### 2.2 Configure Aquatic Types, Roles & Built-In Lifeguard Statuses
+Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
+- **Unit Types:** *Lifeguard Tower* (Class: `Rescue`), *Rescue Watercraft* (`Watercraft`), *Rescue Boat* (`Watercraft`), *Beach Patrol* (`Patrol`), *Supervisor Truck* (`Command`).
+- **Call Types:** *Water Rescue*, *Swimmer in Distress*, *Rip Current Rescue*, *Submerged Victim / Missing Swimmer*, *Boat in Distress*, *Medical Aid – Minor*, *Medical Aid – Major*, *Marine Life Sting*, *Lost Child / Lost Person*, *Ordinance Enforcement*, *Lightning – Clear the Water*, *Public Assist*.
+- **Call Priorities:** Keep *Low / Medium / High / Emergency* — reserve **Emergency** (Critical Alert) for any person in the water.
+- **Personnel Roles:** *Lifeguard*, *Senior Lifeguard*, *Lifeguard Supervisor*, *RWC Operator*, *Boat Operator*, *Dispatcher*, *EMT*, *Junior Lifeguard Instructor*.
+- **Custom Statuses (Apply the Built-In Lifeguard Templates — All Base Types Pre-Mapped!):**
+  - *Lifeguard Tower (Units):* Guarded · Responding · In Water · Water Closed · Unguarded.
+  - *Rescue Craft & Vehicles (Units):* Available · On Patrol · Responding · On Scene · Returning · Out of Service.
+  - *Lifeguard (Personnel):* On Tower · On Patrol · Responding · In Water · On Break · Off Duty.
+  - *Staffing:* On Duty · On Call · On Break · Off Duty.
+
+### 2.3 Add Towers, Rescue Craft, Seasonal Staff & Roll Out Apps
+Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)**:
+- Create one **Unit** per tower (fixed coordinates, *2 Tower Lifeguards* roles) and per rescue watercraft/boat/beach truck (GPS tracked; *RWC* = Operator + Rescue Swimmer).
+- Bulk-import seasonal returning lifeguards via [Import & Migration](../web-app/import-and-migration/overview), verify contacts, and roll out:
+  - **Towers & Rescue Vehicles → [Unit App](../apps/unit):** Guards assign tower seats on the Roles card, tap *In Water* / *On Scene* (driving accurate **Time from Call to Water** metrics!), and submit tower opening & RWC checklists.
+  - **HQ Tower / Dispatch → [Dispatch App](../apps/dispatch) + [Big Board](../apps/big-board):** Dispatch water rescues via lifeguard **Run Cards** (*Water Rescue*, *Submerged Victim*, *Lost Child*) and monitor every tower's guarded status.
+  - **Submerged Victim / Mass Rescue → [Incident Command (IC) App](../apps/ic):** Run *Submerged Victim Search* (water line, rescue craft, shoreline, zone cover, medical) and *Mass Rescue* command boards.
+  - **Every Lifeguard → [Responder App](../apps/responder):** Shift schedules, open shift signups, beach chat channels, emergency alerts, and offline tower logs/rescue reports.
+
+---
+
+## Step 3 — Core Operational Features for Lifeguard & Aquatic Safety (Included Free)
+
+### 3.1 NOAA Marine Conditions & Live Public Beach Warning Flags
+**Why it matters for Aquatic Safety:** Beachgoers constantly check surf height, rip-current risk, and whether lifeguards are on duty before heading to the beach. Automating NOAA feeds and publishing one authoritative public beach-flag widget reduces phone inquiries to HQ and keeps lifeguards and the public aligned.
+
+**How to configure it:**
+1. Open **Department Menu → Marine Conditions → Sources** ([Marine Conditions](../web-app/marine-conditions)) and click **Suggest** on each beach to bind the nearest NOAA buoy, tide station, and surf zone.
+
+![Marine Conditions page displaying live NOAA buoy water temperature, wave height, wind, tide predictions, and rip-current forecast](/img/web-app/marine-conditions/index.png)
+
+2. Open **Department Menu → Public Conditions → Settings** ([Public Conditions](../web-app/public-conditions)):
+   - Tick each beach (station group), set its display order, and verify *Unit types that count* includes **Lifeguard Tower** (so a beach displays *Lifeguard on duty* only while at least one tower has been set *Guarded / Responding / In Water / Water Closed* within the last 12 hours).
+   - Enable **Show marine conditions for each location** and copy the embed code (whitelisting the city's domain under **Websites allowed to embed**) or JSON feed for your municipal website.
+   - Each morning, captains update each beach's warning flag (*Green / Yellow / Red / Double Red*), hazards, and notices; every change is logged under **History**.
+
+![Public Conditions page for setting live warning flags, active hazards, and public notices per beach](/img/web-app/public-conditions/index.png)
+
+*Full setup & usage guide:* [Marine Conditions](../web-app/marine-conditions) · [Public Conditions](../web-app/public-conditions)
+
+### 3.2 Live Beach & Pool Capacity Tracking (People Counts)
+**Why it matters for Aquatic Safety:** Holiday weekends and high-surf afternoons can push crowd density past safe tower ratios fast. Automated people counters or hourly tower counts warn supervisors early so they can open reserve towers or redeploy roving trucks.
+
+**How to configure it:**
+Open **Department Menu → People Counts** ([People Counts](../web-app/people-counts)) to define beach zones or pool decks with capacity thresholds. Connect automatic foot-traffic counters via API key (Resgrid stores counts only — never images or device IDs) or let towers log headcounts, triggering supervisor workflows as zones approach capacity.
+
+![People Counts page tracking live zone occupancy and historical crowd capacity across beaches or facilities](/img/web-app/people-counts/index.png)
+
+*Full setup & usage guide:* [People Counts](../web-app/people-counts)
+
+### 3.3 Seasonal Shifts, Dispatch Run Cards & Coastal Weather Alerts
+**Why it matters for Aquatic Safety:** Managing rotating full-time captains alongside 80 seasonal summer guards — while reacting immediately to coastal lightning and rip-current warnings — requires fast schedules and reliable mass alerts.
+
+**How to configure it:** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)** and **[Dispatch, Call Import & Alerts](../how-tos/first-dispatch-and-notifications)**:
+1. **Season Rosters (`Shifts`):** Build one shift per beach covering tower seats, rotating patterns for full-time guards, and **Signup Shifts** / trade approvals for seasonal staff.
+2. **Lifeguard Run Cards (`Calls → Run Cards`):** Configure cards for *Water Rescue* (closest tower + RWC + Supervisor), *Submerged Victim* (all adjacent towers + RWC + Rescue Boat + EMS), and *Lost Child* (beach sector towers + Beach Patrol).
+3. **Coastal Weather Alerts (`Weather Alerts`):** Subscribe to coastal/marine NWS zones so rip current, high surf, and lightning warnings alert supervisors and attach automatically to calls.
+
+*Full setup & usage guide:* [Shifts](../web-app/shifts) · [Run Cards](../web-app/run-cards) · [Weather Alerts](../web-app/weather-alerts)
+
+### 3.4 Lifeguard Records Pack, USLA Annual Statistics & Beach Analytics
+**Why it matters for Aquatic Safety:** Compiling end-of-season **USLA Annual Statistics** and defending beach-staffing budgets to city council used to take weeks of hand-counting paper tower logs. Resgrid generates both automatically from daily tower logs and individual rescue reports.
+
+**How to configure it:** Enable the **Lifeguard and Aquatic Safety Pack** under [Records → Definitions](../web-app/records/definitions):
 
 | Definition | Use |
 |---|---|
-| *Daily Tower / Beach Activity Log* (Quick entry, prefix DAL) | One per tower or beach per day: hours guarded, flag and conditions (water and air temperature, surf, hazards, water quality), **hourly attendance counts**, and the day's activity counts in the USLA categories. |
-| *Water Rescue Report* (Review required) | Cause (rip current, surf, swiftwater, scuba, other), how the victim was recognized, method and equipment, distances, each victim's outcome. Victim details are restricted, injuries protected. |
-| *Lifeguard Medical Aid* (Review required) | Minor or major aid, complaint, care and disposition, EMS hand-off and refusals. |
-| *Lost / Found Person* | Description, search and reunification; the person and the reporting party are restricted. |
-| *Boat Rescue / Vessel Assist* | Vessel, persons aboard and estimated value. |
-| *Drowning / Fatal or Near-Fatal Incident* (Approval) | Guarded or unguarded, timeline, resuscitation, notifications. |
+| *Daily Tower / Beach Activity Log* (Quick Entry, prefix `DAL`) | One per tower/beach per day: guarded hours, flag & conditions (auto-fill water/air temp & wind via **Fill from marine data**), **hourly attendance counts**, and USLA activity tallies. |
+| *Water Rescue Report* (Review Required) | Cause (rip current, surf, swiftwater, scuba, other), recognition method, equipment, distances, and outcomes (victim details restricted). |
+| *Lifeguard Medical Aid* (Review Required) | Minor or major aid, chief complaint, care, EMS hand-off, and refusals. |
+| *Lost / Found Person* | Description, search actions, and reunification (personal info restricted). |
+| *Boat Rescue / Vessel Assist* | Vessel details, persons aboard, and estimated vessel value. |
+| *Drowning / Fatal or Near-Fatal Incident* (Approval) | Guarded/unguarded status, timeline, resuscitation, and notifications. |
 
-Records can be filled on phones and tablets (offline too) and exported as PDF or CSV.
+#### USLA annual statistics {#usla-annual-statistics}
 
-### USLA annual statistics {#usla-annual-statistics}
+The daily log's count fields follow the United States Lifesaving Association national reporting categories. Open **Records → Saved reports → USLA annual statistics** (available once you publish a Daily Log definition from the pack):
+- **Totals & By Beach:** Sums all *finalized* daily logs for the chosen calendar year (dated by the log's own Date field, so a Dec 31 log entered Jan 3 still counts in December; open drafts are flagged separately).
+- **Individual Reports Cross-Check:** Counts individual Water Rescue, Medical Aid, Lost/Found, Boat Rescue, and Drowning reports alongside the daily log totals — amber variances immediately highlight a missing report or log tally.
+- **CSV / PDF & Annual Email:** Export CSV/PDF for the USLA portal, or schedule *USLA annual statistics* under **Profile → Reporting → Add scheduled report** (e.g., January 5 for the prior year, or weekly in-season for year-to-date).
 
-The daily log's count fields follow the categories the United States Lifesaving Association publishes in its national statistics: beach attendance, rescues (with the rip current / surf / swiftwater / scuba / other split), preventive actions, medical aids (minor and major), boat rescues, boat passengers, vessel value, drownings guarded and unguarded, lost and found persons, enforcement actions, public safety lectures and students attending.
+#### Beach attendance and activity {#beach-attendance-and-activity}
 
-**Records → Saved reports → USLA annual statistics** (shown once you have a daily log definition from the pack) adds them up for you:
+Open **Records → Saved reports → Beach attendance and activity** to answer chief and city-council staffing questions:
+- **Attendance & Heat Map:** Combines daily attendance estimates with hourly *Attendance counts* rows into day-by-hour heat maps (have towers count on the hour).
+- **Rates per 100,000 Attendance:** Standard USLA comparison metric across beaches, broken down by warning flag, hazard, and rescue cause.
+- **Time from Call to Water:** Links each *Water Rescue Report* to its Call; when lifeguards set **In Water** (towers) or **On Scene** (rescue craft), Resgrid reports median and 90th-percentile dispatch-to-water times ([Time from call to water](../web-app/records/reports-and-exports#time-from-call-to-water)).
+- **Year-over-Year & Export:** Compares the current season side-by-side against the same dates last year with one-click CSV and PDF exports.
 
-- **Totals** for the chosen calendar year (the current year runs to today), summed from the *finalized* daily logs dated in the year. The log's own *Date* decides the year, so a December 31 log entered on January 3 still counts in December. Drafts are not counted; the page says how many are still open.
-- **By beach / station**: the same totals for each beach named on the logs.
-- **Individual reports**: each category counted again from the water rescue (persons rescued, by cause), medical aid (minor or major), lost and found person, boat rescue (rescues, persons aboard, vessel value) and drowning (fatal, guarded or unguarded) reports of the same period. It is a check, not part of the totals; a figure in amber differs from the log total, which usually means a report or a log entry is missing. Attendance, preventive actions, enforcement actions and lectures come only from the logs.
-- **CSV** and **PDF** (with *Export records*) to enter in the USLA reporting system or send to your chapter.
-- **Every January by e-mail**: under **Profile → Reporting → Add scheduled report**, pick *USLA annual statistics* on a specific date (for example January 5); a delivery in January covers the year just ended, any other month the year to date, so a weekly schedule during the season keeps the chief up to date.
+### 3.5 Tower Checklists, Aquatic Inventory, Protocols & Enforced Certifications (Free)
+**Why it matters for Aquatic Safety:** Ensuring every tower opens with working AED pads, full oxygen cylinders, rescue cans/tubes, and USLA-certified guards protects swimmers and insulates your agency from liability.
 
-Members whose role sees only some stations get the totals for those stations, with a note saying so. If you need another breakdown (per tower, per month), a [saved report](../web-app/records/reports-and-exports.md#saved-reports) on the daily log with *Sum* aggregates and a *Group by* does it.
+**How to configure it:**
+1. **Checklists & Inventory (`Checklists` & `Inventory`):** Schedule daily *Lifeguard Tower Opening*, daily *Rescue Watercraft Pre-Operation*, shift *Beach Patrol Vehicle Check*, and *AED Readiness Check*; track tubes, cans, boards, radios, AEDs, and expiring oxygen/first-aid supplies in [Inventory](../web-app/inventory).
+2. **Protocols & Free Training (`Protocols` & `Trainings`):** Load the *Lifeguard operations starter set* (have your medical director review LG-103 and require pre-season acknowledgement) and *Lifeguard in-service training* categories.
+3. **Certifications (Free — `Business Ops → Certifications`):** Load the **Lifeguard and Aquatic** gallery presets (*Open Water Lifeguard*, *Pool/Waterfront Lifeguard*, *Physical Requalification*, *RWC Operator*, *Boat Operator*, *Emergency Oxygen*, *Spinal Injury Management*, *BLS/CPR*, *EMR/EMT*) and enforce them on *Lifeguard* and *RWC Operator* roles (**Enforce** mode).
 
-Count each rescue once: the individual reports carry the detail, the daily log carries the tally.
+*Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Protocols](../web-app/protocols/) · [Certifications](../web-app/business-ops/certifications)
 
-The log's water temperature, air temperature and wind can start from NOAA: with [marine data sources](../web-app/marine-conditions.md) set for the beach, **Fill from marine data** on the form fills the blank ones from the nearest buoy (surf height stays yours to enter).
+---
 
-### Beach attendance and activity {#beach-attendance-and-activity}
+## Step 4 — Optional Paid Add-Ons Valuable for Lifeguard & Aquatic Safety
 
-**Records → Saved reports → Beach attendance and activity** answers the questions a chief and the city ask during the season: which beaches and hours are busiest, how rescues and preventive actions compare with attendance, and what conditions the rescues happen in.
+Manage optional add-ons under **Department Menu → Subscription & Billing** ([Subscription & Billing](../web-app/subscription-billing)):
 
-- Pick a **period** (it starts on the current season from the operating profile, or the most recent season out of season) and **All beaches** or one.
-- **Attendance** is the day's *Beach attendance (day estimate)* on the logs; the **hourly** chart and the **day-by-hour heat map** come from the *Attendance counts* rows lifeguards add during the day (time, on the beach, in the water), so ask each tower to count at fixed times (for example every hour on the hour).
-- **Rates per 100,000 attendance** are the measure USLA uses to compare beaches; a beach with few rescues per 100,000 and many preventive actions is usually a well-guarded one.
-- **By flag** and **by hazard** use the flag and hazards on each log; **the water rescue breakdowns** (cause, activity, flag, attendance level, how recognized, rescue method) come from the *Water Rescue Report*s, so fill in those fields on every report.
-- **Time from call to water**: link each *Water Rescue Report* to its call, and have lifeguards set **In Water** (towers and lifeguards) or **On Scene** (rescue craft) when they reach the swimmer. The report then shows the median and 90th percentile from dispatch to water, by beach and by how the swimmer was recognized. See [Time from call to water](../web-app/records/reports-and-exports#time-from-call-to-water).
-- **Year over year**: for a season (or any period up to 366 days) the report sets the same dates a year earlier beside it, in total and per beach, so the end-of-season report to the city shows attendance, rescues, rates and response times against last season.
-- **CSV** and **PDF** (with *Export records*) for council reports and staffing reviews.
+### Paid Add-On: Readiness Pro (Rescue Craft, ATV, Tower & Oxygen/AED Work Orders)
+- **Value for Lifeguard & Aquatic Safety:** Saltwater and sand punish rescue watercraft (PWCs), patrol trucks, towers, and medical gear. **Readiness Pro** converts failed daily RWC, patrol truck, or AED/oxygen tower checks directly into tracked mechanic/quartermaster **Work Orders**, pulls defective craft **Out of Service**, and schedules recurring engine-hour and seasonal **Equipment Service** maintenance automatically.
+- **Full setup & usage guide:** [Work Orders](../web-app/work-orders) · [Equipment Service](../web-app/equipment-service)
 
-## 7 — Readiness
+### Paid Add-On: Workforce Pro (Tower Shift Handovers, Supervisor Review, Tasks & Injury/Exposure Logs)
+- **Value for Lifeguard & Aquatic Safety:** Captures signed morning/evening beach condition handovers across towers (**Shift Logs**), requires captain **Supervisor Review** on daily AED/RWC safety checks, tracks seasonal repair/beach-hazard follow-up **Tasks**, automates peak-weekend shift callbacks (**Hiring Assistant**), and documents guard bloodborne, marine-envenomation, or sun/heat injuries under **Wellness & Exposures**.
+- **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Supervisor Review](../web-app/workforce-pro/supervisor-review) · [Wellness & Exposures](/web-app/personnel/my-exposures)
 
-- **Checklists** from the lifeguard templates: *Lifeguard Tower Opening* (unit, daily), *Rescue Watercraft Pre-Operation* (unit, daily), *Beach Patrol Vehicle Check* (unit, each shift); add *AED Readiness Check* for every AED. Turn on *Create a work order on failure* for the watercraft check.
-- **Inventory**: rescue tubes and cans, fins, boards, radios, AEDs and oxygen as tracked items at each tower; oxygen cylinders and first aid stock with lots and expiry.
+### Paid Add-On: LMS Add-On (Rookie Guard Academy, Swim/Rescue Skill Sheets & Junior Lifeguard Portal)
+- **Value for Lifeguard & Aquatic Safety:** Runs seasonal rookie lifeguard academies and USLA recertification **Classes** with QR attendance check-in, digitizes physical swim, spinal-board, and *Submerged Victim Search* **Skill Sheets & Task Books**, issues verifiable certificates, and even manages public **Junior Lifeguard** or pool-operator registrations via the **External Learners** portal!
+- **Full setup & usage guide:** [LMS Add-On Overview](../web-app/trainings/lms/index.md) · [Classes](../web-app/trainings/classes) · [Skills & Task Books](../web-app/trainings/skills-and-task-books) · [External Learners](../web-app/trainings/external-learners)
 
-## 8 — Training and protocols
+### Paid Add-On: Push-to-Talk (PTT) & Resgrid Relay, plus Business Ops (Optional)
+- **Push-to-Talk (PTT) & Resgrid Relay:** Connects HQ, roving trucks, and inland pool supervisors over encrypted LTE PTT and bridges marine VHF / beach UHF repeaters into Resgrid via [Resgrid Relay](../apps/relay/radio-bridge). *Guide:* [Voice & Audio](../web-app/voice-audio).
+- **Business Ops (Optional — Private Pool Contracts & Ocean Event Standbys):** Private aquatics management firms and municipal beach patrols can quote and invoice triathlons, surf contests, open-water swims, and HOA pool contracts using **Bids**, **Contracts**, and **Invoicing** with Stripe online payments. *Guide:* [Business Ops Overview](../web-app/business-ops/overview) · [Invoicing](../web-app/business-ops/invoicing).
 
-- **Protocols → Templates**: the *Lifeguard operations starter set* (tower operations and surveillance, water rescue, suspected spinal injury, lost and found persons, hazardous conditions and water closures). Fill in your details, have your medical director review LG-103, and require acknowledgement before the season.
-- **Training records → Categories**: *Lifeguard in-service training* (physical requalification, rescue skills, medical care, rescue craft, surveillance); set your own hours and tests.
-- **LMS** (add-on): the *Lifeguard in-service refresher* starter template (fill it with your own procedures), the *Submerged victim search drill* lesson plan and the *Lifeguard water rescue* skill sheet for skills checks.
-- Certification **requirements** on the roles (Open Water Lifeguard and Physical Requalification on *Lifeguard*; Rescue Watercraft Operator on *RWC Operator*) with **Enforce** on, so nobody is rostered with a lapsed credential.
+---
 
-## 9 — Communication
+## Limits to Know
 
-- **Chat**: a channel per beach (group rule), a supervisors' channel and incident channels.
-- **Messages** to the whole staff or a beach; **emergency SMS** through notifications and call dispatch for members who are not in the app.
-- **Notes** and **Documents** for standing orders, beach maps and policies; **Protocols** with acknowledgements for anything everyone must read.
-- **Weather alerts** with the coastal and marine zones for your beaches: rip current statements, beach hazards statements, high surf advisories, thunderstorms and lightning reach the supervisors and are attached to calls.
-- **Notifications**: *Unit status changed* to *Unguarded* or *Water Closed* → supervisors; *Checklist missed* → beach supervisor; *Certification requirements due* reminds each lifeguard before a credential lapses.
+- **Public & Marine Conditions:** NOAA marine feeds cover U.S. waters only; Resgrid does not read external flag sensors or water-quality probes, and flags are updated in the web app.
+- **People Counts vs. USLA Attendance:** Sensor counts appear in People Counts reports and workflow alerts — they do not overwrite lifeguard estimates on daily logs.
+- **USLA Submission:** Resgrid compiles USLA-ready totals (on screen, CSV, PDF, scheduled email) for entry into the USLA portal; it does not transmit directly to USLA.
 
-## 10 — Public beach conditions
+---
 
-Turn on the [Public Conditions page](../web-app/public-conditions.md) (**Department menu → Public Conditions → Settings**) so swimmers and the city see each beach's flag before they arrive. A lifeguard department starts with beach warning flags (green, yellow, red, double red), *Lifeguard on duty* wording and the coastal weather alerts (rip current statements, beach hazards statements, high surf advisories, marine and thunderstorm warnings).
+## Go-Live Verification Checklist
 
-- **Locations**: tick each beach (station group); give it its public name and order along the coast.
-- **Staffing**: a beach shows *Lifeguard on duty* while one of its towers is *Guarded*, *Responding*, *In Water* or *Water Closed*, set within the last 12 hours, so a tower left on *Guarded* overnight does not show as staffed. List *Lifeguard Tower* under **Unit types that count** if watercraft and vehicles should not count.
-- **Who sets the flag**: by default each beach captain (group admin) updates their own beach. To let every lifeguard set their own tower's beach, set **Update public conditions** to *Everyone* with **Group only** on.
-- **Each morning**: set the flag, hazards and a short note per beach; publish notices for closures, jellyfish or events. **History** under each beach is the flag log.
-- **Marine conditions**: under **Marine Conditions → Sources**, give each beach its NOAA buoy, tide station and surf zone (**Suggest** lists the nearest ones). Lifeguards then see water temperature, waves, wind, tides and the surf zone forecast's rip current risk per beach, the public page shows them (**Show marine conditions for each location**, on by default for a lifeguard department), and the daily log's **Fill from marine data** fills water temperature, air temperature and wind. See [Marine Conditions](../web-app/marine-conditions.md).
-- **Embed** the page on the city's beach page with the embed code (list the city's website under **Websites allowed to embed**), or use the JSON feed for the city's own site or app.
+- [ ] Operating profile has *Lifeguard and aquatic safety* and season dates set.
+- [ ] Every beach is a Station group; every tower, watercraft, and vehicle is a Unit with roles and enforced certifications.
+- [ ] Lifeguard custom status templates applied and **Staffing Reset** set to end of guarded day → *Off Duty*.
+- [ ] NOAA **Marine Conditions** sources bound and **Public Conditions** page verified and linked/embedded.
+- [ ] Lifeguard Records pack published, **USLA annual statistics** opened once, and **Tower Opening** / **RWC** checklists scheduled.
+- [ ] Coastal weather alert zones active and Lifeguard starter protocols sent for pre-season acknowledgement.
 
-## 11 — Analytics
-
-- **Reports**: call and unit response times, personnel hours and staffing, certification compliance, CSV/PDF downloads.
-- **Map visualizations**: *Time of day*, *Seasonal patterns* and *Repeat locations* show where and when rescues happen along the beach; *Patrol coverage* shows where beach patrol drove.
-- **[Beach attendance and activity](#beach-attendance-and-activity)** for attendance, rescues and preventive actions per beach, over time, by hour and by flag, the time from call to water, and the same dates a year earlier; **Records analytics** and saved reports for anything else on the logs.
-- **[People Counts](../web-app/people-counts.md)** for automatic foot traffic: give each beach zone or pool deck an area with its capacity, and let people counters or camera systems that count on the device send counts with an API key (or have towers enter head counts). Lifeguards see how full each zone is now, workflows alert supervisors when a zone is nearly full or full, and the People Counts report shows the busiest days and hours for staffing. Resgrid stores the counts only, never images or device identifiers.
-
-## Limits
-
-- The [public conditions page](../web-app/public-conditions.md) shows what lifeguards set plus, optionally, NOAA [marine conditions](../web-app/marine-conditions.md) (United States waters only): Resgrid does not read your own flag sensors or water quality feeds, and conditions are set from the web app (not yet from the mobile apps).
-- **Attendance** on the daily log and in the USLA totals is still the lifeguards' estimate: [People Counts](../web-app/people-counts.md) from sensors are reported on their own and do not fill the log. Resgrid accepts counts only; it does not connect to cameras or read video.
-- Resgrid **does not submit** to USLA; it produces the totals (on screen, CSV, PDF and by e-mail) that you enter in the USLA reporting system.
-
-## First-week checklist
-
-- [ ] Operating profile: *Lifeguard and aquatic safety* ticked, season dates set
-- [ ] Every beach as a station group; every tower, watercraft and vehicle as a unit with its role template
-- [ ] Lifeguard status templates applied; staffing *On / Off Duty*
-- [ ] Certification types added from the *Lifeguard and aquatic* templates; requirements enforced on the roles
-- [ ] Lifeguard pack definitions published; USLA annual statistics opened once and scheduled to the chief for January
-- [ ] Tower opening and watercraft checklists scheduled
-- [ ] Weather alert zones set to the coastal and marine zones
-- [ ] Marine Conditions sources set for each beach (buoy, tide station, surf zone)
-- [ ] People Counts areas added for zones with people counters (optional), with an API key holding *Send people counts*
-- [ ] Public Conditions page set up, beaches ticked, page turned on and linked or embedded on the city's beach page
-- [ ] Lifeguard operations protocols edited, reviewed and sent for acknowledgement
+Need help with tower tablets, coastal alerts, or offline records? Visit the [Troubleshooting Hub](../troubleshooting/overview).

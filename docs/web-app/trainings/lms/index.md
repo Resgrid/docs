@@ -30,7 +30,7 @@ The LMS screens, notices and e-mails are available in the 10 product languages. 
 | Assignment | Users, groups, roles, due dates, extensions, exemptions, leave, one simple repeat | [Learning paths and requirements](/web-app/trainings/paths-and-requirements), role onboarding, at-risk and overdue notices, training-backed certification enforcement, the compliance matrix |
 | Programs | Hours report, categories, transcript | [Annual plans, competencies, training requests, scheduled reports, certification cycles](/web-app/trainings/programs-and-plans) |
 | Hands-on | Calendar check-in hours and Training Records | [Class sessions](/web-app/trainings/classes) with rosters, waitlists, QR sign-in, kiosk and lesson plans; [skill sheets and task books](/web-app/trainings/skills-and-task-books) |
-| Records | The transcript, submissions and imports ([Training records](/web-app/trainings/records)) | ISO FSRS and NREMT NCCP reports, certificates with a verification code, QR and public verify page on your own template, CE reporting exports |
+| Records | The transcript, submissions and imports ([Training records](/web-app/trainings/transcript)) | ISO FSRS and NREMT NCCP reports, certificates with a verification code, QR and public verify page on your own template, CE reporting exports |
 | Reach | Members only | [External learners](/web-app/trainings/external-learners) on a branded learner portal, public classes with fees |
 | Standards | — | [SCORM 1.2 and 2004, cmi5, LTI 1.3 and xAPI](/web-app/trainings/standards) |
 | AI (Enhanced AI add-on) | [Drafting aids](/web-app/trainings/drafting-aids/) in the training editor | Course drafts from a protocol or SOP, flashcards and "Ask this course" (Enhanced AI **and** the LMS) |
@@ -98,7 +98,7 @@ Set these under **Department → Security** (see [Security & Permissions](/web-a
 | Class sessions, QR sign-in, kiosk, lesson plans, resources, costs | **Trainings → Classes** | `/User/LmsClasses/Index`, `/LessonPlans`, `/Resources` | Yes | [Classes](/web-app/trainings/classes) |
 | Skill sheets, evaluations, task books | **Trainings → Skills** | `/User/LmsSkills/Index`, `/Sheets`, `/TaskBooks` | Yes | [Skills and task books](/web-app/trainings/skills-and-task-books) |
 | External learners, learner portal, public class fees | **Trainings → External learners** | `/User/LmsExternalLearners/Index`, `/Learn/{portal}` | Yes | [External learners](/web-app/trainings/external-learners) |
-| ISO report, NCCP progress, certificate templates | **Trainings → Records** | `/User/TrainingRecords/IsoReport`, `/NccpReport`, `/CertificateTemplates` | Yes | [Training records](/web-app/trainings/records) |
+| ISO report, NCCP progress, certificate templates | **Trainings → Records** | `/User/TrainingRecords/IsoReport`, `/NccpReport`, `/CertificateTemplates` | Yes | [Hours report, ISO & NCCP](/web-app/trainings/hours-report) |
 | CE reporting exports | **Trainings → Programs → CE / CPD reporting** | `/User/LmsExports/Ce` | Yes | [Exports and currency](/web-app/trainings/exports-and-currency) |
 | Training data export (department admins) | **Trainings → Records → Data export** (also under **Programs**) | `/User/LmsExports/Index` | No: works without the LMS and after a lapse | [Exports and currency](/web-app/trainings/exports-and-currency) |
 | Record completions | From a course's enrolment list or a class roster | `/User/Courses/RecordCompletions` | — | [Recording completions](/web-app/trainings/recording-completions) |

@@ -26,11 +26,15 @@ Operators roll the feature out with the flag `Workforce.Bids` (seeded off; it ne
 | See **Rounds**, a round's board and the **Seniority list** | Members with **Manage bids and seniority** (department admins by default) |
 | Set up, open, pause, resume, close or cancel rounds; skip a bidder, extend a turn, record a pick for a bidder, void a pick; edit the seniority list, ranks and tie-breaks | **Manage bids and seniority** *and* the acting member's own Workforce Pro seat |
 
-Set who holds **Manage bids and seniority** under **Department → Security**. See [Permissions](../../configuration/permissions.md).
+Set who holds **Manage bids and seniority** under **Department → Security**. See [Permissions](../security-permissions.md).
 
 ## Seniority list {#seniority-list}
 
 Open **Shift bids → Seniority list** in the left menu. Members are listed most senior first, in the order a round that puts rank first would use.
+
+![Shift Bids dashboard showing active bid rounds and member bidding controls](/img/web-app/workforce-pro/shift-bids.png)
+
+![Seniority list ordered by rank, seniority date, and tie-break rules](/img/web-app/workforce-pro/shift-bids-seniority.png)
 
 - **Seniority date**: enter it for each member. When it is blank and **Use the employment start date** is on, Resgrid uses the member's employment start from [Business Ops workforce records](../business-ops/workforce.md) when your department uses them, otherwise the service start date from [Time and pay](./time-and-pay.md#members-and-rates). The list shows where a default date came from.
 - **Rank**: the member's rank. Ranks have an **order** (1 is the highest); rounds ordered by *rank, then seniority* bid every rank 1 member before any rank 2 member, and so on. Members without a rank come after every rank.

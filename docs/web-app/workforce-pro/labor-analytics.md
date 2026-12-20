@@ -20,6 +20,8 @@ Operators roll labor analytics out with the flag `Workforce.LaborAnalytics`, a c
 
 **Where to find it:** open **Shifts** and choose the **Labor analytics** tab (next to **Time and pay**). Each view has its own tab: **Overtime**, **Overtime forecast**, **Estimated leave liability**, **Leave forecast**, **Vacancy forecast**, **Equalization** and **Funding**, plus **Budgets and funding** (budgets, funding sources and **Tag hours**) and **Saved reports**.
 
+![Labor Analytics workspace showing Overtime, Leave Liability, Vacancy Forecast, Equalization, and Budgets tabs](/img/web-app/workforce-pro/labor-analytics.png)
+
 ## Who can do what {#who-can-do-what}
 
 Estimated costs come from pay rates, so they are shown only to the people who may see pay.

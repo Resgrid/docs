@@ -194,7 +194,7 @@ For definition configuration changes (adding/editing/removing fields), filter by
 
 ## Related
 
-- [User Defined Fields Configuration](../configuration/user-defined-fields.md) — How to configure field definitions, data types, validation rules, and grouping
+- [User Defined Fields Configuration](user-defined-fields) — How to configure field definitions, data types, validation rules, and grouping
 - [User Defined Fields API](../api/user-defined-fields.md) — REST API reference for programmatic access to definitions, values, and mobile schema
 - [Forms](forms.md) — Visual form builder for extending the New Call creation workflow
 - [Workflows](workflows.md) — Automations that can interact with UDF field values

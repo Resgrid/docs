@@ -3,95 +3,170 @@ sidebar_position: 10
 title: Delivery, Transit & Field Service
 ---
 
-# Setting Up a Delivery, Transit or Field-Service Operation
+# Empty-to-Live Guide: Delivery, Transit & Field-Service Fleet
 
-For courier and delivery fleets, bus / paratransit / shuttle operators, utility and field-service crews, tow operators and any business that dispatches vehicles and people to jobs. In Resgrid a **vehicle is a unit**, a **job is a call**, a **planned sequence of stops is a route**, and end-of-day summaries are **records**.
+This step-by-step guide takes an empty Resgrid department and configures it for a **courier/delivery company, shuttle or paratransit operator, utility/HVAC/field-service fleet, or towing operation** — turning vehicles into tracked Units, jobs into Calls, multi-stop deliveries into geofenced Routes, and pre-trip inspections into automated maintenance workflows.
 
-## 1 — Department settings
+Every relevant core module and optional **Paid Add-On** (Readiness Pro for DOT out-of-service lockouts & mileage PMs, Business Ops for customer invoicing & route profitability, Workforce Pro, Private Inbound Dispatch Number, PTT/Relay, and LMS) has its own section explaining **why it adds value to a fleet**, **how to configure it**, and where to read the full setup & usage guide.
 
-| Setting | Value |
-|---|---|
-| 24-hour time | Per preference. |
-| Use branding in emails | On. |
-| Modules | Routes, Units, Shifts, Checklists, Work orders (Readiness Pro), Inventory, Records on; Mapping on; Trainings optional. |
-| Dispatch settings | Default statuses dispatched → *En route*, released → *Available*; rest period 5 min; *Order by driving ETA* on. |
-| Mapping settings | Unit location TTL 30 min. |
+---
 
-## 2 — Types
+## How Resgrid Maps to Fleet & Field-Service Operations
 
-| Type | Values |
-|---|---|
-| **Unit types** | Van, Box truck, Bus, Paratransit van, Service truck, Tow truck, Bike / cargo bike. |
-| **Call types** | Delivery, Pickup, Service call, Breakdown, Accident, Passenger incident, Route deviation, Customer complaint. |
-| **Priorities** | Scheduled, Same-day, Urgent, Emergency. |
-| **Certifications** | Driver licence class, DOT medical card (expiry), Forklift, Hazmat endorsement, First aid, Passenger assistance. |
+| Your Fleet / Service Term | Where It Lives in Resgrid | What It Does |
+|---|---|---|
+| **Depot / Yard / Service Region** | **Station & Organizational Groups** (`Groups`) | Holds yard street addresses, service-area geofences, and regional dispatch permissions. |
+| **Delivery Van / Bus / Service Truck** | **Unit** (`Units`) | Tracks every vehicle with VIN/plate fields, required Driver seat, live GPS/telematics, and cab **Unit** app. |
+| **Customer Job / Service Call / Breakdown** | **Call** (`Calls`) | Dispatches one-off pickups, urgent repairs, or roadside breakdowns with customer site notes and proof-of-delivery photos. |
+| **Multi-Stop Delivery / Shuttle Loop** | **Route** (`Mapping → Routes`) | Optimizes stop order, links stops to customer calls, and records geofenced arrival/departure times in the **Unit** app. |
+| **DOT Pre-Trip & Meter Maintenance** | **Checklists + Work Orders** | Flags unsafe brakes/tires out of service immediately and triggers preventive maintenance by odometer mileage or engine hours. |
+| **Customer Billing & Route Margin** | **Business Ops** (`Invoicing`, `Contracts`, `Field Costing`) | Bills flat jobs, hourly labor, mileage, and parts with Stripe online payment links and per-vehicle operating cost reports. |
 
-## 3 — Groups, roles, statuses
+---
 
-- **Stations**: each depot / yard with address and geofence (service area).
-- **Organisational groups**: regions or contracts.
-- **Roles**: Driver, Helper, Technician, Dispatcher, Supervisor, Mechanic.
-- **Custom statuses**: units — Off duty · Loading · En route · On site / Delivering · Returning · Breakdown · Out of service; personnel — On duty · Off duty · On break; staffing — Available · Unavailable.
+## Step 1 — Core Department Foundation, Fleet Terminology & Dispatch Automation
 
-## 4 — Vehicles and drivers
+### 1.1 Configure Department Settings
+Open **Department Menu → Department Settings** ([Department Settings](../web-app/department-settings)).
 
-- One **unit** per vehicle with a *Driver* role (and *Helper* where used); User Defined Fields on units for plate, VIN, capacity, lift-equipped.
-- **Hardware GPS tracking** bindings per vehicle (Teltonika / Digital Matter / Traccar) with source priority above the phone; the Unit app on the driver's device for status, checklists and routes.
-- Drivers verify contact methods and install Responder or use the Unit app only.
+![Metro Fleet Logistics dashboard showing Grace Park, active jobs, Setup Wizard, and status controls](/img/setup-guides/metro-fleet-dashboard.png)
 
-## 5 — Routes and jobs
+| Setting | Recommended Value | What It Does & How It Impacts Your Fleet |
+|---|---|---|
+| **Organization Type** | *Delivery Services*, *Bus and Shuttle*, or *Repair Services* | Tailors Admin Assist recommendations to fleet/dispatch workflows. |
+| **Time Zone & Time Format** | Depot local zone (12h or 24h) | Keeps customer arrival promises, route logs, and driver shifts accurate. |
+| **Disable Auto-Available** | **On** | Prevents long multi-hour delivery routes or field repairs from automatically marking a vehicle *Available* mid-job. |
+| **Use Branding in Emails** | **On** (`Department → Profile`) | Places your company logo on customer proof-of-delivery emails and invoices. |
+| **Unit Location TTL** | `30` minutes (`Mapping Settings`) | Keeps active fleet markers visible during brief rural dead zones. |
 
-- **Routes**: build route plans with **stops** (address, contact, planned arrival/departure, dwell time, notes), assign a unit, optionally optimise stop order and use the depot as start/end; drivers **start** the route in the Unit app and stops are marked on geofence arrival. Link stops to **calls** where each stop is a job.
-- **Calls** for ad-hoc jobs: dispatch to a unit; **destination** POIs for customer sites; **call templates** for Delivery / Pickup / Service call with UDFs (order number, PO, customer reference).
-- **Run cards**: *Breakdown* → Service truck ×1 closest-unit auto-dispatch; *Urgent delivery* → Van ×1 closest.
-- **Contacts**: customers with addresses, delivery instructions as alert notes; categories per contract.
+### 1.2 Rename Terms to Speak Your Fleet's Language & Set Permissions
+Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)** and **[Configuring Security, Permissions & Access](../how-tos/security-and-permissions)**:
+- **Terminology:** Rename *Calls* → **Jobs** (or **Work Requests**), *Units* → **Vehicles**, *Stations* → **Depots**, *Contacts* → **Customers**, and *Personnel* → **Drivers / Technicians** so drivers never see fire/EMS jargon in the cab.
+- **Modules:** Turn **On** Dispatch, Mapping, Routes, Units, Personnel, Shifts, Checklists, Inventory, Records, Contacts, Reports, Maintenance (Readiness Pro), and Business Ops.
+- **Permissions:** Limit **Create / Close / Delete Jobs** to *Admins, Dispatchers & Depot Supervisors*; set **Dispatch App Login** to *Dispatcher & Supervisor roles*; enable **2FA** for admins and dispatchers.
 
-## 6 — Records
+### 1.3 Configure Dispatch Automation
+Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & Alerts](../how-tos/first-dispatch-and-notifications)**):
+- **Default Call Statuses:** Dispatched → *En Route*; Released → *Available*.
+- **Close Call When Last Unit Clears:** **On** (optional) to keep the active dispatch board uncluttered as deliveries finish. An out-of-service status on the last vehicle working the job also closes it ([conditions](../web-app/dispatch-calls#closing-a-call-automatically)).
+- **Rest Period:** `5` minutes so closest-unit auto-dispatch gives drivers a brief buffer between jobs.
+- **Order by Driving ETA:** **On** so run cards pick the fastest-arriving truck, not just straight-line distance.
 
-From the **Operational report templates** pack: *Delivery Run Report* (Quick entry, one per unit per day), *Bus/Route End-of-Day Summary* (transit), *Job/Service Completion* (field service, signature field, photo attachments). Reviewer: dispatcher. **Report exports** to email customers proof-of-delivery or to upload to the ERP nightly through a workflow.
+---
 
-## 7 — Readiness
+## Step 2 — Depots, Roles, Fleet Types, Job Priorities & Statuses
 
-- **Checklists**: *Vehicle pre-trip* (Unit, each shift, reported location required, critical: brakes, lights, tyres) with *Create a work order on failure* and *Place unit out of service*; *Lift inspection weekly* (paratransit); *Load securement* (trucks).
-- **Work orders** (Readiness Pro): preventive schedules by **meter** (miles / kilometres from the tracker) — oil change every 8,000 km, brake inspection every 30,000 km; business calendar Mon–Sat; vendor charges for outside shops; parts from inventory.
-- **Inventory**: depot as a facility; parts (filters, bulbs, wipers) as bulk with reorder points and a preferred supplier; handhelds and scanners as serialized assets issued to drivers; purchasing with purchase orders.
-- **Shifts**: assigned driver shifts per depot; workshifts anchor *each shift* checklists.
+### 2.1 Build Depots (Station Groups), Territories (Org Groups) & Roles
+Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
+1. Create **Organizational Groups** for operating territories or major dedicated client accounts (*Metro East Territory*, *Dedicated Fleet — Acme*).
+2. Create one **Station Group** per physical **Depot / Yard** with its street address, service-area **Geofence**, and Depot Supervisor as **Group Admin**.
+3. Create capability **Roles**: *Dispatcher*, *Depot Supervisor*, *CDL Driver*, *Delivery Driver*, *Helper*, *Field Technician*, *Fleet Mechanic*.
 
-## 8 — Communication
+### 2.2 Configure Types, Priorities, Templates & Custom Job/Vehicle Fields
+Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**:
+- **Unit Types:** *Delivery Van*, *Box Truck*, *Service Truck*, *Paratransit Van*, *Shuttle Bus*, *Tow Truck*.
+- **Call Types:** *Delivery*, *Pickup*, *Field Service*, *Roadside Breakdown*, *Accident*, *Customer Escalation*.
+- **Call Priorities:** *Emergency* (accident/safety — loud alert), *Urgent* (same-hour/breakdown), *Same-Day*, *Scheduled* (quiet — default).
+- **Call Templates & UDFs:** Create 1-click job templates (*Delivery*, *Pickup*, *Service Call*) and add [User Defined Fields](../web-app/user-defined-fields) on Calls (*Order #*, *PO #*, *Liftgate Required*, *Pallet Count*) and on Units (*Plate*, *VIN*, *Payload Capacity*, *Wheelchair Lift*).
 
-- Chat: depot channels; DMs to units for turn-by-turn changes; urgent messages for recalls.
-- Notifications: *Unit breakdown* → dispatcher + mechanic; *Driver available < N* per depot before the morning wave.
-- Workflows: *Call closed (Delivery)* → email the customer contact with the proof-of-delivery export; *Record finalized (Run report)* → upload to the ERP SFTP; *Work order overdue* → Slack.
-- Weather alerts for winter operations.
+### 2.3 Configure Fleet Custom Statuses with Base Types
+Follow **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**. Assign every vehicle status its **Meaning (Base Type)**:
+- *Available* (`Available`) · *Loading* (`Delayed`) · *En Route* (`Responding`, Destination: *Calls*) · *On Site / Delivering* (`On Scene`) · *Returning* (`Returning`) · *Breakdown* (`Unavailable`, Note **Required**) · *Out of Service* (`Maintenance`, Note **Required** — **never** cleared automatically when a job closes!).
 
-## 9 — Business Ops
+### 2.4 Add Fleet Vehicles, Hardware Trackers & Roll Out Apps
+Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)**:
+- Create each vehicle with a required *Driver* seat (plus *Helper* if applicable) and bind fleet **Hardware GPS Trackers** (Teltonika, Digital Matter, Traccar) under **Units → Tracking** ([Hardware GPS Tracking](../web-app/unit-tracking)) with priority above mobile GPS so dispatch tracks every vehicle continuously.
+- Invite drivers/technicians, verify contacts, and roll out:
+  - **Every Vehicle Cab → [Unit App](../apps/unit):** Drivers run DOT pre-trip checks, launch multi-stop **Routes** with automatic geofence stop check-ins, snap delivery/repair photos, and tap *En Route → On Site → Available*.
+  - **Dispatch Desk → [Dispatch App](../apps/dispatch):** Live fleet positions, active route progress (**Routes → Running**), pending customer requests, and closest-truck recommendations.
+  - **Drivers & Field Techs → [Responder App](../apps/responder):** Shift schedules, timecards, training refreshers, and standalone job updates for technicians without a mounted tablet.
+  - **Depot Wall Screen → [Big Board](../apps/big-board):** Live fleet status, overdue route/stop alerts, and yard departure map.
 
-- **Certifications** (free): drivers — CDL-A/B and endorsements, DOT medical certificate, annual MVR review, FMCSA Clearinghouse query, drug & alcohol program, ELDT, road test, school-bus permit; vehicles — DOT annual inspection, registration, insurance, IFTA. Role requirements *Driver* = CDL + DOT medical + D&A program in **Enforce** (DOT compliance); unit certifications drive the *Vehicle out of service* decision.
-- **Invoicing** (Business Ops): rate card *Service job* (flat per call), *Labour hour* (hourly personnel), *Mileage*, *Parts* (material); billing profiles per customer with GST/PST components where needed; online payments so customers pay from the invoice link; *Invoice Overdue* workflow to the office.
-- **Contracts & rate schedules** (Business Ops, field-service contracts): a contract per client with a rate schedule (technician hourly bands, vehicle day rate) so recurring service deployments bill from daily time reports.
-- **Field costing** (Business Ops): vehicle cost profiles (fuel per mile, maintenance from work orders, depreciation) and usage readings from the Unit app; call cost runs to price routes.
+![Metro Fleet Logistics Units page showing Van 14 (En Route) and Service Truck 3 (Available) organized under Central Depot and East Distribution Yard](/img/setup-guides/metro-fleet-units.png)
 
-See the [Business Ops overview](../web-app/business-ops/overview) for what is free and what needs the add-on.
+---
 
-## 10 — Workforce Pro
+## Step 3 — Core Operational Features for Fleet & Field Service (Included Free)
 
-- **Seats**: dispatchers and supervisors who assign follow-up and review vehicle checks.
-- **Tasks** ([Tasks](../web-app/workforce-pro/tasks.md)): *Corrective action* tasks from failed pre-trip inspection items, with a photo required; *Follow-up* tasks from jobs (a customer callback).
-- **Supervisor review** ([Supervisor review](../web-app/workforce-pro/supervisor-review.md)): pre-trip inspections with a failed item reviewed by the shift supervisor before the vehicle leaves.
-- **Shift logs** ([Shift logs](../web-app/workforce-pro/shift-logs.md)): a daily log per depot with a signed handover between the day and night supervisors.
+### 3.1 Multi-Stop Routes, Geofenced Check-Ins & Customer Site Notes
+**Why it matters for Fleet & Field Service:** Stop-by-stop proof of arrival/departure prevents customer late-delivery disputes and cuts dispatch "where is my truck?" calls dramatically.
 
-See the [Workforce Pro add-on](../web-app/workforce-pro/index.md) for prices (per pack of 25 members) and [who needs a seat](../web-app/workforce-pro/index.md#who-needs-a-seat).
+**How to configure it:**
+1. **Planned Routes (`Left Menu → Mapping → Routes`):** Build reusable **Route Plans** with ordered customer stops, planned dwell times, depot start/end, and stop-order optimization. Attach routes directly to scheduled jobs (calls) or launch them from the **Unit** app — geofences automatically check stops in and out and show live progress on **Active Routes**.
+2. **Customer Directory & Pre-Plans (`Left Menu → Contacts`):** Import customer accounts with receiving dock hours, gate codes, and liftgate notes as **Alert Notes** so drivers see them automatically when dispatched.
 
-## Using Resgrid Relay
+![Metro Fleet Logistics Calls Dashboard showing live dispatch board and fleet unit locations](/img/setup-guides/metro-fleet-calls.png)
 
-Relay can join your drivers' Rapid Radios, Diga-Talk+ or other LTE push-to-talk talk group to Resgrid PTT through a cabled **donor radio**, so dispatchers talk with them from the Dispatch app; turn emails from your ticketing system into calls for a depot; read new jobs aloud on the drivers' channel; and **record** transmissions. See [Relay for delivery, transit and field service](../apps/relay/use-cases.md#delivery-transit-and-field-service).
+*Full setup & usage guide:* [Routes](../web-app/routes) · [Contacts](../web-app/contacts)
 
-## First-week checklist
+### 3.2 Ad-Hoc Dispatch, Breakdown Run Cards & Dispatcher Desk
+**Why it matters for Fleet & Field Service:** When an urgent same-hour repair, customer escalation, or roadside breakdown hits, dispatch needs the fastest-arriving qualified truck immediately — while routine email/web job orders queue cleanly without interrupting phone calls.
 
-- [ ] Every vehicle as a unit with a tracker binding
-- [ ] Depot geofences drawn; customers imported as contacts
-- [ ] One route built and run end-to-end in the Unit app
-- [ ] Pre-trip checklist scheduled per vehicle with out-of-service on failure
-- [ ] Delivery Run Report definition published and exported via workflow
-- [ ] CDL / DOT medical / inspection types enforced; vehicles carry their inspection records
-- [ ] Rate card and one billing profile created; test invoice sent
+**How to configure it:**
+1. **Breakdown & Urgent Run Cards (`Left Menu → Calls → Run Cards`):** Create a Closest-Unit Driving-ETA card for *Roadside Breakdown* (`1 nearest available Service / Tow Truck`) and *Urgent Repair* (`1 nearest Field Technician`).
+2. **Dispatcher Desk & Intake Channels (Free):** Route incoming customer job emails or web requests via [Intake Channels](../web-app/intake-channels/overview) into the free [Dispatcher Desk](../web-app/dispatcher-desk) so on-duty dispatchers claim and schedule jobs cleanly with balanced workloads and planned breaks.
+
+*Full setup & usage guide:* [Run Cards](../web-app/run-cards) · [Dispatcher Desk](../web-app/dispatcher-desk) · [Intake Channels](../web-app/intake-channels/overview)
+
+### 3.3 Driver Shifts, DOT Pre-Trip Checklists, Parts Inventory & CDL Enforcement
+**Why it matters for Fleet & Field Service:** One DOT roadside audit finding an expired CDL/medical card or undocumented pre-trip defect can pull a truck off the road and trigger steep fines.
+
+**How to configure it:**
+1. **Depot Shifts (`Left Menu → Shifts`):** Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)** to build assigned driver/technician shifts plus weekend signup shifts.
+2. **DOT Pre-Trip Checklists (`Left Menu → Checklists`):** Schedule *Vehicle Pre-Trip Inspection* (Unit, Each Shift, GPS required; critical items: brakes, tires, lights, liftgate/wheelchair lift).
+3. **Parts & Tools Inventory (`Left Menu → Inventory`):** Track filters, bulbs, wipers, refrigerant/consumables at each depot and serialized diagnostic tools/handheld scanners issued to trucks.
+4. **DOT Certification Enforcement (Free — `Business Ops → Certifications`):** Enforce *CDL Class A/B*, *DOT Medical Card*, *Annual MVR*, and *Hazmat Endorsement* on the *Driver* role and *DOT Annual Inspection*, *Registration*, and *IFTA* on vehicles so expired drivers or uninspected trucks are blocked before dispatch.
+
+*Full setup & usage guide:* [Shifts](../web-app/shifts) · [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Certifications](../web-app/business-ops/certifications)
+
+### 3.4 Proof of Delivery (POD), Service Completion Records & Automated Customer Emails
+**Why it matters for Fleet & Field Service:** Capturing a customer's signature and photo at drop-off or repair completion and emailing them a branded PDF receipt automatically eliminates payment delays and "never received" disputes.
+
+**How to configure it:**
+1. Open **Left Menu → Records** and from the **Operational Report Templates** pack, enable *Delivery Run Report*, *Bus/Route End-of-Day Summary*, or *Job / Service Completion* (including customer signature & photo capture offline in Unit/Responder).
+2. Under **Department Menu → Workflows** ([Workflows](../web-app/workflows)), add an automated workflow on *Call Closed* to email the customer's billing/receiving contact a proof-of-delivery summary automatically.
+
+*Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [External Signatures](../web-app/signatures/external) · [Workflows](../web-app/workflows)
+
+---
+
+## Step 4 — Optional Paid Add-Ons Valuable for Delivery, Transit & Field Service
+
+Manage optional add-ons under **Department Menu → Subscription & Billing** ([Subscription & Billing](../web-app/subscription-billing)):
+
+### Paid Add-On: Readiness Pro (DOT Out-of-Service Lockouts & Meter-Based Fleet Maintenance)
+- **Value for Fleet & Field Service:** Keeps your fleet DOT-compliant and prevents costly roadside breakdowns. When a driver fails brakes, tires, steering, or liftgate on their morning **Pre-Trip Checklist**, **Readiness Pro** immediately places the vehicle **Out of Service** (preventing dispatch) and creates a tracked mechanic **Work Order**. Also automates odometer/engine-hour preventive maintenance (oil every 5,000 miles, brakes every 20,000 miles, annual DOT inspections) directly from vehicle readings.
+- **How to configure it:** Activate Readiness Pro under **Subscription & Billing**, enable *Create a work order on failure* and *Place unit out of service* on Pre-Trip checklists, and set mileage/hour service schedules under **Work Orders** & **Equipment Service**.
+- **Full setup & usage guide:** [Work Orders](../web-app/work-orders) · [Equipment Service](../web-app/equipment-service)
+
+### Paid Add-On: Business Ops (Customer Quotes, Job Invoicing, Stripe Payments & Route Margin)
+- **Value for Fleet & Field Service:** Connects completed deliveries, field repairs, and dedicated shuttle contracts directly to revenue without re-keying tickets into separate billing software:
+  - **Rate Cards & Standing Contracts:** Bill flat job rates, hourly technician labor, mileage tiers, wait time, and parts with per-customer Net 30/45 Billing Profiles and tax rules.
+  - **Quotes (Bids) & Stripe Online Payments:** Send branded PDF service quotes, invoice completed jobs with **Stripe** one-click payment links, and monitor AR Aging automatically.
+  - **Field Costing & Route Profitability:** Track driver compensation and per-mile fuel/maintenance costs against revenue so you know which routes and commercial contracts actually make money.
+- **Full setup & usage guide:** [Business Ops Overview](../web-app/business-ops/overview) · [Invoicing](../web-app/business-ops/invoicing) · [Online Payments](../web-app/business-ops/online-payments) · [Bids & Deployment Wizard](../web-app/business-ops/bids-and-deployment-wizard) · [Field Costing](../web-app/business-ops/field-costing)
+
+### Paid Add-On: Workforce Pro (Depot Shift Logs, Supervisor Review, Tasks & Driver Injury Logs)
+- **Value for Fleet & Field Service:** Runs signed day/night **Shift Logs** between depot dispatchers (tracking delayed trucks, dock closures, and red-tagged vehicles), routes failed pre-trip checks to fleet managers via **Supervisor Review**, assigns follow-up customer **Tasks**, and logs OSHA driver injuries under **Wellness & Exposures**.
+- **Full setup & usage guide:** [Workforce Pro Overview](../web-app/workforce-pro/index.md) · [Shift Logs](../web-app/workforce-pro/shift-logs) · [Supervisor Review](../web-app/workforce-pro/supervisor-review)
+
+### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (Customer Job & Breakdown Line)
+- **Value for Fleet & Field Service:** Gives commercial accounts and stranded drivers a dedicated SMS/phone dispatch line whose texts become pending jobs on the **Dispatcher Desk**, with AI job classification from **Enhanced AI** (guided voice intake also needs Enhanced AI). Multi-depot keypad routing and multilingual support are part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview; availability depends on your number, region, and approved capabilities.
+- **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
+
+### Paid Add-On: Push-to-Talk (PTT) & Resgrid Relay, plus LMS Add-On
+- **Push-to-Talk (PTT) & Resgrid Relay:** Hands-free in-cab voice channels with Bluetooth PTT buttons (no expensive radio towers) and LTE radio bridging for Rapid Radios / Diga-Talk+. *Guide:* [Voice & Audio](../web-app/voice-audio) · [Relay for Fleet & Delivery](../apps/relay/use-cases.md#delivery-transit-and-field-service).
+- **LMS Add-On:** Runs annual defensive driving, hazmat handling, wheelchair securement, and liftgate safety courses with automated overdue alerts and verifiable compliance certificates. *Guide:* [LMS Add-On Overview](../web-app/trainings/lms/index.md).
+
+---
+
+## Go-Live Verification Checklist
+
+- [ ] **Admin Assist → Setup Report** shows zero missing status meanings and valid depot geofences.
+- [ ] Every vehicle is created as a Unit with required Driver seat and optional GPS tracker binding.
+- [ ] One multi-stop **Route** runs end-to-end in the **Unit** app with geofence stop check-ins verified.
+- [ ] A simulated brake failure on the **Pre-Trip Checklist** places the vehicle *Out of Service* and opens a maintenance work order (if Readiness Pro active).
+- [ ] CDL and DOT Medical certifications are enforced on the *Driver* role.
+- [ ] One customer **Job/Service Completion** record and test invoice PDF are generated end-to-end.
+
+Troubleshooting GPS drift, geofence check-ins, or tablet sync? See the [Troubleshooting Hub](../troubleshooting/overview).
