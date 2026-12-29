@@ -123,6 +123,7 @@ Each channel uses a different response mechanism:
 ### Push Notification
 - A push notification is sent to the member's mobile device.
 - The notification payload includes a token that the Resgrid mobile app uses to record the response automatically when the notification is opened and confirmed.
+- In the apps, the test opens as an in-app alert with **Confirm receipt**: straight away when the app is open, or after tapping the notification when it is not. Tapping **Confirm receipt** records the response; if it cannot reach Resgrid, the alert stays open so the member can try again.
 
 :::note
 All response recording is **idempotent** — responding more than once on the same channel for the same run will not create duplicate records.

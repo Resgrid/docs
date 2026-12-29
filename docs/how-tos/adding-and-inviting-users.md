@@ -36,7 +36,7 @@ This guide walks through all three methods, explains what every profile setting 
 ![Department Invites screen showing comma-separated email invite input and pending invitations list](/img/web-app/department/invites.png)
 
 :::tip What If Someone Already Has a Resgrid Account?
-Email addresses are unique across all of Resgrid (for example, a firefighter or EMT who works for two agencies). When they accept your invite — or when you add them with their existing email — Resgrid links their existing account to your department automatically. They can switch departments anytime from **Your Departments** without needing a second login.
+Email addresses are unique across all of Resgrid (for example, a firefighter or EMT who works for two agencies). Their account belongs to them, so you invite it and they accept. Invite them on the **Invites** page, or type their email address in **Add a Person**: Resgrid recognizes it, opens **Invite an Existing Account** and you click **Send Invitation**. They sign in with their usual login, accept, and appear in your personnel list. They switch departments anytime from **Your Departments** without needing a second login. See [Invite an existing account](../web-app/personnel#invite-an-existing-account).
 :::
 
 ---
@@ -80,13 +80,13 @@ See the full [Import & Migration Overview](../web-app/import-and-migration/overv
 
 ## Step 4 — Have Every New Member Complete Contact Verification (Critical!)
 
-To prevent spam and carrier blocks, every newly added email address and phone number starts as **Pending Verification**. Until verified, Resgrid **will not send SMS or email dispatches** to that channel (mobile app Push notifications work as soon as they sign in to Responder).
+To prevent spam and carrier blocks, every newly added email address and phone number starts as **Pending Verification**. Until verified, Resgrid **will not send texts, voice calls or emails** to that channel (mobile app Push notifications work as soon as they sign in to Responder).
 
 Have every member do this right after signing in for the first time:
 1. Sign in to the Resgrid Web System (or open **Profile**).
 2. Click their **Name** in the top-left sidebar → **Edit Profile**.
-3. Click **Verify** next to their **Email Address** and enter the confirmation code sent to their inbox.
-4. Click **Verify** next to their **Mobile Number** and enter the SMS confirmation code.
+3. Click **Verify** under their **Email Address**, enter the code sent to their inbox and click **Save** next to it.
+4. Do the same under their **Mobile Number** with the code sent by text message.
 5. *(Recommended)* Enter their **Home Address** if they respond from home (enables ETA calculations) and verify their notification preferences (Push, SMS, Email, Voice).
 
 For step-by-step screenshots and troubleshooting verification codes, see [Contact Verification](../web-app/contact-verification).

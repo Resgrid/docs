@@ -52,6 +52,7 @@ Follow **[Configuring Security, Permissions & Access](../how-tos/security-and-pe
 Need help with the difference between Resgrid's two group types? Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create one **Station Group** for your **CERT Staging Hub / Supply Cache** (with its physical address so supply trailers and cache inventory live there).
 2. Create **Organizational Groups** for each neighborhood, zone, or squad (*North Neighborhood*, *Downtown Squad*, *Campus CERT*) with each Team Leader designated as **Group Admin**.
+3. **City units at joint events** *(optional)*: If you keep the city's fire or medical units in Resgrid, put them in a separate group and tick **External resources**, so volunteers' team leads see only CERT squads on the Dispatch and Big Board screens. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Create Simple Roles, Types & 3-Button Statuses
 Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
@@ -72,6 +73,7 @@ The single highest-leverage step for a CERT program is hosting a **20-minute han
 2. Walk everyone together through installing **[Resgrid Responder](../apps/responder)** on their phone, signing in, allowing **Notifications**, and verifying both **Email & Mobile Number** ([Contact Verification](../web-app/contact-verification)).
 3. Mark long-inactive volunteers **Hidden** or **Disabled** rather than deleting them (preserving historical training and FEMA grant hours) and run a seasonal [Communication Test](../web-app/communication-tests) to catch changed cell numbers.
 4. For event net control or shelter command posts, equip coordinators with **[Resgrid Dispatch](../apps/dispatch)** (tablet/laptop), **[Resgrid Incident Command (IC)](../apps/ic)** (Team Coordinator tablet), and **[Resgrid Big Board](../apps/big-board)** (projector/TV).
+   - *Event maps:* give an event layer its start and end date and leave it on **Same as other maps**. It appears on every map on the day and disappears afterwards. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 ![Resgrid Responder Home screen showing simple one-tap Status and Staffing buttons ideal for community volunteers](/img/apps/responder/home.png)
 
@@ -119,6 +121,12 @@ The single highest-leverage step for a CERT program is hosting a **20-minute han
 4. **Public Class Recruitment (`Connect`):** Publish public class and meeting calendars via [Resgrid Connect](../web-app/connect).
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [Community Risk Reduction](../web-app/records/community-risk-reduction) · [Certifications](../web-app/business-ops/certifications) · [Deployment Finance](../web-app/business-ops/deployment-finance)
+
+### 4.5 Announcements for Volunteers
+**Why it matters:** Most volunteers open the app a few times a year, and a drill must never be mistaken for a real activation.
+
+- **[Announcements](../web-app/announcements):** Publish *Drill on Saturday: this is not a real activation* for everyone, starting on the morning of the drill and ending with it.
+- **[Contact Method Verification](../web-app/contact-verification):** Volunteers join with an address they rarely read. Verify email and mobile together at the first meeting, while you can help.
 
 ---
 

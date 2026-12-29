@@ -22,7 +22,29 @@ Every permission is set to one of four levels. Changes take effect at the member
 | **Department + group admins** | Also group/station administrators — usually limited to their own group (e.g. adding users to their group only). |
 | **Admins + selected roles** | Administrators plus members holding the roles you tick. |
 
-Some visibility permissions have a **Group only** option that restricts what a member sees to their own group.
+Some visibility permissions have a **Group only** option that restricts what a member sees to their own group. For **units and unit locations** this includes the stations beneath the member's group: someone in an organizational group sees the units of every station under it, but not those of other groups. **Personnel** stay limited to the member's own group, except that group admins given access by the permission also see the groups beneath theirs.
+
+![Permissions page with View Units set to Group Only](/img/web-app/security/group-only.png)
+
+**Example.** *North District* is an organizational group with *Station 1* and *Station 2* under it, and *South District* has *Station 3*. **View Units** is set to *Everyone* with **Group Only** ticked:
+
+| Member of | Sees the units of |
+|---|---|
+| **North District** | North District, Station 1 and Station 2. The district chief can set the status of both stations' engines. |
+| **Station 1** | Station 1 only. |
+| **South District** | South District and Station 3. |
+| No group | No units. Put every member in a group before you turn this on. |
+| Department administrators | All units. |
+
+| Department type | Use *Group Only* for |
+|---|---|
+| **Security** | View Users, View Units and both location permissions, so that officers at one client's site do not see another client's site. Put each region's supervisors in the organizational group above their sites. |
+| **Private EMS, contract services** | Units and locations per contract or branch. |
+| **Lifeguard** | Units and users per beach, when each beach has its own supervisor. |
+| **Industrial** | Units per plant, with the corporate emergency manager in the group above all plants. |
+| **Fire, 911 EMS, SAR** | Usually nothing: crews who may work together should see each other. Leave it off. |
+
+Changing it? Sign in as an ordinary member of one group afterwards and look at the unit list in the app. That shows the effect better than any table.
 
 ## The permissions
 
@@ -40,6 +62,7 @@ Some visibility permissions have a **Group only** option that restricts what a m
 | Who can view personal info | Everyone | Email addresses, phone numbers and other PII of other members. |
 | Who can see the location of personnel / units | Everyone | Map markers and app locations; use *Group only* to limit to the viewer's group. |
 | Who can send messages | Everyone | In-system mail. |
+| Publish Announcements (157) | Dept admins | Publish, edit and withdraw [announcements](announcements), and see who closed them. Can be widened to group admins or selected roles, never to everyone. Not limited to the member's group. |
 | Who can view users / view units | Everyone | Restrict the roster and unit list to the viewer's group. |
 | Who can view / edit / delete contacts | Everyone | The Contacts module (members who cannot view contacts cannot attach them to calls). |
 | Use calendar sync | Everyone | Subscribe to the department calendar from an external calendar app. |

@@ -69,6 +69,7 @@ Follow our step-by-step guide: **[Configuring Security, Permissions & Access](..
 Need help with the difference between Resgrid's two group types? Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**.
 1. Create **Organizational Groups** for each Battalion or Division first (e.g., *Battalion 1*, *Battalion 2*, *Fire Prevention Bureau*).
 2. Create one **Station Group** per firehouse (e.g., *Station 1 - Headquarters*, *Station 2 - Westside*), enter the physical street address, assign its Parent Battalion, and designate each Station Captain as **Group Admin**.
+   - **Mutual-aid engines:** Put neighboring districts' stations under one group, for example *Mutual Aid*, and tick **External resources**. They stay off the Dispatch and Big Board overviews but remain available to your run cards. For automatic aid, leave **Use own resources first** off so the closest engine goes; for mutual aid on request, turn it on. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 3. Open **Geofence** on every station and draw its first-due box polygon — this drives station-based Run Cards, move-up coverage, and district response analytics.
 
 ### 2.2 Configure Types, Priorities, Templates & Capability Roles
@@ -155,6 +156,7 @@ Follow **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)** to in
 1. **Hydrants (`Records → Hydrants` & `Mapping → Manage POIs`):** Import municipal hydrants with NFPA 291 flow classes and track out-of-service hydrants directly on cab maps.
 2. **Target-Hazard Pre-Plans & Indoor Maps (`Records → Occupancies` & `Mapping → Custom Maps`):** Build commercial occupancy profiles with hazardous materials flags, sprinkler/FDC locations, and uploaded building floorplans ([Custom & Indoor Maps](../web-app/custom-maps)).
 3. **Hospital Destinations (`Mapping → Destinations`):** For fire-based EMS agencies, mark area hospitals as Destination POIs with *Trauma Center*, *Cath Lab*, and *Stroke Center* capabilities so Medics see live diversion badges when tapping *Transporting*.
+4. **What each map shows (`Mapping → Layers`):** Under **Layers on call maps**, set **Hydrants** and water mains to **Hide** and first-due areas to **Show**, so a call's pin is easy to place. Keep hydrants on in the cab and off on the day-room display. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 *Full setup & usage guide:* [Mapping](../web-app/mapping) · [Custom Maps](../web-app/custom-maps) · [Destinations](../web-app/destinations)
 
@@ -179,6 +181,13 @@ Follow **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)** to in
 4. **Deployment Finance (Free — `Business Ops → Deployments`):** Track mutual-aid strike teams, daily crew time reports, mileage/fuel usage, and external resource orders directly from Responder and Unit apps.
 
 *Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Certifications](../web-app/business-ops/certifications) · [Deployment Finance](../web-app/business-ops/deployment-finance)
+
+### 4.6 Announcements, Bay Alert Screens & Turnout Times
+**Why it matters:** Three platoons never stand in the same room, and a cross-staffed or call-back unit has a different turnout time from an engine with four people in quarters.
+
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Give a cross-staffed ladder or a call-back tanker its own **In Quarters** status with a longer time, for example *Cross-staffed* `150`. Leave the option empty on normal statuses, so that they keep the department's in-quarters time.
+- **[New calls full screen](../apps/big-board#call-alerts):** On each bay display pick **that** station and leave **Only calls that dispatch this station** on, so that Station 3 is not woken for a call of Station 1.
+- **[Announcements](../web-app/announcements):** Publish *Hydrants on Elm Street out of service* for the groups whose first-due area it is. The lists **Closed** and **Not closed yet** show the battalion chief which crews have seen it at shift change.
 
 ---
 

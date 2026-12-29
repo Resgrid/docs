@@ -1,145 +1,127 @@
 ---
 sidebar_position: 43
+title: Contact Method Verification
 ---
 
 # Contact Method Verification
 
-Contact Method Verification is an anti-spam protection feature that requires users to validate their email addresses, mobile numbers, and home phone numbers before the system sends dispatches, notifications, and messages through those channels. This ensures that outbound communications only reach confirmed, valid contact methods and protects against misrouted messages.
+Before Resgrid sends dispatches, messages or notifications to an email address or a phone number, the member it belongs to has to prove that it is theirs. They receive a 6-digit code there and type it into their profile. It takes about a minute per contact method and has to be done once.
 
-## Why Contact Verification Matters
+A mistyped digit in a phone number means a member who is never paged, and a stranger who is. Verification catches that on the first day instead of on the first call.
 
-Without verification, a mistyped email address or phone number in a user's profile could cause dispatch notifications, alerts, and messages to be sent to the wrong person — or to no one at all. In emergency operations, missed notifications can have serious consequences. Contact verification ensures that every communication channel attached to a user has been confirmed by that user, reducing delivery failures and preventing spam to unintended recipients.
-
-## Scope
-
-Contact verification applies to all personnel in a department. Each user is responsible for verifying their own contact methods. The verification status of each contact method determines whether outbound communications (dispatches, notifications, messages) are sent through that channel.
-
-## Verification States
-
-Each contact method (email, mobile number, home number) has one of three verification states:
-
-| State | Stored Value | Description |
-|-------|-------------|-------------|
-| **Grandfathered** | `NULL` | The contact method existed before verification was introduced. Communications are **allowed**. The user is encouraged to verify but not required. |
-| **Pending** | `false` | The contact method has been added or changed but not yet verified. Communications are **blocked** until verified. |
-| **Verified** | `true` | The contact method has been confirmed by the user. Communications are **allowed**. |
-
-:::info Grandfathered Users
-Existing users whose contact information was entered before the verification feature was introduced are automatically in the Grandfathered state. Their communications continue to flow normally. They will see a recommendation banner on their profile encouraging them to verify, but no action is forced.
+:::warning An email address that was never verified gets nothing
+Until December 2026, Resgrid still sent email to addresses that were on file before verification existed. It no longer does. **Every member needs a verified email address to receive email from Resgrid**, however long ago the address was entered. Push notifications are not affected.
 :::
 
-## How Verification Works
+## What is sent, and what is not
 
-### Email Verification
-1. The user clicks **Verify** next to their email address on their profile page.
+| State on the profile | How it gets there | Email | Text messages and voice calls |
+|---|---|---|---|
+| **Verified** | The member entered the code. | Sent | Sent |
+| **Unverified** | The contact method is new or was changed, or it is an email address that was never verified. | **Nothing is sent** | **Nothing is sent** |
+| **Recommended to verify** | A mobile or home number from before verification existed that nobody has changed since. | Not possible for email | Still sent for now. Verify it anyway: this exception will not stay. |
 
-![Edit User Profile showing email and phone fields with contact verification controls](/img/web-app/home/edit-profile.png)
-2. The system sends a verification email containing a numeric code to the email address on file.
-3. The user enters the code in the inline verification input on their profile page.
-4. If the code is correct and not expired, the email is marked as **Verified**.
+- This covers call dispatches, messages, notifications, calendar and shift reminders, trouble alerts and chat, on every channel that uses the address or number.
+- Resgrid **skips** an unverified channel without an error. The call is still dispatched, and the member's other channels still work.
+- **Push notifications do not need verification.** They work as soon as the member signs in to a Resgrid app and allows notifications.
+- Password reset emails, invitations and the verification code itself are still sent to an unverified address.
 
-### Mobile Number Verification
-1. The user clicks **Verify** next to their mobile number on their profile page.
-2. The system sends an SMS containing a numeric code to the mobile number on file.
-3. The user enters the code in the inline verification input on their profile page.
-4. If the code is correct and not expired, the mobile number is marked as **Verified**.
+## Verify your email address and phone numbers
 
-### Home Number Verification
-1. The user clicks **Verify** next to their home number on their profile page.
-2. The system sends an SMS containing a numeric code to the home number on file.
-3. The user enters the code in the inline verification input on their profile page.
-4. If the code is correct and not expired, the home number is marked as **Verified**.
+A yellow bar at the top of every web page tells you when something is not verified: *Your email address or mobile number is not verified, so Resgrid is not sending you messages, dispatches or notifications there.*
 
-:::tip Voice Call Numbers
-If a voice call number shares the same value as the user's mobile number, verification of the mobile number also verifies the voice call channel. Otherwise, the home number follows the same SMS verification pattern.
+![Yellow bar on the web dashboard with the Verify them on your profile link](/img/web-app/contact-verification/bar.png)
+
+1. Click **Verify them on your profile** in the bar, or click your name at the top left and choose **Profile**.
+2. Find the yellow box under **Email**, **Mobile Number** or **Home Number**, and click **Verify**.
+
+   ![Profile page with an unverified email address, its warning and the Verify button](/img/web-app/contact-verification/unverified.png)
+
+3. Open your mailbox, or wait for the text message, and copy the 6-digit code. The code for a home number also arrives as a **text message**, so a landline that cannot receive texts cannot be verified. Use a mobile number for voice callouts instead.
+4. Type the code into the small box that opened and click the **Save** button next to it.
+
+   ![Code entry box under the email address on the profile page](/img/web-app/contact-verification/code.png)
+
+5. A green check mark shows that the contact method is verified. Repeat the steps for the others.
+
+   ![Profile page with a verified email address](/img/web-app/contact-verification/verified.png)
+
+:::tip Correct the address first
+If the address or number is wrong, correct it and click **Save** before you ask for a code. The code goes to the value that is saved, not to the one you are typing.
 :::
 
-## Verification Code Rules
+### Limits on codes
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| Code Length | 6 digits | The length of the numeric verification code |
-| Code Expiry | 30 minutes | How long a verification code remains valid after being sent |
-| Max Sends Per Hour | 3 | Maximum number of verification codes that can be sent per contact method per hour |
-| Max Attempts Per Day | 5 | Maximum number of verification attempts (code entries) per contact method per day |
+| Rule | Value |
+|---|---|
+| A code is valid for | 30 minutes |
+| Codes you can request | 3 per contact method per hour |
+| Codes you can try | 5 per contact method per day (the count starts again at midnight UTC) |
 
-All of these values are configurable by system administrators via the `VerificationConfig` configuration class.
+## When verification starts over
 
-:::warning Rate Limiting
-If you exceed the maximum number of sends per hour or attempts per day, you will receive a rate-limited error and must wait before trying again. Daily attempt counters reset at midnight UTC.
-:::
+| What happened | Result |
+|---|---|
+| A member or an administrator changes the email address or a number | That contact method is unverified and stops working until the member enters a new code. |
+| An administrator adds a person, or a person is imported or accepts an invitation | Every contact method starts unverified. |
+| The profile is saved without changing the contact method | Nothing changes. |
 
-## What Happens When Contact Information Changes
+An administrator cannot verify for somebody else. The code goes to the member, and that is the point of it.
 
-When a user (or an administrator) changes a contact method value on a user's profile:
+## For administrators: get everyone verified
 
-- The corresponding verification status is reset to **Pending** (`false`).
-- Any existing verification code and expiry are cleared.
-- The verification attempt counter is reset to zero.
-- The user must re-verify the new contact method before communications resume on that channel.
+1. Send a [communication test](communication-tests) on the email and text channels. The report marks each member whose channel was skipped because the contact method is not verified.
+2. Tell those members by push notification, in person or with an [announcement](announcements) in the apps. An email will not reach them.
+3. Ask them to follow [the steps above](#verify-your-email-address-and-phone-numbers).
+4. Repeat the test until the list is empty, and then once a quarter.
 
-This applies to changes made through:
-- The user editing their own profile
-- An administrator editing a user's profile
-- Any API-based profile update
+## A new department has to verify first
 
-## Admin-Created Personnel
+A department made through sign up is **not active** until the person who registered it verifies their email address. This keeps people from creating departments with somebody else's address.
 
-When an administrator creates a new user via **Personnel → Add Person**, the new user's contact methods (email, mobile number, home number) are initialized in the **Pending** state. The new user must verify their contact methods upon their first login or when they view their profile.
+1. Sign up. Resgrid emails you a 6-digit code.
+2. Your profile opens with the message *Your department isn't active yet.* Enter the code under the email address and click the **Save** button next to it.
+3. Continue to your dashboard. The welcome email arrives now.
 
-:::note
-Unlike grandfathered users, newly created users will not receive dispatches, notifications, or messages via unverified channels until they complete verification.
-:::
+Until then the web app shows only your profile, the plan pages and sign out, and the mobile apps cannot be used. If the address has a typing mistake, correct it, save, and send a new code. Departments that existed before this rule are not affected.
 
-## Impact on Communications
+## Setup examples
 
-Contact verification gates the following outbound communication channels:
+| Department type | How to use it |
+|---|---|
+| **Volunteer fire, CERT** | Make verification part of the welcome evening: everyone verifies email and mobile number on the spot. Volunteers are paged on their own phones, so an unverified number is a member who does not come. |
+| **Career fire, 911 EMS** | Verify during onboarding, before the first shift. Include the home number only if you use voice callouts to a line that can receive texts. |
+| **Search and rescue** | Check with a communication test before the season starts. Callouts are rare, so nobody notices a changed number until it matters. |
+| **Emergency management, IMT** | Partner liaisons are rarely signed in. Verify their email address when you invite them, because email is often their only channel. |
+| **Security, transport, delivery** | People change often. Add "verify mobile number" to the hiring checklist, and run a test after every group of new starters. |
+| **Industrial ERT** | Members may not carry a phone in the process area. Verify email for the control room and team leaders, and rely on push on the shared devices. |
 
-| Communication Type | Gated Channel | Verification Required |
-|-------------------|---------------|----------------------|
-| Call Dispatch (email) | Email | Email must be Verified or Grandfathered |
-| Call Dispatch (SMS) | SMS | Mobile Number must be Verified or Grandfathered |
-| Call Dispatch (voice) | Voice Call | Home or Mobile Number must be Verified or Grandfathered |
-| Notifications (email) | Email | Email must be Verified or Grandfathered |
-| Notifications (SMS) | SMS | Mobile Number must be Verified or Grandfathered |
-| Calendar Alerts | Email / SMS | Corresponding method must be Verified or Grandfathered |
-| Trouble Alerts | Email / SMS | Corresponding method must be Verified or Grandfathered |
-| Text Messages | SMS | Mobile Number must be Verified or Grandfathered |
-| Chat Messages | Email / SMS | Corresponding method must be Verified or Grandfathered |
+## Troubleshooting
 
-If a contact method is in the **Pending** state, the system silently skips that communication channel for the user. The dispatch or notification is not failed — it simply does not send via the unverified channel. Other verified channels for the same user still function normally.
+| What you see | What to do |
+|---|---|
+| Emails stopped in December 2026 for a long-standing member | Their address was never verified. They verify it once and email resumes at once. Emails from before are not sent again. |
+| No code arrives by email | Look in the spam folder, and check the saved address. Ask your mail administrator to allow the address Resgrid sends from. |
+| No code arrives by text message | Check the number and that the line can receive texts. If you ever replied `STOP` to a Resgrid number, text `START` to it. |
+| *Verification failed. Please check the code and try again.* | Use the newest code. A new code replaces the one before it. |
+| *Too many verification attempts. Please try again later.* | You reached a limit from the [table above](#limits-on-codes). Wait an hour for a new code, or until the next day for more tries. |
+| A verified member still gets nothing | Check their notification options and the staffing levels your department mutes: [Notifications & Alerts](../troubleshooting/notifications-and-alerts). |
 
-## Profile UI Indicators
+## Technical reference
 
-On the user profile page, each contact field displays a verification indicator:
+| Item | Value |
+|---|---|
+| Stored state | `UserProfile.EmailVerified`, `MobileNumberVerified`, `HomeNumberVerified`: `true` verified, `false` pending, `null` never verified |
+| Rules | `ContactVerificationExtensions`: `IsContactMethodAllowedForSending` (email) and `IsPhoneNumberAllowedForSending` (text and voice) |
+| API | [`/api/v4/ContactVerification`](../api/contact-verification): `SendVerificationCode`, `ConfirmVerificationCode` |
+| New departments | Department setting 159 `PendingEmailActivation`. The API refuses requests for a pending department with `department_pending_activation` |
 
-| Indicator | Condition | Description |
-|-----------|-----------|-------------|
-| **Green verified badge** | Verified (`true`) | The contact method has been confirmed |
-| **Yellow warning banner with Verify button** | Pending (`false`) | The contact method needs verification; communications are blocked on this channel |
-| **Subtle info banner** | Grandfathered (`NULL`) with a value present | Recommends the user verify to ensure uninterrupted delivery |
+Self-hosted servers can change the rules in `VerificationConfig` (environment variables `RESGRID__VerificationConfig__<name>`):
 
-The **Verify** button triggers the verification flow inline — sending a code and presenting an input field and **Confirm** button without navigating away from the profile page.
-
-## How Contact Verification Connects to Other Features
-
-| Feature | Connection |
-|---------|------------|
-| [Dispatch & Calls](dispatch-calls) | Email, SMS, and voice call dispatches are gated by verification status |
-| [Notifications](notifications) | Notification delivery channels are gated by verification status |
-| [Messages](messages) | SMS message delivery is gated by mobile verification status |
-| [Text Messaging](text-messaging) | SMS-based features require a verified mobile number for outbound delivery |
-| [Adding Personnel](personnel) | Admin-created personnel start with Pending verification status |
-| [Profile & Account](profile-account) | Verification status is displayed and managed on the profile page |
-| [Voice & Audio](voice-audio) | Voice call dispatch is gated by home/mobile number verification |
-
-## Common Errors and Resolutions
-
-| Error | Resolution |
-|-------|------------|
-| "Too many verification attempts. Please try again later." | You have exceeded the daily attempt limit (default: 5). Wait until the next day or contact your administrator. |
-| "A verification code has been sent." followed by no code received | Check your spam/junk folder (email) or ensure the phone number on file is correct. Wait a few minutes for SMS delivery. |
-| "Verification failed. Please check the code and try again." | Double-check the code you entered. Codes are 6 digits. Ensure you are entering the most recently sent code. |
-| Verification code expired | Codes expire after 30 minutes (default). Click Verify again to send a new code. |
-| Not receiving dispatches or notifications | Check your profile for yellow warning banners next to your contact methods. Verify any Pending contact methods. |
-| Admin-created user not receiving communications | The user must log in and verify their contact methods from their profile page. |
+| Setting | Default | What it does |
+|---|---|---|
+| `AllowLegacyUnverifiedPhoneNumbers` | `true` | Texts and calls numbers from before verification existed. Set it to `false` once your members have verified, so that every text needs a verified number. |
+| `AllowLegacyUnverifiedContacts` | `false` | Sends to every contact method that was never verified, email included. Only meant as an emergency way back: turn it on and anyone can point a member's account at an address that is not theirs. |
+| `RequireVerifiedEmailToActivateNewDepartments` | `true` | New departments wait for the code. **Set it to `false` on a server that cannot send email**, or nobody can activate a new department. |
+| `VerificationCodeExpiryMinutes`, `VerificationCodeLength` | `30`, `6` | How long a code is valid, and how many digits it has. |
+| `MaxVerificationSendsPerHour`, `MaxVerificationAttemptsPerDay` | `3`, `5` | The limits above. |

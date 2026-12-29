@@ -61,6 +61,7 @@ Each state set contains multiple detail options. At least one is required.
 | GPS Required | Whether GPS location is required when setting this status |
 | Note Type | Whether a note is asked for (No Note, Optional, Required) |
 | Detail Type | Destination type (No Detail, Stations, Calls, POIs, or a combination) |
+| Turnout time (seconds) | Unit statuses only: how long a unit in this status takes to leave. See [Turnout time per status](#turnout-time) |
 
 ### Detail Type Behavior
 
@@ -89,10 +90,47 @@ The **Meaning** (base type) tells Resgrid what a status *means*, whatever you ca
 
 ![Editing a status option with the In Quarters base type](/img/web-app/custom-statuses/edit-option-in-quarters.png)
 
-**In Quarters** is *Available* plus one extra fact: the unit is at its station. Closest-unit run cards and the New Call nearest-units board then measure the unit from its **station's location** instead of its GPS position, and add the department's **in-quarters turnout time** (see [Run Cards](run-cards#how-closest-unit-mode-measures-a-unit)). Use it for statuses such as *In quarters* or *At station*; keep **Available** for units that are available but out on the road.
+**In Quarters** is *Available* plus one extra fact: the unit is at its station. Closest-unit run cards and the New Call nearest-units board then measure the unit from its **station's location** instead of its GPS position, and add the department's **in-quarters turnout time** (see [Run Cards](run-cards#how-closest-unit-mode-measures-a-unit)). When the status was set with a station (its destination), the unit is measured from **that** station, not the one it was set up with. That suits units that move between stations during the day. Use it for statuses such as *In quarters* or *At station*; keep **Available** for units that are available but out on the road.
+
+### Turnout time per status {#turnout-time}
+
+**Turnout time** is how long a crew needs from the alert until the wheels turn. The department has two of them in [Dispatch Settings](run-cards): one for units in quarters and one for units on the road. **Turnout time (seconds)** on a unit status option replaces both while a unit is in that status.
+
+Use it when the same vehicle leaves faster or slower depending on where its crew is. Without it, closest-unit run cards treat a crew asleep at home like a crew sitting next to the truck, and may send the slower unit.
+
+**Example: the crew is sometimes at the station and sometimes on call at home**
+
+1. Open **Department menu → Custom Statuses** and click **Edit** on the unit status set of that vehicle type.
+2. Add an option *Crew at station* and an option *Crew at home*. Give both the meaning **In Quarters**, because the vehicle is at the station either way.
+3. Click **Update** to save the set, then click **Edit** on the row *Crew at station*.
+4. Enter `180` in **Turnout time (seconds)** and save.
+
+   ![Editing the Crew at station option with a turnout time of 180 seconds](/img/web-app/custom-statuses/turnout-option.png)
+
+5. Do the same for *Crew at home* with `420`.
+6. Set two vehicles to the two statuses and open **Test / Simulate** on a [run card](run-cards) that selects by **Closest Unit**. In this example *Engine 1* is nearer to the fire, but its crew is at home: it needs 9:19. *Engine 2* drives further and still arrives first, in 6:59, because its crew is at the station.
+
+   ![Run card test where the unit with the crew at home ranks lower](/img/web-app/run-cards/turnout-test.png)
+
+| Value | Meaning |
+|---|---|
+| *Empty* | The department's turnout times apply. This is right for most statuses. |
+| `0` | The unit leaves at once, for example *Patrolling* or *Standby with engine running*. |
+| `1` to `1800` | That many seconds. Measure a few real responses instead of guessing. |
+
+The time counts in run cards, on the New Call nearest-units board and in arrival estimates.
+
+| Department type | Statuses and times that fit |
+|---|---|
+| **Volunteer fire** | *Staffed at station* 90, *Crew responding from home* 420. A neighbour with a staffed station then goes first at night. |
+| **Combination fire** | *Career crew* 80, *Volunteer crew* 360 on the same engine, set at shift change. |
+| **EMS, private EMS** | *Crew at base* 120, *Sleeping* 240, *Posted on the road* 30. |
+| **On-call specialty units** (hazmat, technical rescue, physician response) | *On call from home* 600, so they are proposed early enough next to a slower but closer unit. |
+| **Industrial ERT** | *Team on site* 60, *Team called in* 1200. |
+| **Search and rescue, lifeguard** | *Boat in the water* 0, *Boat on the trailer* 900. |
 
 :::tip
-A status for a unit that is heading back but can already take a new call (for example *radiofonisch* in Belgian EMS, or *Available returning*) should use **Available**, not **Returning**. Returning counts as committed, so run cards and the nearest-units board treat the unit as busy.
+A status for a unit that is heading back but can already take a new call (for example *Returning, available by radio*) should use **Available**, not **Returning**. Returning counts as committed, so run cards and the nearest-units board treat the unit as busy.
 :::
 
 ### Base types and call automation {#base-types-and-call-automation}
@@ -250,6 +288,8 @@ When no custom states are defined, the system provides built-in defaults:
 | **SAR** | Personnel: Available, Responding to CP, At CP, Deployed in field, Returned; units (Team): Staging, Searching, Found, Returning. |
 | **Emergency management** | Personnel: EOC activated, Remote, Off; units minimal. |
 | **Security** | Personnel: On patrol, At post, Responding, Break, Off duty; units (Patrol): Available, Responding, On site, Out of service. |
+| **Lifeguard** | Units (Rescue boat): In the water (Available, turnout 0), On the trailer (In Quarters, turnout 900), Responding, On scene, Out of service. |
+| **Industrial ERT** | Units (Fire truck): In the fire hall (In Quarters), Responding, On scene, Standby for hot work (Standby), Out of service. |
 | **Delivery / transit** | Units (Vehicle): Loading, En route, Delivering, Returning, Off duty. |
 
 ## Technical reference

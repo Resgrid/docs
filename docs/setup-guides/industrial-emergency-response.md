@@ -52,6 +52,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create **Station Groups** for physical plant locations: *Main Plant Fire Station*, *Tank Farm*, *Process Unit A*, and *Warehouse*, drawing precise **Geofences** around each process zone.
 2. Create **Organizational Groups** for rotating plant brigades (*A Crew ERT*, *B Crew ERT*, *C Crew ERT*, *D Crew ERT* or *Day ERT* / *Night ERT*), designating each ERT Captain as **Group Admin**.
+3. **Municipal brigade or mutual-aid plants:** If you keep their engines or a spill contractor's trucks in Resgrid, put them in a separate group with **External resources** ticked and turn on **Use own resources first** in **Dispatch Settings**. The control room sees only what is inside the fence, and a run card calls on them only when your own brigade cannot fill it. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Configure Hazard Types, Priorities, Capability Roles & Statuses
 Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
@@ -68,6 +69,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 - Add every brigade engine, foam trailer, hazmat truck, and rescue unit with required crew seats (*Driver/Pump*, *Hazmat Tech*, *Rescue Tech*).
 - Invite ERT members and control-room operators (or sync automatically via **Enterprise SSO & SCIM**), verify contacts, and roll out:
   - **Control Room → [Dispatch App](../apps/dispatch) + [Big Board](../apps/big-board)**
+    - *Keep the plant map readable:* on **Mapping → Layers**, set process units and gates to **Show** on call maps and fire water mains to **Hide**. Keep fire water on in the brigade's **Unit** app. See [Clear a crowded map](../how-tos/map-layer-visibility).
   - **Brigade Apparatus → [Unit App](../apps/unit)**
   - **ERT Lead / Incident Commander → [Incident Command (IC) App](../apps/ic)**
   - **Every Brigade Member → [Responder App](../apps/responder)**
@@ -116,6 +118,13 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 3. **OSHA Certification Enforcement (Free — `Business Ops → Certifications`):** Enforce *NFPA 1081*, *HAZWOPER 40 + 8-Hr Refresher*, *Confined-Space Rescue*, *LOTO*, and *Annual Respirator Fit Test* on the *Brigade Member* role (**Enforce** mode) and schedule the monthly compliance report to EHS.
 
 *Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Records Overview](../web-app/records/overview) · [Certifications](../web-app/business-ops/certifications)
+
+### 3.5 Announcements, Control-Room Screens & Turnout Times
+**Why it matters:** Brigade members have a normal job in the plant, so they leave from their workplace, and isolated fire systems have to be known before the alarm.
+
+- **[Announcements](../web-app/announcements):** Publish *Hot work in unit 3 until 17:00, sprinkler zone 7 isolated* for the shift and the control room, and let it end with the permit.
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Use one status for day shift, for example *Brigade on site* `180`, and one for nights with a small crew, for example *Reduced crew* `360`.
+- **[New calls full screen](../apps/big-board#call-alerts):** In the gatehouse and the brigade garage, pick the plant zone where the screen hangs. New calls then show the route from that spot.
 
 ---
 

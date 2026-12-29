@@ -186,7 +186,7 @@ Every widget shows only what its viewer could see on the module page itself — 
 
 | Widget | What it shows | Who can see it | Updates |
 |---|---|---|---|
-| **Active Calls** | Dispatched active calls in your dispatch area, newest first, with priority, units and personnel sent, and incident command. Settings: rows, priorities, group. | Members who can view calls | Live |
+| **Active Calls** | Dispatched active calls in your dispatch area, newest first, with priority, units and personnel sent, and incident command. [Calls you are on](dispatch-calls#calls-you-are-on) are highlighted, and stay on the list when newer calls fill it. Settings: rows, priorities, group. | Members who can view calls | Live |
 | **Call Activity** | Active, today, pending, scheduled and awaiting-resources call counts with the last seven days. | Members who can view calls | Live |
 | **Pending & Scheduled** | Calls saved but not dispatched yet and scheduled calls waiting for their dispatch time. Settings: rows, show pending, scheduled or both. | Members who can view calls | Live |
 | **Awaiting Resources** | Active calls still waiting for a run card resource, what is missing and the units available now. | Members who can create calls, when [run cards](run-cards) and run card conditions are on | Live |

@@ -54,6 +54,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Need help choosing between Station Groups and Organizational Groups? Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create a **Station Group** for your **Team Cache / Command HQ** (with physical street address so it serves as an Inventory stock location and staging destination).
 2. Create **Organizational Groups** for *Ground*, *Technical / Rope*, *K9*, *Swiftwater*, *UAS / Drone*, *Logistics / Support*, and *Command* (or put everyone in your Cache Station Group and assign multiple specialties via **Roles** below so cross-trained members show up in every specialty they hold!).
+3. **Neighboring teams and helicopters:** To have run cards propose a partner team or a police helicopter, put their units in a separate group and tick **External resources**. Your overviews keep showing only your own team. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Create Capability Roles, Types & Priorities
 Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)** and **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**:
@@ -104,6 +105,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 1. **Layers & POIs (`Left Menu → Mapping`):** Import trailhead, landing-zone (LZ), gate, and water-source POIs; upload GeoJSON/KML search segments or land-ownership overlays under **Manage Layers**.
 2. **Offline Maps (`Responder → Settings → Offline Maps`):** Have members download your county's backcountry map tiles on Wi-Fi before mission season.
 3. **Weather Alerts (`Left Menu → Weather Alerts`):** Subscribe to your mountain/county NWS zones so flash-flood, winter-storm, and lightning warnings post automatically to the ICP Big Board and Responder.
+4. **What each map shows (`Mapping → Layers`):** Under **Layers on call maps**, set trail names and mile markers to **Show**, because callers use them to say where they are, and old search segments to **Hide**. On the ICP monitor, switch on only this mission's segments. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 *Full setup & usage guide:* [Mapping & Layers](../web-app/mapping) · [Custom Maps](../web-app/custom-maps) · [Weather Alerts](../web-app/weather-alerts)
 
@@ -126,6 +128,13 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 4. **Resgrid Relay (Free / Open Source):** Run [Resgrid Relay](../apps/relay/use-cases.md#search-and-rescue) on an ICP laptop to bridge VHF/UHF search repeaters into Resgrid PTT and record all mission radio audio.
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [Inventory](../web-app/inventory) · [Checklists](../web-app/checklists) · [Certifications](../web-app/business-ops/certifications) · [Deployment Finance](../web-app/business-ops/deployment-finance)
+
+### 3.5 Announcements, Assembly Times & Verified Contacts
+**Why it matters:** A mission moves faster than a briefing sheet, and members are spread over a mountain, a command post and their homes.
+
+- **[Announcements](../web-app/announcements):** Publish *Command channel moves to TAC 4 at 14:00* for the groups in the field, with a push notification. An app that already loaded it shows it on time, even without coverage.
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Give the snowcat or boat a status such as *Trailer, crew assembling* with the time your team really needs, for example `1800`. Run cards then compare it honestly with a truck that is ready to leave.
+- **[Contact Method Verification](../web-app/contact-verification):** Callouts come rarely, so a wrong number is noticed too late. Check verification every season with a [communication test](../web-app/communication-tests).
 
 ---
 

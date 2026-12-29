@@ -21,3 +21,4 @@ yarn-error.log*
 
 # Internal agent planning & capture tools
 .superpowers/
+/.claude

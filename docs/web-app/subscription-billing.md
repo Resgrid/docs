@@ -34,6 +34,14 @@ Plans are divided into two categories:
 | Plans < 36 | Personnel-based limits |
 | Plans ≥ 36 | Entity-based limits (personnel + units combined) |
 
+### Free and paid entity plans
+
+- The **free plan** covers up to 10 entities (personnel and units together). It alerts by push notification and email only, and some features and limits are reduced. It is not offered on EU Central.
+- **Paid entity plans** are sold in packs of 10 entities, starting at one pack (10 entities). The plan covers exactly the entities you buy: the 10 entities of the free plan are **not** added on top.
+- **Any paid plan, even one for 10 entities, removes the free plan's restrictions.** It unlocks text messaging (SMS), telephone call alerting, inbound text messages, [Department Links](department-links.md), the higher [workflow](workflows.md) and [import](import-and-migration/before-you-start.md) limits, and the add-ons that need a paid plan.
+
+A department with 10 or fewer entities can therefore stay on the free plan, or buy one pack to get the paid features.
+
 ## Billing Information
 
 ### Viewing
@@ -142,11 +150,11 @@ See [Workforce Pro add-on](workforce-pro/index.md), [Workforce Pro seats](workfo
 
 ### Private Inbound Dispatch Number add-on
 
-The **Private Inbound Dispatch Number** card (*Your department's own number for texts and calls*) opens the add-on's billing page. It gives your department its own phone number: texts become pending calls with a text conversation, members can call it to reach the voice menu, and with Enhanced AI, callers who are not members leave a report by voice. Replies come from the main Resgrid number (inbound only).
+The **Private Inbound Dispatch Number** card (*Your department's own number for texts and calls*) opens the add-on's billing page. It gives your department its own phone numbers, one or several: texts become pending calls with a text conversation, members can call it to reach the voice menu, and with Enhanced AI, callers who are not members leave a report by voice. Replies come from the main Resgrid number (inbound only).
 
-- Billed monthly per department, even on an annual plan. Check [Private Inbound Dispatch Number pricing](https://resgrid.com/features/private-inbound-dispatch-number) for current offers. Existing uninterrupted renewals retain their contracted price.
+- Billed monthly **per number**, even on an annual plan. More numbers are charged at once for the rest of the billing period; fewer take effect on the next billing date. Check [Private Inbound Dispatch Number pricing](https://resgrid.com/features/private-inbound-dispatch-number) for current offers. Existing uninterrupted renewals retain their contracted price.
 - Needs an **active entity plan**. Cancelling the plan also cancels paid add-ons.
-- Only the **managing member** can buy or cancel it. It can also be bought straight from **Department → Private Inbound Dispatch Number**, which is where you then pick the number.
+- Only the **managing member** can buy it, change the number of numbers or cancel it. It can also be bought straight from **Department → Call Settings → Private Inbound Dispatch Number**, which is where you then pick the number.
 - If payment stops, texts and calls stop after 3 days and the number is released 30 days after payment stopped, with warnings to the administrators along the way.
 
 See [Private Inbound Dispatch Number → Buying and lifecycle](intake-channels/dedicated-number#buying-and-lifecycle).

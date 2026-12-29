@@ -155,7 +155,11 @@ Other variables: `RESGRID_INSTALL_DIR`, `RESGRID_HTTP_PORT` / `RESGRID_HTTPS_POR
 
    ![Sign up form filled in for the first department](/img/self-hosted/sign-up.png)
 
-3. You are signed in to your new department as its administrator.
+3. You are signed in to your new department as its administrator. Your profile opens first and asks for the 6-digit code that Resgrid sent to your email address: a new department is [not active until that address is verified](../web-app/contact-verification#a-new-department-has-to-verify-first).
+
+   :::note No mail server yet?
+   Without one, the code cannot arrive. Set `RESGRID__VerificationConfig__RequireVerifiedEmailToActivateNewDepartments=false` in `.env` and run `docker compose up -d` before you sign up. Every member still needs a verified address before Resgrid sends them email, so set up mail before you invite people.
+   :::
 
    ![Resgrid dashboard after signing up](/img/self-hosted/dashboard.png)
 
@@ -187,6 +191,7 @@ The settings you are most likely to change:
 | Setting | Purpose |
 |---|---|
 | `RESGRID__OutboundEmailServerConfig__Host`, `Port`, `UserName`, `Password`, `EnableSsl`, `FromMail` | SMTP for invitations, password resets and notifications (no mail server is included) |
+| `RESGRID__VerificationConfig__RequireVerifiedEmailToActivateNewDepartments` | `false` on a server that cannot send email. See [Contact Method Verification](../web-app/contact-verification#technical-reference) for the other verification settings |
 | `RESGRID__MappingConfig__LeafletTileUrl` | Map tiles for the web map. The OpenStreetMap default is for testing only; use a tile provider or offline maps |
 | `RESGRID__MappingConfig__GoogleMapsApiKey`, `What3WordsApiKey` | Optional geocoding |
 | `RESGRID__MappingConfig__ResponderAppMapboxKey`, `UnitAppMapBoxKey` | Map tiles in the mobile apps (Mapbox) |

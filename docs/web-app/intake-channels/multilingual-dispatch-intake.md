@@ -11,10 +11,10 @@ The [Private Inbound Dispatch Number](dedicated-number) supports direct language
 
 ## Set up the department
 
-1. Under **Shifts → Dispatcher Desk Settings**, configure the private voice route and its staffed alternate. Verify coverage during shift changes.
+1. Under **Shifts → Dispatcher Desk → Dispatcher Desk Settings**, configure the private voice route and its staffed alternate. Verify coverage during shift changes.
 2. If the number serves several sites, open **Private number site routing** in those settings. Assign a keypad digit and primary team to each site. A site can also have a backup team and a staffed phone number. Upload a reviewed menu recording that reads the assigned keys and tells callers to press 0 for dispatch.
 3. List each dispatcher's **spoken** languages for listening and speaking, and **written** languages for reading and writing. One list can differ from the other.
-4. A managing member opens **Private Inbound Dispatch Number → Multilingual processing** to review and approve the applicable purposes after they become available. Processing starts off. The approval names the providers and records the notice and who acknowledged it.
+4. A managing member opens **Private Inbound Dispatch Number → Languages and intake** to review and approve the applicable purposes after they become available. Processing starts off. The approval names the providers and records the notice and who acknowledged it.
 
 ![Multilingual dispatch intake settings showing language processing approvals, site directory, and voice profiles](/img/web-app/intake-channels/multilingual-settings.png)
 5. For guided voice, prepare reviewed prompts, questions, keypad choices and department recognition keywords. A branch can continue to a later question, finish the report or go straight to a dispatcher. Preview the profile and review its draft before publishing it for the approved site. Restore a previous publication as a draft when it needs another review.
@@ -24,7 +24,7 @@ An approved voice profile can offer live captions or spoken replies on calls tha
 
 ## External phone availability
 
-Under **Shifts → Dispatcher Desk Settings → External phone availability**, enter the feed ID provided by the integration administrator and map each phone extension or endpoint ID to an active dispatcher. A dispatcher can have several mapped endpoints. Current ringing, active or held calls on those endpoints pause new voice offers. Text and other intake continue through the ordinary Desk rules. If the feed stops updating, the external busy status expires within 90 seconds. Clear the feed ID to disable the department’s integration.
+Under **Shifts → Dispatcher Desk → Dispatcher Desk Settings → External phone availability**, enter the feed ID provided by the integration administrator and map each phone extension or endpoint ID to an active dispatcher. A dispatcher can have several mapped endpoints. Current ringing, active or held calls on those endpoints pause new voice offers. Text and other intake continue through the ordinary Desk rules. If the feed stops updating, the external busy status expires within 90 seconds. Clear the feed ID to disable the department’s integration.
 
 ## On Dispatcher Desk
 
@@ -54,7 +54,7 @@ Use the glossary to record approved language-specific terms, aliases, and effect
 
 ## Review usage
 
-Open **Languages and intake → Usage** to see report counts, direct language matches, time to human contact, handoffs, pending reviews and provider units. Historical months may contain only the reports still on file when durable counting began.
+Open the **Private dispatch usage** tab to see report counts, direct language matches, time to human contact, handoffs, pending reviews and provider units. Historical months may contain only the reports still on file when durable counting began.
 
 During the 90-day pilot period, Resgrid monitors monthly department usage against four review thresholds (300 guided voice recognition minutes, 200 live caption recognition minutes, 300,000 translation characters, and 25,000 speech synthesis characters per UTC month) and raises deduplicated review alerts at 80% and 100% of each threshold without automatically suspending active intake.
 

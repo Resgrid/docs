@@ -30,6 +30,7 @@ Every Resgrid mobile, web, and desktop client application is built on **Resgrid 
 
 - **Works offline:** Your shift's working data stays cached on the device. Actions taken without signal (status updates, notes, checklists, tasks, IC events) are encrypted in the local offline queue and sent automatically once connectivity returns. Check status anytime under **Settings → Advanced → Storage & Sync**.
 - **Offline MapLibre maps:** Download your response-area map pack plus department layers, hydrants, POIs, custom maps, and indoor floor plans under **Settings → Offline Maps** so maps keep working when cellular service drops.
+- **Announcements:** A department [announcement](../web-app/announcements) shows full screen once, until the member taps **Tap to continue**. Incoming calls always show on top of it.
 - **Real-time updates:** Active calls, unit and personnel statuses, live GPS pins, chat messages, and weather alerts update immediately without refreshing.
 - **Enterprise sign-in & protection:** Supports username/password, TOTP authenticator MFA, Passkeys, OIDC/SAML Single Sign-On (SSO), Shared Device sessions, and Step-Up Verification for [Advanced Data Protection](../web-app/data-protection).
 - **Department terminology:** If your department renamed modules (for example, *Calls → Jobs* or *Units → Vehicles*) under **Department → Settings → Terminology**, every app reflects your exact wording automatically.

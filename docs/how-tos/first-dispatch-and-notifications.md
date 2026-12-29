@@ -40,7 +40,7 @@ If a county 911 center, alarm monitoring station, or third-party dispatch platfo
 5. Choose what happens when an email arrives: open **Shifts → Dispatcher Desk → Dispatcher Desk Settings** and set **Emailed calls** ([Email call mode](../web-app/dispatcher-desk#email-call-mode)). This setting works whether or not the desk routes work:
    - **Dispatch Immediately** *(default)* — creates an active call and alerts responders immediately.
    - **Save as Pending** — holds the call in **Pending Calls** (and offers it on the **Dispatcher Desk** when the desk is routing emails) so an officer or dispatcher reviews and dispatches it first (ideal for SAR, security, or agencies that receive noisy mutual-aid emails).
-6. *(Optional)* To accept calls via SMS from a paging gateway, provision a department number under **Department Menu → Text Settings** ([Text Messaging](../web-app/text-messaging)) and whitelist your dispatch center's sending number(s) under **Text-to-Call Source Numbers**.
+6. *(Optional)* If your department already has a text-to-call number and your paging gateway sends texts, add the gateway's number under **Department Menu → Text Messaging → Inbound Dispatch Numbers** ([Text Messaging](../web-app/text-messaging)). Its texts are dispatched at once. To give the **public** a number of your own, where a dispatcher reviews each request first, see [Set up a private inbound dispatch number](inbound-dispatch-number).
 
 ![Call Settings screen showing Call Import email address, parser format, and call numbering options](/img/web-app/department/call-settings.png)
 

@@ -30,10 +30,28 @@ Have the member open **Responder → Settings → Notifications**. Look at the p
 5. **Confirm they were actually targeted by the call:**
    - Open the call in **Calls → View Call → Dispatched** tab. If the call was created with **nobody selected** in the dispatch list, Resgrid treats it as an informational call and sends **zero** alerts (to alert the entire department, choose **Everyone**).
    - If the call dispatched a **Station/Group**, check **Department → Settings → Call & Dispatch Settings → Use shift for group dispatch**: when enabled, only members scheduled on today's shift receive the page.
+6. **Check whether they belong to an external group:**
+   - Units and people in an [external group](../web-app/groups-stations#external-resources) are not paged about calls unless **Page external resources** is on in **Department → Dispatch Settings**. Move your own people out of that group, or [turn paging on](../how-tos/external-resources#paging).
 
 ### How to Prevent It
 - Run a quarterly [Communication Test](../web-app/communication-tests) to surface members with dead tokens, unverified phones, or muted devices before an emergency.
 - During onboarding, verify push delivery with a test call before finishing setup.
+
+---
+
+## Member is not receiving emails
+
+### 30-Second Check
+Does the member see a yellow bar on the website that says their email address or mobile number is not verified? Then Resgrid sends nothing there. Since December 2026 this also applies to addresses that were entered years ago and never verified.
+
+### Step-by-Step Fix
+1. Have the member click **Verify them on your profile** in the bar, then **Verify** under the email address, and enter the 6-digit code. See [Contact Method Verification](../web-app/contact-verification).
+2. No code? Look in the spam folder, and check the address that is saved on the profile.
+3. Verified, but still nothing: check **Email** under the member's notification options for calls, messages and notifications.
+4. Your organization's mail filter may hold the emails back. Ask your mail administrator to allow Resgrid's sending address.
+
+### How to Prevent It
+Run a [Communication Test](../web-app/communication-tests) on the email channel. The report lists every member whose address is unverified.
 
 ---
 
@@ -44,15 +62,14 @@ Open **Personnel → [Member]** in the Web System and check whether their **Mobi
 
 ### Step-by-Step Fix
 1. **Verify the phone number (required for SMS and voice):**
-   - Unverified phone numbers **never** receive SMS texts or voice dispatches.
+   - A new or changed phone number receives **no** texts or voice dispatches until it is verified. A number that was entered before verification existed still works for now.
    - Have the member open **Profile** in the Web System and click **Verify** beside their mobile number, then enter the 6-digit code sent to their phone. See [Contact Method Verification](../web-app/contact-verification).
 2. **Confirm SMS / Voice toggles are on:**
    - Check the member's profile under **Notifications**: **Send SMS** and/or **Voice for Call** must be enabled.
 3. **Check carrier opt-out (`STOP`):**
-   - If the member previously replied `STOP` to a Resgrid SMS number, their mobile carrier blocks further texts automatically. Have them text **`START`** (or **`UNSTOP`**) to your department's Resgrid SMS number.
-4. **Check department plan & Text Messaging setup:**
-   - Open **Department → Text Messaging** ([Text Messaging](../web-app/text-messaging)) and confirm a department number is provisioned and active.
-   - Free-plan departments have SMS/voice restrictions; check **Department → Subscription & Billing**.
+   - If the member previously replied `STOP` to a Resgrid SMS number, their mobile carrier blocks further texts automatically. Have them text **`START`** (or **`UNSTOP`**) to the Resgrid number their texts came from.
+4. **Check the department's plan:**
+   - Free-plan departments have SMS/voice restrictions; check **Department → Subscription & Billing**. Any paid plan removes them, even one for 10 entities.
 
 ### How to Prevent It
 - Include phone and email verification as a mandatory step in your onboarding checklist. Remind members that changing their phone number resets its verification status until they re-verify it.
@@ -77,7 +94,7 @@ Check the call's **Priority** under **Calls → View Call**, then check that pri
 ## Dispatchers aren't seeing or getting alerted for incoming Pending Calls
 
 ### 30-Second Check
-Open **Department → Settings → Dispatcher Desk** and check **Send to the desk** and **Route work to on-duty dispatchers**.
+Open **Shifts → Dispatcher Desk → Dispatcher Desk Settings** and check **Send to the desk** and **Route work to on-duty dispatchers**.
 
 ### Step-by-Step Fix
 1. Pending calls (saved without dispatching, or held by an intake channel / email rule) **never appear in the Responder or Unit apps** — they only appear in the **Dispatch app** and the Web System's **Pending Calls** queue until a dispatcher sends them.

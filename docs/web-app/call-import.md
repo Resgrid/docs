@@ -25,7 +25,7 @@ Call Import settings are department-wide. Every email sent to the department's d
 5. The call is dispatched to everyone in the department, and members with call notifications on are alerted. If your department set [emailed calls](#emailed-calls-dispatch-now-or-hold-for-a-dispatcher) to be held, it is saved as a pending call for a dispatcher instead.
 6. A few email types recognise a follow-up email about a call that is still open and update that call instead of creating another. See [Email types](#email-types).
 
-An email the selected type cannot read is ignored: no call is created and the sender is not told. If a call has no nature or name after parsing, Resgrid uses the email's subject or body so the dispatch is not lost.
+An email the selected type cannot read creates no call, and the sender is not told. You can see these emails and test them: [Emails that did not become a call](#dropped-emails). If a call has no nature or name after parsing, Resgrid uses the email's subject or body so the dispatch is not lost.
 
 ## Configuring Call Import
 
@@ -146,6 +146,36 @@ What else to know:
 - An email with no call ID always creates a new call, as before.
 - **Test with an email** on the page shows the call ID and fields Resgrid reads from a pasted email, using the page's settings, without creating anything.
 
+## Emails that did not become a call {#dropped-emails}
+
+The worst dispatch email is the one that disappears without a trace. **Department → Call Settings → Updates from your CAD** lists the last **25 emails from the past 14 days** that reached your dispatch address, or the address of one of your groups, but in which your email type found no call. Look here first when somebody says "the CAD sent it, but we got nothing".
+
+![Emails that did not become a call, with the Test this email button](/img/web-app/department/cad-dropped-emails.png)
+
+| Column | What it tells you |
+|---|---|
+| **Received** | When it arrived, in department time. |
+| **From** | Who sent it. An unknown sender here is often spam, and nothing to repair. |
+| **Subject** | Compare it with what your email type expects: several types need a word in the subject. See [Email types](#email-types). |
+| **Sent to** | The department's dispatch address, or the group whose address was used. |
+| **Email format** | The email type that was selected at that moment. |
+
+### Repair a format that misses calls
+
+1. Open **Department → Call Settings → Updates from your CAD** and scroll to **Emails that did not become a call**.
+2. Click **Test this email** next to the email. Resgrid copies its subject and body into **Test with an email** and shows what your email type reads. Nothing is created and nobody is paged.
+
+   ![Test result for an email that did not become a call](/img/web-app/department/cad-dropped-test.png)
+
+3. If the result is *Your email format found no call in this email*, compare the email with the [email types](#email-types). Usually the CAD changed its subject or a label, or the email type was never set.
+4. Change the **Email Type** in Call Settings, or adjust the labels when you use [Labeled fields](#labeled-fields), and save.
+5. Click **Test this email** again. When it shows the right call ID, name and address, the next email will create a call.
+6. The missed emails are not dispatched afterwards. Enter a call by hand if one is still running.
+
+- With [Advanced Data Protection](data-protection) the body is not kept, because it can hold patient details. The row still shows that an email was missed. Paste the body from your CAD's own copy into the test.
+- Of very long emails only the beginning is kept, so a test may read less than the real email had.
+- An email sent to an address that does not exist is not in the list, because Resgrid cannot tell which department it was for. If an email you know was sent is missing here, compare the address with **Dispatch Import Email** letter by letter.
+
 ## Emailed calls: dispatch now or hold for a dispatcher
 
 By default every call emailed to the dispatch import email goes out at once. To have a person check emailed calls first (pages for another district, duplicate pages, calls your members should not all be paged for), change **Emailed calls** on **Shifts → Dispatcher Desk → Dispatcher Desk Settings** ([Email call mode](dispatcher-desk#email-call-mode)):
@@ -160,7 +190,7 @@ The setting works whether or not the dispatcher desk routes work. With the desk 
 
 ## Intake email channels
 
-The dispatch import email is for **dispatches**: pages from a dispatch center or CAD that should become calls. For **requests** from other people (a hospital asking for a transfer, a facilities help desk, a partner agency), set up an **email intake channel** instead: an address of your own choosing (it must differ from the dispatch import email) whose emails always become pending calls for a dispatcher to review, read with one of these email types or by Enhanced AI, optionally limited to allowed senders and answered with a receipt. See [Intake Channels](intake-channels/overview).
+The dispatch import email is for **dispatches**: pages from a dispatch center or CAD that should become calls. For **requests** from other people (a hospital asking for a transfer, a facilities help desk, a partner agency), set up an **email intake channel** instead: a name of your own choosing at the same Resgrid domain (it must differ from the dispatch import email) whose emails always become pending calls for a dispatcher to review, read with one of these email types or by Enhanced AI, optionally limited to allowed senders and answered with a receipt. See [Intake Channels](intake-channels/overview).
 
 | | Dispatch import email | Email intake channel |
 |---|---|---|
@@ -183,6 +213,17 @@ Each group or station can have its own **dispatch email** and **message email**,
 
 Resgrid does not sign in to an outside mailbox to collect dispatch emails. If your dispatch emails arrive in a mailbox you own, set a forwarding rule in that mailbox to send them to your dispatch import email. A mailbox your department configured with Resgrid in the past is kept on record but is not checked.
 
+## Setup examples
+
+| Department type | Email type and options | Check |
+|---|---|---|
+| **Volunteer fire** | The type your county's CAD uses, or **Active911** when your pages come in that layout. Dispatch at once. | Look at [Emails that did not become a call](#dropped-emails) in the first week, and after every CAD upgrade at the county. |
+| **Career fire, 911 EMS** | A type that reads a call ID, with **Updates from your CAD** on, so that a corrected address updates the call instead of paging everyone twice. | Test one first dispatch, one update and one close email. |
+| **Private EMS** | **Labeled fields** for request emails from hospitals and care homes. | Hold for a dispatcher, because these requests need a decision first. |
+| **Security** | **Labeled fields** or **Generic** for alarm company emails, with one dispatch address per client site (a group address). | The **Sent to** column shows which site's emails are missed. |
+| **Industrial ERT** | **Resgrid** format sent by the fire panel or control system, because you decide what it writes. | Send a test alarm from every panel once a quarter. |
+| **Dispatch center** | One department per agency, each with the type of its own feed. | Give the duty lead access to this page: the list tells a CAD failure from a quiet night. |
+
 ## How Imported Calls Are Used
 
 Once a call is imported, it behaves like a call entered by hand:
@@ -197,7 +238,7 @@ Once a call is imported, it behaves like a call entered by hand:
 
 | Problem | Resolution |
 |---|---|
-| No calls are created | Check that the email is sent (or forwarded) to the exact dispatch import email shown on Call Settings, not to another mailbox. Then check the **Email Type**: an email the selected type cannot read is ignored. Switch to **Generic** to confirm emails are arriving. |
+| No calls are created | Check that the email is sent (or forwarded) to the exact dispatch import email shown on Call Settings, not to another mailbox. Then open [Emails that did not become a call](#dropped-emails): an email listed there arrived, but your **Email Type** found no call in it. If it is not listed either, it never reached Resgrid. |
 | Calls are created with missing or wrong details | Select the email type that matches your dispatch emails. For an address without coordinates, check that the address is complete enough to find on the map. |
 | Every page creates a new call (duplicates) | Most email types create a call for each email. If your CAD sends updates, use a type that updates an open call (Active911, R&R, OttawaKingstonToronto, Parkland Cty2), or have your CAD send only the first page. **Prune (Auto Close) Calls** closes the extra calls after the set time. |
 | Imported calls stay open | Tick **Prune (Auto Close) Calls** and set **Minutes to keep call open**. Calls close within an hour after that time. |

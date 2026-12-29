@@ -61,6 +61,7 @@ Follow **[Configuring Security, Permissions & Access](../how-tos/security-and-pe
 Need help understanding Resgrid's two group types? Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create an **Organizational Group** for each **Client Account** or regional portfolio (e.g., *Client: Horizon Tech*, *Client: Riverfront Retail*).
 2. Under each client, create a **Station Group** for every physical **Site / Building** with its street address, Site Supervisor as **Group Admin**, and a drawn **Geofence** outlining the property boundary.
+3. **Subcontracted guard firms:** Put their patrol cars in a separate group and tick **External resources**, then turn on **Use own resources first**. Alarm run cards send your own guards first, and the SOC screens count only your own patrols. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Create Roles, Types, Priorities & Templates
 Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)** and **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**:
@@ -82,6 +83,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
   - **Foot Officers & Supervisors → [Responder App](../apps/responder):** Shift schedules, open overtime pickups, critical alarm alerts, personal checklists, and DAR/Incident field records.
   - **SOC / On-Call Lead → [Dispatch App](../apps/dispatch):** Multi-panel dispatch console with alarm run cards, client intake queues, and **Dispatcher Desk**.
   - **SOC Video Wall → [Big Board](../apps/big-board):** Live multi-site map, post status, and overdue response timer alerts.
+    - *Keep the site map readable:* switch off cameras and patrol checkpoints under **Configure Dashboard → Map**. On **Mapping → Layers**, set buildings and gates to **Show** on call maps. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 ![Apex Patrol & Security Units screen showing Patrol 1 (On Site) and Post - Lobby Desk (On Patrol) organized by client site](/img/setup-guides/apex-security-units.png)
 
@@ -128,6 +130,13 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 3. **Guard Card Enforcement (Free — `Business Ops → Certifications`):** Enforce *State Guard Card* (0-day grace) on *Mobile Patrol Officer*, *Unarmed Officer*, and *Armed Officer*, plus *Armed Endorsement / Firearm Qualification* on *Armed Officer*, so an expired guard is blocked before shift assignment or deployment.
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [Workflows](../web-app/workflows) · [Checklists](../web-app/checklists) · [Certifications](../web-app/business-ops/certifications)
+
+### 3.5 Announcements & Control-Room Alert Screens
+**Why it matters:** Guards work alone, at sites of different clients, and see their supervisor once a week.
+
+- **[Announcements](../web-app/announcements):** Publish *Visitor gate B closed, send visitors to gate A* only for the group of that client site. Officers at other clients do not see it.
+- **[New calls full screen](../apps/big-board#call-alerts):** In the control room leave the station on **No station**. At a large site with its own screen, pick that property and keep **Only calls that dispatch this station** on.
+- **[Contact Method Verification](../web-app/contact-verification):** New hires often register with a private address. An unverified address receives no emails.
 
 ---
 

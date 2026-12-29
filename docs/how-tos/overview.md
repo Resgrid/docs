@@ -27,6 +27,9 @@ Follow them in order if you are starting from a brand-new empty department, or j
 ## Additional Everyday Guides
 
 - [Full Department Setup Walkthrough](setup-department) — Single-page end-to-end checklist combining the Admin Assist Setup Wizard and core settings.
+- [External & Mutual-Aid Resources](external-resources) — Keep another organization's units available to run cards without crowding Dispatch and Big Board.
+- [Inbound Dispatch Number & Intake Channels](inbound-dispatch-number) — Give the public and partners a number, email or chat of their own that creates calls for your dispatchers to review.
+- [Choose What Your Maps Show](map-layer-visibility) — Hide hydrants and other dense layers on call maps, Big Board and Dispatch, and keep them on in the cab.
 - [Geolocation & AVL](geolocation) — How Responder and Unit apps report live GPS positions and battery best practices.
 - [Calendar Sync](calendar-sync) — Subscribe to your department calendar in Apple Calendar, Google Calendar, or Outlook.
 - [Website Navigation](navigation) — Quick tour of the top bar, left sidebar, department menu, and global search.

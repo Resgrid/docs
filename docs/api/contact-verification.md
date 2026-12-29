@@ -151,7 +151,7 @@ Each contact method on a user profile has a tri-state verification value:
 
 | Value | State | Communications |
 |-------|-------|---------------|
-| `null` | Grandfathered | Allowed (pre-existing users) |
+| `null` | Never verified (entered before verification existed) | **Email: blocked.** Mobile and home numbers: allowed for now (`VerificationConfig.AllowLegacyUnverifiedPhoneNumbers`) |
 | `false` | Pending | Blocked until verified |
 | `true` | Verified | Allowed |
 

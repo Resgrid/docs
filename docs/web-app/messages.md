@@ -5,7 +5,7 @@ title: Messages
 
 # Messages
 
-**Messages** is Resgrid's internal mail: send a message to individuals, groups, roles or the whole department with optional **responses** (Yes / No / Maybe or custom), delivered by push, SMS and email according to each recipient's preferences. Use it for announcements, polls (*Can you cover Saturday?*) and anything that needs a record — real-time back-and-forth belongs in [Chat](chat).
+**Messages** is Resgrid's internal mail: send a message to individuals, groups, roles or the whole department with optional **responses** (Yes / No / Maybe or custom), delivered by push, SMS and email according to each recipient's preferences. Use it for notices, polls (*Can you cover Saturday?*) and anything that needs a record — real-time back-and-forth belongs in [Chat](chat). To show everyone a message full screen the next time they open the app, publish an [announcement](announcements).
 
 **Profile dropdown → Mailbox** or the envelope icon in the top bar. Compose, Inbox and Outbox are tabs on the page.
 

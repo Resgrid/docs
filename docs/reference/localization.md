@@ -1,77 +1,80 @@
 ---
 sidebar_position: 5
+title: Languages
 ---
 
-# Localization
+# Languages
 
-Resgrid's website and applications can support multiple languages. 
+The Resgrid website and the Resgrid apps can be used in **11 languages**. Each member picks their own, so a crew can share one department and still each work in the language they read fastest.
 
-## Current Supported Languages
+| Language | Website | Apps | Notes |
+|---|---|---|---|
+| English (United States) | Yes | Yes | The default |
+| Spanish (Latin America) | Yes | Yes | |
+| French | Yes | Yes | |
+| German | Yes | Yes | |
+| Italian | Yes | Yes | |
+| **Dutch** | Yes | Yes | New in December 2026. The wording has not been reviewed by a native speaker yet. |
+| Swedish | Yes | Yes | |
+| Polish | Yes | Yes | |
+| Ukrainian | Yes | Yes | |
+| Greek | Yes | Yes | |
+| Arabic | Yes | Yes | The layout runs from right to left |
 
-- US English
+A text that has no translation yet shows in English. If you see one, or a translation that is wrong, [tell us](../get-started/support) which page and language it was on.
 
-## Unsupported Languages
+## Change your language on the website
 
-We will be unable to support any Right-To-Left languages, for example Arabic, in the system at this time.
+1. Click the **flag** in the bar at the top right of any page. The sign-in page has the same flag.
+2. Pick your language. The page reloads in that language.
 
-## Localization Resources
+![Language menu opened from the flag in the top bar](/img/web-app/home/language-menu.png)
 
-Resgrid uses `.resx` resource files with a marker-class pattern in the `Resgrid.Localization` project. Localized strings are organized by area and view. For example, the Edit Profile page has resources in `Areas/User/Home/EditProfile.en.resx` (English) and `EditProfile.es.resx` (Spanish).
+![Web dashboard in Dutch](/img/web-app/home/dashboard-dutch.png)
 
-### Contact Verification Localization Strings
+The website remembers the choice **in that browser** for a year. In another browser, or on another computer, it starts in that browser's own language.
 
-The following localization keys are available for the contact verification feature:
+Set **Language** on your profile too: click your name at the top left, choose **Profile**, pick the language and click **Save**. Your profile's language decides the language of a few notices Resgrid writes for you, such as [staffing and shift notices](../web-app/notifications).
 
-| Key | English (en) | Description |
-|-----|-------------|-------------|
-| `EmailNotVerifiedWarning` | "Your email address has not been verified. Verify it to ensure you receive dispatches and notifications." | Shown next to a pending email field |
-| `MobileNotVerifiedWarning` | "Your mobile number has not been verified. Verify it to ensure you receive SMS dispatches and notifications." | Shown next to a pending mobile number field |
-| `HomeNotVerifiedWarning` | "Your home number has not been verified. Verify it to ensure you receive voice call dispatches." | Shown next to a pending home number field |
-| `VerifyButtonLabel` | "Verify" | Label for the verify button |
-| `VerificationCodePlaceholder` | "Enter verification code" | Placeholder text for the code input |
-| `VerificationCodeSent` | "A verification code has been sent." | Confirmation after sending a code |
-| `VerificationSuccessful` | "Verification successful." | Shown after successful verification |
-| `VerificationFailed` | "Verification failed. Please check the code and try again." | Shown after a failed attempt |
-| `VerificationRateLimited` | "Too many verification attempts. Please try again later." | Shown when rate limit is exceeded |
-| `GrandfatheredEmailWarning` | "We recommend verifying your email address to ensure uninterrupted delivery of dispatches and notifications." | Info banner for grandfathered email |
-| `GrandfatheredMobileWarning` | "We recommend verifying your mobile number to ensure uninterrupted delivery of SMS dispatches and notifications." | Info banner for grandfathered mobile number |
-| `GrandfatheredHomeWarning` | "We recommend verifying your home number to ensure uninterrupted delivery of voice call dispatches." | Info banner for grandfathered home number |
+## Change your language in the apps
 
-These strings are defined in `EditProfile.en.resx` and `EditProfile.es.resx` and follow the existing marker-class localization pattern.
+1. Open the app's menu and tap **Settings**.
+2. Under **Preferences**, tap **Language** and pick one. The app changes at once.
 
-### Calendar Localization Strings
+![Settings in the Responder app with the Language option](/img/apps/responder/settings-language.png)
 
-The following localization keys are available for the calendar module's all-day events, multi-day events, and calendar sync features:
+![Responder home screen in Dutch](/img/apps/responder/home-dutch.png)
 
-| Key | English (en) | Description |
-|-----|-------------|-------------|
-| `AllDayEvent` | "All Day Event" | Label for all-day events on the calendar and detail views |
-| `DateRange` | "{0} – {1}" | Format string for multi-day event date ranges |
-| `DownloadIcs` | "Download .ics" | Button label for downloading a single event as iCal |
-| `SubscribeCalendar` | "Subscribe to Calendar" | Button/panel label for calendar sync |
-| `CalendarSyncTitle` | "Calendar Sync" | Panel heading for the calendar sync section |
-| `CalendarSyncDescription` | "Subscribe to your department calendar in Google Calendar, Microsoft Outlook, Apple Calendar, or any application that supports iCal feeds." | Help text in the sync panel |
-| `ActivateCalendarSync` | "Activate Calendar Sync" | Button to generate a subscription URL |
-| `RegenerateCalendarSync` | "Regenerate Sync Key" | Button to invalidate and recreate the subscription URL |
-| `CalendarSyncActivateHelp` | "To sync your department calendar with an external calendar application, you must first activate calendar sync. This generates a unique subscription URL. If the URL is compromised, you can regenerate it to invalidate the old one." | Detailed help text for first-time activation |
-| `CopyToClipboard` | "Copy to Clipboard" | Button label for copying the subscription URL |
-| `SubscriptionUrl` | "Subscription URL" | Label for the subscription URL field |
-| `WebCalLink` | "Open in Calendar App" | Label for the webcal:// protocol link |
-| `CalendarSyncActive` | "Calendar sync is active. Use the URL below to subscribe." | Status text when sync is active |
-| `CalendarSyncInactive` | "Calendar sync is not yet activated. Click the button below to generate your subscription URL." | Status text when sync is not yet activated |
+An app starts in the language of the phone, tablet or computer it runs on, or in English when Resgrid does not have that language. The choice you make belongs to **that device**, not to your account, and stays after you sign out. A tablet in a vehicle can keep the department's language while its crew use their own phones in another.
 
-These strings are defined in `Calendar.en.resx` and `Calendar.es.resx` (Spanish translations are also provided).
+## What is not translated
 
-## Localization Gaps
+| Part | Language |
+|---|---|
+| Call names, notes, messages, announcements, station and unit names | As your members typed them. Resgrid does not translate them. |
+| Custom statuses, call types, priorities and roles | As you named them. Name them in the language your radio traffic uses. The apps make one exception: a status or staffing level that still has a standard English name, such as *Available* or *On Scene*, shows in the member's language. The website shows the name as it is. |
+| Dispatch emails, text messages and voice callouts | The surrounding text is English. The call's own text is in the language it was entered in. |
+| Documentation, Resgrid Academy and support | English |
 
-The following areas or parts of the system may not be properly localized for your specific language:
+The website uses your department's settings, not your language, for the 12- or 24-hour clock and the time zone.
 
-- Date and Time Displays
-- Number Formats
-- Some warnings, error dialog, popups
+## Where it helps
 
-We are working on improving the localization experience for dynamic and server generated content (i.e. warnings, errors) and the other areas noted above.
+| Department type | Use |
+|---|---|
+| **Fire and EMS in bilingual regions** | Dispatchers work in one language and crews in another, for example Dutch and French in Belgium. Agree on one language for status and unit names, because those are the same for everyone. |
+| **Security, delivery, cleaning and field service** | Staff often read another language best. Let each person set their own phone when they are hired. |
+| **Industrial ERT, contract services** | International contractors use the app in their own language. Keep procedures in both languages in [Documents](../web-app/documents) or [Protocols](../web-app/protocols/). |
+| **Emergency management, IMT** | International teams share one incident in their own languages. Put the agreed working language in the first note of the incident. |
 
-## Multi-lingual Documentation and Support
+For callers who report an emergency in another language, see [Multilingual Dispatch and Intake](../web-app/intake-channels/multilingual-dispatch-intake).
 
-Our technical documentation, help and support channels are US English only. We are unable to translate the documentations or provide support in any other language at this time.
+## Technical reference
+
+| Item | Value |
+|---|---|
+| Languages | `SupportedLocales.SupportedLanguagesMap` in `Resgrid.Localization`: `en`, `es`, `sv`, `de`, `fr`, `it`, `nl`, `pl`, `uk`, `ar`, `el` |
+| Website texts | `.resx` files per area and view, for example `Areas/User/Home/EditProfile.en.resx` and `EditProfile.nl.resx`. A marker class next to them names the set |
+| App texts | One JSON file per language in the Omni repository's `i18n` package |
+| Stored choice | Website: a browser cookie, set by the flag menu and when the member saves their own profile (`UserProfile.Language`). Apps: on the device |
+| Missing text | English is used |

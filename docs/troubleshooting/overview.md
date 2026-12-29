@@ -18,8 +18,10 @@ Use this hub to diagnose and fix common Resgrid issues yourself — without wait
 | Closing a call **changed an Out-of-Service unit back to Available**, or a status button didn't clear a call | [Status, Staffing & Auto-Reset](status-staffing-and-auto-reset#call-close-wrong-status) |
 | **CAD emails or SMS pages** aren't creating calls, or calls stay stuck in **Pending** | [Dispatch, Calls & Run Cards](dispatch-calls-and-runcards) |
 | A **Run Card skipped an available unit**, or a call **refuses to close** | [Dispatch, Calls & Run Cards](dispatch-calls-and-runcards#runcard-skips-unit) |
+| A **unit or person is missing** from the Dispatch app or the Big Board | [Dispatch, Calls & Run Cards](dispatch-calls-and-runcards#external-unit-missing) |
 | A member **can't sign in**, is locked out, hits SSO/MFA blocks, sees `[REDACTED]`, or **can't see a menu/module** | [Sign-In, Access & Permissions](sign-in-access-and-permissions) |
 | A member or unit **pin is missing on the map**, the map opens in the wrong city, or **offline maps / GPS** aren't updating | [Maps, GPS & Routes](maps-gps-and-routes) |
+| The map is **covered in hydrants** or other pins | [Maps, GPS & Routes](maps-gps-and-routes#map-too-crowded) |
 | An app has **stuck unsent actions offline**, **Push-to-Talk (PTT)** has no audio, or a shared tablet is locked | [Apps, Offline Sync & Voice (PTT)](apps-offline-and-voice) |
 | **Shift group dispatch** paged the wrong people, a **recurring checklist didn't fire**, or a **Record is locked** | [Shifts, Readiness & Records](shifts-readiness-and-records) |
 

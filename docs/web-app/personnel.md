@@ -29,7 +29,7 @@ Two ways:
 | Field | Notes |
 |---|---|
 | **First / Last name** | Required. |
-| **Email address** | Required and unique across all of Resgrid. If the address already exists in another department the existing account is **added to your department** with its profile settings; the person switches departments from *Your Departments*. |
+| **Email address** | Required and unique across all of Resgrid. If somebody already has a Resgrid account with this address, you [invite that account](#invite-an-existing-account) instead of making a new one. Once they accept, the person switches departments from *Your Departments*. |
 | **Username / Password** | Username unique; password ≥ 8 characters with a digit, an uppercase and a lowercase letter. **Require password change** forces a new password at first login. |
 | **ID number** | Your own badge / employee number. |
 | **Mobile number / carrier** | For SMS. Carrier is needed for email-to-SMS gateways; UK numbers must match the carrier's prefix rules. |
@@ -42,6 +42,28 @@ New accounts start with every contact method **pending verification**; the membe
 :::tip Have a spreadsheet?
 To bring in a whole roster at once — from a spreadsheet or the system you are leaving — use [Import & Migration](import-and-migration/overview) (**Department menu → Import & Migration**, department administrators, where it is turned on). Every row is checked before anything is saved, and imported people stay dormant until you invite them. See the [People field reference](import-and-migration/people).
 :::
+
+### Invite an existing account {#invite-an-existing-account}
+
+Somebody who already uses Resgrid in another department keeps one account for both. You cannot add that account yourself, because it belongs to the person:
+
+1. Click **Add a Person** and enter their email address, or use **Manage Invites**.
+2. Resgrid recognizes the address and opens **Invite an Existing Account**. Click **Send Invitation**.
+
+   ![Invite an Existing Account page](/img/web-app/personnel/invite-existing-account.png)
+
+3. The person gets an email, signs in to their account and accepts. They now appear in your personnel list, and in the group you manage when you are a group administrator.
+4. Give them their group, roles and ID number.
+
+Until they accept, you do not see their name, phone numbers or other profile details. If the invitation is not answered, send it again from **Manage Invites**.
+
+Afterwards their name, email, phone numbers, language and notification settings stay theirs: only they can change them, and you cannot set their password. Everything your department keeps about them is yours to edit. See [One account, several departments](profile-account#shared-accounts).
+
+| Department type | Typical case |
+|---|---|
+| **Volunteer and career fire, EMS** | A career medic who also volunteers in the next town. |
+| **SAR, CERT, IMT** | Members whose home agency already uses Resgrid. |
+| **Event medical, contract services** | Freelancers who work for several companies. |
 
 ## Viewing and editing a person
 

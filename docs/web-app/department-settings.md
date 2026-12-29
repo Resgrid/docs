@@ -96,6 +96,7 @@ A name is up to 50 characters; invisible characters are removed and runs of spac
 | Section | Settings |
 |---|---|
 | **Group dispatch** | **Use shift for group dispatch** — dispatching a group sends only to the people signed up for today's shift. **Set status for shift personnel on dispatch** — automatically set them to a chosen status (default *Responding to scene*). |
+| **Page external resources** | Whether units and people in [external groups](groups-stations#external-resources) are paged about calls. Off by default: they show on the call, and a dispatcher requests them from their organization ([when to turn it on](../how-tos/external-resources#paging)). |
 | **Unit dispatch** | **Also dispatch to assigned personnel** (the crew staffed on the unit) and/or **Also dispatch to entire group** (the unit's station). **Personnel on unit set unit status** — when a unit reports a status, its crew are set to *On unit*. |
 | **Default call statuses** | The status personnel / units are set to when **dispatched** and when **released** from a call; per-unit-type overrides for types with custom statuses. The release status only moves units still working the call: a unit already back in service, out of service, unavailable or on a break (by its status's [base type](custom-statuses)), or working another open call, keeps its status. **Close call when last unit clears** closes an active call on its own when its last dispatched unit reports back in service or out of service; see [Closing a call automatically](dispatch-calls#closing-a-call-automatically). **Transport destination checks** asks for a reason when a unit's Transporting or At Hospital status goes to a destination other than its call's, and notes the change on the call; see [Transport destinations](dispatch-calls#transport-destinations). Destination suggestions are not set here but on [Mapping → Manage POIs → Destination Rules](destinations#the-setting). The unit statuses are chosen by meaning; see [Unit status on dispatch and release](#unit-status-on-dispatch-and-release). |
 | **Rest period** | Deprioritise a unit or person for N minutes after a dispatch so the same resources are not sent back-to-back. |
@@ -149,7 +150,7 @@ Two call fields have no rule of their own ([Locations, destinations and routes](
 
 ### Unit status on dispatch and release
 
-**Unit Call Dispatch Status** is set on every unit dispatched to a call. **Unit Call Release Status** is set on the units still working a call when it is closed, they are taken off it, or they are [released from it](dispatch-calls#releasing-a-unit-or-person-from-a-call). Both are chosen by **meaning**, not by a status name, so one setting works for every unit type: each unit gets the first active option (by order) of its own status set with that meaning. Its own set is the custom status set of its unit type, or the built-in unit statuses when the type has none.
+**Unit Call Dispatch Status** is set on every unit dispatched to a call, and points the unit's status at that call, which is how the [Unit app](../apps/unit#dispatched-call-active) knows which call to make active. **Unit Call Release Status** is set on the units still working a call when it is closed, they are taken off it, or they are [released from it](dispatch-calls#releasing-a-unit-or-person-from-a-call). Both are chosen by **meaning**, not by a status name, so one setting works for every unit type: each unit gets the first active option (by order) of its own status set with that meaning. Its own set is the custom status set of its unit type, or the built-in unit statuses when the type has none.
 
 ![Unit dispatch settings: dispatch and release status set to Default, a warning listing Engine and Rescue, and the unit type overrides](/img/web-app/department/dispatch-settings-unit-status-meanings.png)
 
@@ -349,9 +350,9 @@ For example, a department can call Run **Incident**, Work **Shift On Duty** and 
 
 ## Text messaging
 
-`/User/Department/TextSettings` — the department's **SMS number** (provision one by country and area code, plan permitting), **text-to-call** (inbound texts create calls) with its format parser, **text commands** (members text `responding`, `available` …), source numbers for outbound SMS. See [Text messaging configuration](text-messaging).
+`/User/Department/TextSettings` — the numbers that may create calls by text (**Inbound Dispatch Numbers**) and the format their texts are read with. See [Text messaging configuration](text-messaging).
 
-The page also links to two related pages, each on the Department menu as well once it is offered to your department:
+The page also links to two related pages, each also a tab on **Department menu → Call Settings** once it is offered to your department:
 
 - **Intake Channels** (*Intake channels turn texts, emails, chat messages and webhook requests into pending calls.*): email addresses, chat channels and webhooks that create pending calls, and the blocked senders list. See [Intake Channels](intake-channels/overview).
 - **Private Inbound Dispatch Number**: your department's own number for texts and calls (add-on). See [Private Inbound Dispatch Number](intake-channels/dedicated-number).

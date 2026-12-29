@@ -71,6 +71,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
 1. Create **Organizational Groups** for operational districts (*North District*, *South District*, *Community Paramedicine*).
 2. Create **Station Groups** for every ambulance station and dynamic SSM posting hub with physical street addresses and response geofences.
+   - **Private contractors or neighboring services in your system?** Give them their own group and tick **External resources**. Dispatch and Big Board then count only your own ambulances, while run cards can still propose theirs. Leave **Use own resources first** off where the closest ambulance goes by agreement, and turn it on where the contractor bills per call. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 3. Create clinical **Roles** (*Medical Director*, *Field Supervisor*, *Paramedic*, *AEMT*, *EMT-Basic*, *FTO*, *Community Paramedic*, *Dispatcher*), set icon display order, and upload role map icons so Supervisors and Paramedics stand out immediately.
 
 ### 2.2 Configure EMS Types, MPDS Priorities & Templates
@@ -103,6 +104,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
   - **Every Clinician → [Responder App](../apps/responder):** Shift schedules, shift trades, open-shift signups, critical alerts, protocols, and training courses.
   - **Field Supervisor / MCI Command → [Incident Command (IC)](../apps/ic):** Triage/Treatment/Transport divisions, PAR timers, and live hospital diversion updates directly from POI details.
   - **Operations Wall → [Big Board](../apps/big-board):** Live unit posting map and Unit Alerts widget highlighting chute-time and wall-time warnings.
+    - *Keep the posting map clear:* under **Configure Dashboard → Map**, leave **Hospitals** on and switch off point-of-interest types your supervisors do not post by, such as nursing homes. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 ![Resgrid Unit app map screen showing live district map, ambulance status sidebar, active call, and Check-In timer](/img/apps/unit/map.png)
 
@@ -163,6 +165,13 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 3. Configure 90th-percentile chute and travel benchmarks under [Records Analytics](../web-app/records/analytics) and manage subpoena/FOIA compliance with [Legal Holds & Disclosures](../web-app/records/legal-holds-and-disclosures).
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [Quality Review](../web-app/records/quality-review) · [Analytics](../web-app/records/analytics)
+
+### 3.6 Announcements, Station Screens & Posting Turnout Times
+**Why it matters:** A unit at a street post rolls at once, a crew asleep in quarters does not, and a crew that misses a hospital diversion drives to the wrong door.
+
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** The department has one time for units in quarters and one for units on the road. Override it only for exceptions, for example *Station, night crew* `120` or *Posting, engine running* `15`.
+- **[Announcements](../web-app/announcements):** Publish *Lakeside ED: new ambulance entrance from Monday* for your ambulance unit types. Record the diversion itself on the hospital under **Destinations**, because crews are warned there while transporting.
+- **[New calls full screen](../apps/big-board#call-alerts):** In stations, pick the station on the display. In the communications center leave it on **No station**, so that every new call comes up.
 
 ---
 
