@@ -52,7 +52,7 @@ Your number only **receives**. Every reply, automatic or typed by a dispatcher, 
 Numbers and channels are offered on Resgrid's hosted service and turned on for departments in stages. If the tabs in Step 1 are missing, contact Resgrid support.
 
 :::caution Do you already use text-to-call?
-Your first Private Inbound Dispatch Number **replaces** the number your dispatch center texts to create calls, and texts to the new one always wait for a dispatcher. If those pages must go out at once, move them to [email import](../web-app/call-import) first.
+Your first Private Inbound Dispatch Number **replaces** the number your dispatch center texts to create calls, and texts to the new one always wait for a dispatcher. If those pages must go out at once, first move them to your department's [dispatch import email](../web-app/call-import#configuring-call-import), check that **Emailed calls** is set to [**Dispatch immediately**](../web-app/dispatcher-desk#email-call-mode), and send a test page to make sure it reaches your crew.
 :::
 
 ---
@@ -191,9 +191,15 @@ Requests always appear under **Pending Calls**. Choose how your dispatchers find
 
 | | Without the dispatcher desk | With the dispatcher desk |
 |---|---|---|
-| **How it works** | Dispatchers keep an eye on **Pending Calls** | Each request is offered to one dispatcher on duty, with a sound and a push notification |
+| **How it works** | Dispatchers keep an eye on **Pending Calls** | Each request is offered to one dispatcher on duty, with a sound and a push notification. [Screened requests](#screened-requests) are not |
 | **If nobody reacts** | It waits | It goes to the next dispatcher, then everyone on duty is alerted |
 | **Good for** | A console that is always staffed | Dispatchers on their phones, several dispatchers, volunteers |
+
+<a id="screened-requests"></a>
+
+:::caution Some requests are never offered
+On a public phone line, one sender can make 3 calls an hour. What they send after that is added as a note to their newest open call, or becomes a new call labeled *Repeat sender: over the hourly limit*. That call, like one labeled *Enhanced AI: likely not an incident*, gets no offer. It waits under **Waiting**, and everyone on duty is alerted only once it has waited too long. Look at **Waiting** and at the notes of open calls regularly. See [Automatic screening](../web-app/intake-channels/overview#automatic-screening).
+:::
 
 To use the desk, open **Shifts → Dispatcher Desk → Dispatcher Desk Settings**:
 
@@ -326,7 +332,7 @@ You need to be a department administrator, and the feature has to be turned on f
 Check, in this order: **Create pending calls from texts** is on; the channel is **Enabled**; **Allowed senders** is blank or includes them; they are not under **Blocked senders**; and the number is not on hold.
 
 **The call exists, but no dispatcher was told.**
-Without the dispatcher desk nobody is alerted. With it, check that a dispatcher is signed in and **Available**, on a shift if you require that, and that the right boxes under **Send to the desk** are ticked. A request marked as likely spam is never offered; it waits under **Waiting**.
+Without the dispatcher desk nobody is alerted. With it, check that a dispatcher is signed in and **Available**, on a shift if you require that, and that the right boxes under **Send to the desk** are ticked. A request marked as likely spam, or from someone who already made 3 calls in the past hour, is [never offered](../web-app/intake-channels/overview#automatic-screening): it waits under **Waiting**, or is added as a note to that sender's open call.
 
 **Can a request page our crews straight away?**
 No. A dispatcher always sends it. For messages from a source you trust completely, use [email import](../web-app/call-import) with **Emailed calls** set to **Dispatch immediately**.

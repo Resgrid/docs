@@ -32,8 +32,9 @@ The domain of a recipient address decides what Relay does; the part before the `
 
 | Recipient | Result |
 | --- | --- |
-| `code@` a **department domain** | A call for the **whole department**. The code must be your department's dispatch email code, or an [intake channel's address](#intake-channels); any other code is refused. |
+| Your department's **dispatch email code** at a **department domain** | A call for the **whole department**. |
 | An **email intake channel's** address at a **department domain** | A **pending call** in that channel. Nobody is paged. See [Intake channels](#intake-channels). |
+| Any other code at a **department domain** | Refused. |
 | `code@` a **group domain** | A call dispatched to the **group** (station) whose dispatch email code is `code`. |
 | `code@` a **group message domain** | A Resgrid **message** (not a call) to the group whose message email code is `code`. Needs a member's or department's sign-in: the system API key can't send messages. |
 | `code@` a **distribution list domain** | Refused: Resgrid has no API for distribution lists. |
@@ -194,7 +195,7 @@ With `Smtp:SaveRawMessages` on (the default), each email is also saved as receiv
 
 | Reply | When | What the sender does |
 | --- | --- | --- |
-| `250` | The email was accepted: the call was created (or the message sent), or it was a duplicate. | Done. |
+| `250` | The email was accepted: the call was created (or the message sent), it was a duplicate, or an [intake channel](#intake-channels) refused it. Only Relay's log shows a refusal by a channel. | Done. |
 | `550` to a recipient | The address isn't a dispatch address on your domains, is a distribution list address, is a group message address while Relay uses the system API key, or belongs to another department than `Smtp:DefaultDepartmentId`. | Bounces that recipient. |
 | `452 4.5.3` to a recipient | The recipient belongs to a different department than the email's other recipients. | Sends it again in a separate delivery, so one email to several departments pages each of them. |
 | `550 5.1.1` after the email | None of the dispatch addresses names a department, group or intake channel Resgrid knows (an unknown code). | Bounces the email, so the sending system learns its address is wrong. |

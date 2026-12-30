@@ -69,7 +69,9 @@ Click **Add New Group**. The form changes with the type you pick.
 Click **Save Group**.
 
 :::caution Groups nested more than two levels deep
-An import, or giving a parent to a group that already has children, can create a third level. When you open such a group, its **Parent Group** shows **None**, and saving detaches it. If it was external only because of its parents, it stops being external. Choose the right parent again before you save.
+An import, or giving a parent to a group that already has children, can create a third level. When you open a group on the third level, its **Parent Group** shows **None**, because its parent has a parent itself and is not in the list. Saving then detaches the group, and if it was external only because of its parents, it stops being external.
+
+To leave the group where it is, close the page without saving. If you have to change it, choose a top-level group as its new parent, and tick [**External resources**](#external-resources) on the group itself if it has to stay external and that parent isn't.
 :::
 
 ### Dispatch and message email addresses

@@ -13,6 +13,8 @@ A mistyped digit in a phone number means a member who is never paged, and a stra
 Until December 2026, Resgrid still sent email to addresses that were on file before verification existed. It no longer does. **Every member needs a verified email address to receive email from Resgrid**, however long ago the address was entered. Push notifications are not affected.
 :::
 
+<a id="verification-states"></a><a id="impact-on-communications"></a>
+
 ## What is sent, and what is not
 
 | State on the profile | How it gets there | Email | Text messages and voice calls |
@@ -25,6 +27,8 @@ Until December 2026, Resgrid still sent email to addresses that were on file bef
 - Resgrid **skips** an unverified channel without an error. The call is still dispatched, and the member's other channels still work.
 - **Push notifications do not need verification.** They work as soon as the member signs in to a Resgrid app and allows notifications.
 - Password reset emails, invitations and the verification code itself are still sent to an unverified address.
+
+<a id="how-verification-works"></a><a id="email-verification"></a><a id="mobile-number-verification"></a><a id="home-number-verification"></a>
 
 ## Verify your email address and phone numbers
 
@@ -50,6 +54,8 @@ A yellow bar at the top of every web page tells you when something is not verifi
 If the address or number is wrong, correct it and click **Save** before you ask for a code. The code goes to the value that is saved, not to the one you are typing.
 :::
 
+<a id="verification-code-rules"></a>
+
 ### Limits on codes
 
 | Rule | Value |
@@ -57,6 +63,8 @@ If the address or number is wrong, correct it and click **Save** before you ask 
 | A code is valid for | 30 minutes |
 | Codes you can request | 3 per contact method per hour |
 | Codes you can try | 5 per contact method per day (the count starts again at midnight UTC) |
+
+<a id="what-happens-when-contact-information-changes"></a><a id="admin-created-personnel"></a>
 
 ## When verification starts over
 
@@ -95,6 +103,8 @@ Until then the web app shows only your profile, the plan pages and sign out, and
 | **Emergency management, IMT** | Partner liaisons are rarely signed in. Verify their email address when you invite them, because email is often their only channel. |
 | **Security, transport, delivery** | People change often. Add "verify mobile number" to the hiring checklist, and run a test after every group of new starters. |
 | **Industrial ERT** | Members may not carry a phone in the process area. Verify email for the control room and team leaders, and rely on push on the shared devices. |
+
+<a id="common-errors-and-resolutions"></a>
 
 ## Troubleshooting
 

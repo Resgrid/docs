@@ -90,6 +90,8 @@ If you hold more numbers than you pay for after that date, the **newest** ones a
 
 The quantity can't be changed while the subscription is set to end.
 
+<a id="your-number"></a>
+
 ### Your numbers and their channels {#your-numbers}
 
 **Your numbers and their intake channels** lists every number your department holds:

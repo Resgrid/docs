@@ -42,7 +42,13 @@ A text from a listed number pages your members without anyone checking it. Don't
 Without **Inbound Dispatch Numbers**, no text creates a call this way: a member's text is read as a command.
 
 :::caution Choosing a private number replaces the text-to-call number
-A department has one number. When you provision a Private Inbound Dispatch Number, it takes the place of the number you used for text-to-call, and texts to it become **pending** calls, whoever sends them. If your dispatch center pages you by text today, decide first whether its calls may wait for a dispatcher. [Email import](call-import) still dispatches at once.
+Your **first** Private Inbound Dispatch Number takes the place of the number you used for text-to-call, and texts to it become **pending** calls, whoever sends them. If your dispatch center pages you by text today, decide first whether its calls may wait for a dispatcher.
+
+If they must go out at once, move them to email **before** you provision the number:
+
+1. Have the pages sent to your department's [dispatch import email](call-import#configuring-call-import). Don't use an email intake channel: its calls always wait too.
+2. Check that **Emailed calls** is set to **Dispatch immediately** in [Dispatcher Desk Settings](dispatcher-desk#email-call-mode). The other choices hold the call, and nobody is paged.
+3. Send a test page and check that it reaches the right crew.
 :::
 
 ## How text commands work
@@ -92,6 +98,6 @@ If personnel report not receiving text messages, verify that their mobile number
 |---|---|
 | Text commands are not recognized | Check that the mobile number on the member's profile is the one they text from. Text `HELP` for the commands your department uses. |
 | A text from our dispatch center does not create a call | Add its number under **Inbound Dispatch Numbers** and press **Update Text Settings**. Check the number's format and wildcards. |
-| Our dispatch center's texts are pending instead of dispatched | They arrive on your Private Inbound Dispatch Number, which never dispatches by itself. Use [email import](call-import), or dispatch them from **Pending Calls**. |
+| Our dispatch center's texts are pending instead of dispatched | They arrive on your Private Inbound Dispatch Number, which never dispatches by itself. Send them to the [dispatch import email](call-import) with **Emailed calls** set to **Dispatch immediately**, or dispatch them from **Pending Calls**. |
 | There is no option to add a number | Department numbers come with the [Private Inbound Dispatch Number](intake-channels/dedicated-number) add-on, which needs an active paid plan. |
 | Members don't receive texts | Check that the person's mobile number is **verified** on their profile. See [Contact Verification](contact-verification). |

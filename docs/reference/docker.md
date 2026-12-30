@@ -85,6 +85,7 @@ Repeat with `keyUsage=digitalSignature` for `RESGRID__OidcConfig__SigningCert`. 
 |---|---|
 | `RESGRID__SystemBehaviorConfig__OutboundEmailType` | `1` SMTP, `0` Postmark |
 | `RESGRID__OutboundEmailServerConfig__Host`, `Port`, `EnableSsl`, `UserName`, `Password`, `FromMail`, `PostmarkApiKey` | Outbound email |
+| `RESGRID__VerificationConfig__RequireVerifiedEmailToActivateNewDepartments` | A new department stays inactive until its creator enters a code sent by email (default `true`). Set to `false` on a server that cannot send email. See [Contact Method Verification](../web-app/contact-verification#technical-reference) |
 | `RESGRID__SystemBehaviorConfig__ErrorLoggerType` | `2` console, `1` Sentry (`RESGRID__ExternalErrorConfig__ExternalErrorServiceUrlForApi`, `ForWebsite`, `ForWebjobs`, `ForEventing`) |
 | `RESGRID__MappingConfig__LeafletTileUrl`, `LeafletAttribution` | Web map tiles (`{z}/{x}/{y}` URL; `{0}` is replaced by `WebsiteOSMKey` if set) |
 | `RESGRID__MappingConfig__NominatimUrl`, `OsrmUrl` | Address search and routing for the web map |
