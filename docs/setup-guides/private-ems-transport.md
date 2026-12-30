@@ -83,6 +83,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
 1. Create an **Organizational Group** for each operating region or division (e.g., *North Metro Division*, *South Division*) if you run multiple markets.
 2. Create a **Station Group** for every ambulance base or posting hub with its physical street address and coverage geofence.
+   - **Public ambulance service at your events?** Put its units under one group and tick **External resources**, then turn on **Use own resources first** in **Dispatch Settings**. Your control room and wall display count only your own crews, and a run card proposes the public service only when you run out. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 3. Create capability **Roles** (*Paramedic*, *Critical Care RN/Paramedic*, *EMT-Basic*, *Wheelchair Driver*, *FTO*, *Field Supervisor*, *Dispatcher*, *Billing Coordinator*) and set map icon priority order.
 
 ### 2.2 Configure Fleet Types, Priorities, Templates & Custom Fields
@@ -117,6 +118,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
   - **Transfer Coordinators → [Dispatch App](../apps/dispatch):** Multi-panel workstation with Pending/Scheduled/Recurring queues, Destination Availability, Unit Status Timer alerts, and Dispatcher Desk.
   - **Clinicians & Drivers → [Responder App](../apps/responder):** Shift schedules, open-shift pickups, shift trades, trainings, and certifications.
   - **Operations Wall → [Big Board](../apps/big-board):** Live posting map, active transfers, and amber/red chute-time & wall-time alerts.
+    - *Keep the posting map clear:* under **Configure Dashboard → Map**, leave **Hospitals** on and switch off clinics and dialysis centers. On **Mapping → Layers**, set contract zones to **Show** on call maps. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 ![Summit Medical Transport fleet list showing ALS-11 At Pickup, BLS-22 Available / Posting, and WCV-04 Wheelchair Van across North Post and South Post](/img/setup-guides/summit-ems-units.png)
 
@@ -141,7 +143,7 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 
 **How to configure it:**
 1. **Dispatcher Desk (`Shifts → Dispatcher Desk → Settings`):** Enable **Route work to on-duty dispatchers**, route Pending Calls, Scheduled Calls (for pre-pickup review), Texts, and Emailed Calls, and put dispatchers on dedicated shifts with staggered break plans ([Dispatcher Desk Walkthrough](dispatcher-desk-scenarios#career-fire-ems)).
-2. **Email & Webhook Intake Channels (`Department Menu → Intake Channels`):** Create an email channel with the address `transfers` (only the part before the @); hospitals then send requests to `transfers@` your installation's dispatch domain. If hospitals already use a company address such as `transfers@yourcompany.com`, also forward that mailbox to the channel's address. Or connect a hospital web portal form through a **Signed webhook** channel, so incoming discharge requests create Pending Calls offered on the Dispatcher Desk. Intake channels are being turned on for departments in stages; until yours is on, you can set channels up but they do not create calls yet ([Intake Channels](../web-app/intake-channels/overview)).
+2. **Email & Webhook Intake Channels (`Department Menu → Call Settings → Intake Channels`):** Create an email channel with the address `transfers` (only the part before the @); hospitals then send requests to `transfers@` your installation's dispatch domain. If hospitals already use a company address such as `transfers@yourcompany.com`, also forward that mailbox to the channel's address. Or connect a hospital web portal form through a **Signed webhook** channel, so incoming discharge requests create Pending Calls offered on the Dispatcher Desk. Intake channels are being turned on for departments in stages; until yours is on, you can set channels up but they do not create calls yet ([Intake Channels](../web-app/intake-channels/overview)).
 3. **Scheduled & Recurring Calls (`Left Menu → Calls → Scheduled / Recurring`):** Build standing M/W/F and T/Th/Sa dialysis templates with pickup address, receiving clinic POI, and required unit level — Resgrid queues each run automatically ahead of pickup time.
 
 ![Summit Medical Transport Calls Dashboard showing live transport queue and unit locations](/img/setup-guides/summit-ems-calls.png)
@@ -167,6 +169,13 @@ Follow **[Adding Units, Unit Types & Crew Roles](../how-tos/units-and-crew-roles
 4. **Enforced Certifications (Free — `Business Ops → Certifications`):** Require *State Paramedic License*, *ACLS*, and *CPR* on *Paramedic*; *State EMT* + *CPR* on *EMT*; *Ambulance State Permit* + *DOT Inspection* on ambulances. Set enforcement to **Enforce (0-day grace)** so expired staff or unpermitted trucks are blocked before dispatch or standby seating.
 
 *Full setup & usage guide:* [Shifts](../web-app/shifts) · [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Certifications](../web-app/business-ops/certifications)
+
+### 3.5 Announcements & Crew Turnout Times
+**Why it matters:** Crews start at different bases and different hours, and a car that is on call from home cannot promise the pickup time of a car at the base.
+
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Add *On call, crew at home* with the real time to leave, for example `900`. STAT run cards then propose the staffed car first, and arrival estimates become times you can give to a hospital.
+- **[Announcements](../web-app/announcements):** Publish facility changes such as *Oak Manor: use the rear entrance after 20:00* for the drivers and attendants, with an end date.
+- **[Contact Method Verification](../web-app/contact-verification):** Crews who do not verify their contact details miss schedule changes sent by email or text.
 
 ---
 
@@ -201,7 +210,7 @@ Private ambulance operators typically get rapid payback from the add-ons below (
 
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (24/7 Facility Intake & Multilingual Support)
 - **Value for Private EMS & IFT:** Gives hospital charge nurses, case managers, and SNFs one dedicated direct phone/SMS transfer line whose texts become pending calls on your **Dispatcher Desk**, with AI-assisted overflow triage during peak discharge rushes. Guided voice intake needs **Enhanced AI**. Multi-site keypad routing and multilingual translation are part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview; availability depends on your number, region, and approved capabilities.
-- **How to configure it:** Provision your number under **Department Menu → Private Inbound Dispatch Number**, turn on **Enhanced AI** for voice/SMS triage and spam screening, and connect it to your Dispatcher Desk.
+- **How to configure it:** Provision your number under **Department Menu → Call Settings → Private Inbound Dispatch Number**, turn on **Enhanced AI** for voice/SMS triage and spam screening, and connect it to your Dispatcher Desk.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
 
 ### Paid Add-On: LMS Add-On & Push-to-Talk (PTT) Voice

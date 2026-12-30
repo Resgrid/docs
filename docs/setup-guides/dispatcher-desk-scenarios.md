@@ -165,7 +165,7 @@ A regional center dispatching for six fire and EMS agencies ([Multi-agency dispa
 | **Minimum available** / **Prevent breaks below the minimum** | 4 / On | |
 | **Auto return after (minutes)** | 5 | |
 
-On **Department menu → Intake Channels**, edit *Dispatch number SMS …* and set **Processing** to **Enhanced AI**, so Enhanced AI asks texters for their location until a dispatcher connects.
+On **Department menu → Call Settings → Intake Channels**, edit *Dispatch number SMS …* and set **Processing** to **Enhanced AI**, so Enhanced AI asks texters for their location until a dispatcher connects.
 
 ### Roster and breaks
 

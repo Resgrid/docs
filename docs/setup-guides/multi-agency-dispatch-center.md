@@ -50,6 +50,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create **Station Groups** for your physical facilities (*Primary PSAP — County EOC* and *Backup Comm Center*) with addresses and geofences.
 2. Create **Organizational Groups** for dispatch squads or desk pods (*A-Shift Dispatch*, *B-Shift Dispatch*, *Fire/EMS Desk*, *Call-Taker Desk*), assigning each Shift Supervisor as **Group Admin**.
+3. **Agencies without their own Resgrid department:** Link agencies that have one with **Department Links** (Step 3.1). For the others (a helicopter service, a neighboring county), keep their units in a group with **External resources** ticked, so the consoles and the video wall count only the units you dispatch. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Set Up Dispatcher Roles, Permissions & Regional Call Standards
 Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, and **[Adding & Inviting Users](../how-tos/adding-and-inviting-users)**:
@@ -90,6 +91,7 @@ Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
 **How to configure it:**
 1. **Every Dispatcher Position → [Dispatch App](../apps/dispatch)** (desktop Electron or browser across dual monitors): Dispatchers sign into the **Center Department**, view linked agencies' units and active calls side by side, pick linked agency targets on **New Call**, inspect call-triage protocols, and monitor live unit status timers.
 2. **Comm Center Video Wall → [Big Board](../apps/big-board):** Mount one or more 4K wall monitors displaying countywide active calls, every linked agency's unit board with amber/red en-route timer warnings, live regional map, and active NWS **Weather Alerts**.
+   - *Keep a regional map readable:* set agency boundaries to **Show** and dense layers to **Hide** under **Mapping → Layers → Layers on call maps**. Each console and wall monitor then keeps its own choice of layers. See [Clear a crowded map](../how-tos/map-layer-visibility).
 3. **Regional Run Cards (`Calls → Run Cards`):** Configure center-side or agency-side [Run Cards](../web-app/run-cards) for multi-alarm structure fires, highway entrapments, and automatic mutual-aid box alarms so dispatchers recommend the exact right apparatus mix in one click.
 
 ![Resgrid Dispatch Console on a workstation showing Active Calls, Units, live Map, Activity Log, Personnel, Notes, and PTT bar](/img/apps/dispatch/console.png)
@@ -124,6 +126,13 @@ Follow **[Shifts & On-Duty Rosters](../how-tos/shifts-and-schedules)**:
 
 *Full setup & usage guide:* [Resource Orders](../web-app/resource-orders) · [Certifications](../web-app/business-ops/certifications) · [Protocols](../web-app/protocols/) · [Reports](../web-app/reports)
 
+### 3.5 Announcements & Wall Screens
+**Why it matters:** Dispatchers change over at three different times, and a missed procedure change affects every agency you serve.
+
+- **[Announcements](../web-app/announcements):** Publish *CAD maintenance from 02:00 to 02:30, take calls on paper* for the *Dispatcher* role. Give the shift supervisors' role the **Publish Announcements** permission, so that they do not need an administrator at night. Announcements reach your own department's members only; linked agencies publish their own.
+- **[New calls full screen](../apps/big-board#call-alerts):** On the video wall leave the station on **No station**. When several calls come in together, the screen rotates through them.
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Ask each agency for its real times and enter them in **that agency's** department: volunteer stations with crews at home need another number than staffed ones.
+
 ---
 
 ## Step 4 — Optional Paid Add-Ons Valuable for Multi-Agency Dispatch Centers
@@ -135,7 +144,7 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
   - **AI Overflow & Text Triage:** When all dispatchers are tied up during a storm or mass-casualty incident, Enhanced AI immediately engages incoming SMS texters to collect exact location, callback number, and nature of emergency, queuing a clean structured summary for the next free dispatcher to accept.
   - **Multilingual Voice & Text Translation (Hosted Preview):** Reporters use their preferred language while dispatchers read and reply in English inside the **Dispatch** app. This is part of the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) capability for **private site reporting**, as is multi-site keypad routing; availability depends on your number, region, and approved capabilities. It is not an emergency call-taking channel: immediate threats to life or property go through the site's emergency procedure and the appropriate emergency services.
   - **AI Email & Intake Enrichment:** Automatically extracts structured addresses, call types, and caller details from messy alarm-company or partner intake emails.
-- **How to configure it:** Activate **Private Inbound Dispatch Number** and **Enhanced AI** under **Subscription & Billing**, provision your center's dedicated SMS/voice number under **Department Menu → Private Inbound Dispatch Number** (guided voice intake needs Enhanced AI), and, where the hosted preview is available to you, enable **Multilingual Dispatch Intake** with your region's supported languages and AI overflow rules.
+- **How to configure it:** Activate **Private Inbound Dispatch Number** and **Enhanced AI** under **Subscription & Billing**, provision your center's dedicated SMS/voice number under **Department Menu → Call Settings → Private Inbound Dispatch Number** (guided voice intake needs Enhanced AI), and, where the hosted preview is available to you, enable **Multilingual Dispatch Intake** with your region's supported languages and AI overflow rules.
 
 ![Multilingual Dispatch Intake settings configuring automatic real-time caller translation and AI triage rules](/img/web-app/intake-channels/multilingual-settings.png)
 

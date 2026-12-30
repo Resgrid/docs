@@ -95,6 +95,7 @@ Retrieve attached certification documents with department ownership validation.
 **Authorization:** `Profile_View` policy
 
 Administrators can reset passwords for other users:
+- For a member who [also uses the account in another department](#shared-accounts), only a reset link can be sent; the member chooses the password
 - Cannot reset the department owner's password
 - Uses `UserManager.GeneratePasswordResetToken` + `ResetPassword`
 - Optionally emails new credentials to the user
@@ -123,12 +124,31 @@ Switches the user's active department:
 ### Setting Default Department
 Sets which department loads by default on login. Also switches to it immediately.
 
+### Single sign-on in one of your departments
+**Allow single sign-on** shows next to a department that has its own sign-in provider when your account is also used in another department. The provider of one department cannot attach itself to an account that others use, so you allow it yourself, once:
+
+1. Click **Allow single sign-on** next to that department and confirm. Resgrid may ask for your password first.
+2. Sign out, and sign in through that department's single sign-on **within 30 minutes**. This links the account.
+
+Your other departments are not affected.
+
 ### Leaving a Department
 **Action:** `DeleteDepartmentLink`
 
 Removes the user from a secondary department:
 - Complex logic handles active/default department reassignment
 - Re-signs in if the removed department was active
+
+## One account, several departments {#shared-accounts}
+
+Your account is yours, not your department's. When you use one account in more than one department:
+
+| Who | Can change |
+|---|---|
+| **You** | Name, email address, phone numbers, language, notification settings and password. They are the same in every department. |
+| **An administrator of one of the departments** | What that department keeps about you: ID number, group, roles, addresses, custom fields and department settings. They cannot set your password, but they can send you a reset link. |
+
+This is why an administrator sees those fields as read-only on the profile of someone who also volunteers next door. Ask the member to change them.
 
 ## Avatar Management
 
@@ -175,14 +195,14 @@ When viewing or editing a profile, each contact field displays a verification in
 |-----------|---------|--------|
 | **Green verified badge** | Contact method is verified | No action needed |
 | **Yellow warning + Verify button** | Contact method is pending verification; communications are blocked | Click **Verify** to send a verification code |
-| **Subtle info banner** | Contact method is grandfathered (pre-existing); communications still work | Recommended to verify for uninterrupted delivery |
+| **Blue info box + Verify button** | A phone number from before verification existed. Texts and calls still work for now | Verify it before that exception ends. An **email address** that was never verified shows the yellow warning instead and gets nothing |
 
 ### Verifying a Contact Method
 
 1. Click the **Verify** button next to the unverified contact field.
 2. A verification code is sent to the contact method (email for email addresses, SMS for phone numbers).
 3. Enter the 6-digit code in the inline input that appears.
-4. Click **Confirm** to complete verification.
+4. Click the **Save** button next to the code to complete verification.
 
 :::warning
 Verification codes expire after 30 minutes. You can request up to 3 codes per hour per contact method, and attempt up to 5 verifications per day per contact method.
@@ -191,6 +211,10 @@ Verification codes expire after 30 minutes. You can request up to 3 codes per ho
 ### Automatic Verification Reset
 
 If you change your email address, mobile number, or home number, the verification status for the changed field is automatically reset to **Pending**. You must re-verify the new contact information before communications resume on that channel.
+
+## Language
+
+**Language** on your profile sets the language of the website: 11 languages, Dutch included. The apps have their own setting on each device. See [Languages](../reference/localization).
 
 ## Setup examples
 

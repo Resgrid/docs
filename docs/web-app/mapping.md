@@ -121,7 +121,40 @@ The Responder, Unit and IC apps show the same legend from the **legend** button 
 
 Map layers are your own shapes on the map: districts, hydrant runs, staging areas, labelled gates, or a whole event imported from a file (a marathon course, a festival site, the vendors along a parade). Members can switch each layer on or off. A drawn layer has one color; an imported layer keeps each shape's own color. Layers with event dates show whether the event is upcoming, running now or over, and are switched on on every map while it runs.
 
+The layers are also drawn on the **New Call**, **Update Call** and **Add Archived Call** maps, with a **Map layers** box in the corner to switch each one, and on the map used to pick a call's location in the Resgrid apps. A click on a shape still sets the call's location.
+
 ![Map layers](/img/web-app/mapping/layers.png)
+
+### Layers on Call Maps
+
+A county-wide hydrant map or a dense layer can bury the map someone is using to place a call. **Mapping → Layers → Layers on call maps** sets, for the whole department, which layers those maps start with. Only department administrators can open this page and save it.
+
+1. Open **Mapping → Layers** and scroll to **Layers on call maps**.
+2. For **Hydrants** and for each layer, choose how the call maps start.
+3. Click **Save**.
+
+![Layers on call maps with Hydrants and Water Mains set to Hide and First-Due Areas set to Show](/img/web-app/mapping/call-map-layers.png)
+
+| Choice | Meaning | Good for |
+|---|---|---|
+| **Same as other maps** (the default) | Follows the layer's own default (**Is Visible By Default** when you create it, **On by default** under **Details**), or its event while it runs. The words in brackets, *now shown* or *now hidden*, say what that is today. Hydrants are on. | Event layers, and layers whose default already suits you |
+| **Show** | On every time a call map opens | District and first-due boundaries, gates, mile markers, trail names |
+| **Hide** | Off every time a call map opens, even while the layer's event runs | Hydrants, water mains, parcels and other dense layers |
+
+| Map | Hydrants | Layers |
+|---|---|---|
+| **New Call** (scheduled calls included), **Update Call**, **Add Archived Call** | Follow the setting | Follow the setting |
+| A call's own page | Follow the setting | Not drawn |
+| The map for picking a location in the apps' call form | Not drawn | Follow the setting |
+| Every other map | Not changed | Not changed |
+
+A hidden layer can still be switched on while the map is open, with the **Hydrants** box and the **Map layers** box in its corner. The next call starts from the department's choices again.
+
+![New Call map showing only the first-due boundary, with the Hydrants and Map layers boxes in the corner](/img/web-app/mapping/call-map-clear.png)
+
+The **Hydrants** row appears when the department uses [hydrant records](records/hydrants). Hydrants kept as a layer are listed under that layer's name; points of interest are never drawn on call maps.
+
+Setting up the Big Board, Dispatch and Unit maps as well? Follow [Clear a crowded map](../how-tos/map-layer-visibility), which goes through all of them and suggests a starting point for each type of department.
 
 ### Creating Layers
 
@@ -649,6 +682,9 @@ Partial closures slow a route the same way with every provider.
 | `GetTypesMapData` | Map data for a specific POI type |
 | `GetPoisForType` | POI list for a specific type |
 | `GetCustomMaps` | Active custom maps with floor metadata for the overlay control |
+| `GetMayLayers`, `GetAllActiveLayers` | Map layers; each has `IsOnByDefault` (how other maps start) and `IsOnForCallMaps` (how the map for picking a call's location starts, from **Layers on call maps**) |
+
+**Layers on call maps** is department setting 160 (`CallMapLayers`), saved by `POST /User/Mapping/SaveCallMapLayers` (department admins).
 
 ### POI imports and removal
 

@@ -18,10 +18,26 @@ title: Dispatch & Calls
 **Left menu → Calls.** The Calls page shows:
 
 - **Unit statuses** — every unit with its current state and when it changed.
-- **Active calls** — open calls with number, name, priority and time, plus **View**, **Update** and **Close** buttons.
+- **Active calls** — open calls with number, name, priority and time, plus **View**, **Update** and **Close** buttons. The calls you are on are tinted and marked **You're on this call** (see [Calls you are on](#calls-you-are-on)).
 - A **map** of active calls and units.
 - **Pending calls** — a panel above Active calls, shown while any call is waiting for a dispatcher (see [Pending and scheduled calls](#pending-and-scheduled-calls)).
 - Buttons for **Routes**, **Archived calls**, **Pending calls** and **Scheduled calls** (each with a count badge while calls are waiting) and **New Call**.
+
+### Calls you are on {#calls-you-are-on}
+
+On a busy day a list of twenty open calls hides the one that is yours. Resgrid tints that row and adds a **You're on this call** badge, so you find it without reading every line.
+
+![Active calls list with the signed-in member's call tinted and marked You're on this call](/img/web-app/dispatch/calls-youre-on.png)
+
+You see it in the **Active calls** list on this page, in the **Active Calls** widget on the [home dashboard](dashboard), and in the *Respond to call* list on the classic dashboard. There is nothing to turn on.
+
+| A call is yours when… | It stops being yours when… |
+|---|---|
+| You were dispatched by name, or through your group or one of your roles | The call is closed, or you are [released from it](#releasing-a-unit-or-person-from-a-call) |
+| A unit you are assigned to as crew was dispatched | The unit is released from the call |
+| You set a status on it yourself, for example *Responding*, without being dispatched | You set a status that clears the call |
+
+It helps most where many calls are open at once: **volunteer fire** and **SAR** members who are paged through a group, **EMS** and **private ambulance** crews who follow their unit, and **security**, **delivery** and **field service** staff with a day full of jobs.
 
 ## Creating a call
 
@@ -96,7 +112,7 @@ The **Plus Code** rule under [New call form fields](department-settings#new-call
 - draws the route line and its numbered stops on the call map (a dashed line in stop order when the route has not been generated yet);
 - shows **Preview route**. Previewing the active plan on a call needs no Route permission: anyone who may see the call can open it. The [Routes](routes) pages themselves still need Route View.
 
-The route is for the unit working the call: in the [Unit app](../apps/unit#call-routes), setting the call as the active call starts the route and its navigation. **No route** removes it. A route that is paused, archived or deleted after the call was saved stays on the call, marked *(no longer available)* on **Update Call** (*Deleted route* once the plan is gone), so saving another change keeps it; a new call is only offered routes it can follow. The route has no [New call form fields](department-settings#new-call-form-fields) rule: it is on the form whenever there is a route to pick.
+The route is for the unit working the call: in the [Unit app](../apps/unit#call-routes), setting the call as the active call starts the route and its navigation, and the app [sets the dispatched call as active](../apps/unit#dispatched-call-active) on its own. **No route** removes it. A route that is paused, archived or deleted after the call was saved stays on the call, marked *(no longer available)* on **Update Call** (*Deleted route* once the plan is gone), so saving another change keeps it; a new call is only offered routes it can follow. The route has no [New call form fields](department-settings#new-call-form-fields) rule: it is on the form whenever there is a route to pick.
 
 ### Who gets dispatched
 
@@ -158,6 +174,8 @@ Responders are always measured as driving. The [Dispatch app's](../apps/dispatch
 The call map draws only the **available** units and personnel, colored by their status, so it shows who can be sent. Busy and unavailable resources are left off the map but stay in the dispatch lists with their status, so a dispatcher can still pick one to reassign. **Update Call** and the [Dispatch app's](../apps/dispatch) New Call and Edit Call maps work the same way.
 
 Where the installation has live traffic, the New Call, Update Call and Add Archived Call maps show it from the start; the car button on the map turns it off, and your choice is remembered on this device ([Live traffic](mapping#live-traffic)).
+
+The **Hydrants** and **Map layers** boxes in the corner of the map switch hydrants and your department's layers on or off for this call. Which of them are on when the page opens is set for the whole department under [Layers on call maps](mapping#layers-on-call-maps). Hide hydrants there if they cover the call's pin.
 
 Press **Create Call**. Notifications go out immediately through the queue: push to the apps, SMS, email and voice according to each member's [notification preferences](profile-account) and [contact verification](contact-verification) status. Notification text is generic when the department is enrolled in [Advanced Data Protection](data-protection). A call saved as pending or scheduled for later sends nothing until it is dispatched, and opens on the *Pending calls* page instead of the Calls dashboard.
 

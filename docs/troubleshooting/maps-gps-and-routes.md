@@ -40,6 +40,18 @@ Check two department settings: **Department → Settings → Hide Unavailable on
 
 ---
 
+## The map is covered in hydrants or other pins {#map-too-crowded}
+
+### Step-by-Step Fix
+1. **On a call map on the website** (New Call, Update Call, Add Archived Call): clear **Hydrants** or a layer in the corner of the map to help yourself now. For everyone and for good, a department administrator sets it to **Hide** under **Mapping → Layers → Layers on call maps**.
+2. **On a Big Board:** open **Configure Dashboard → Map** and switch it off. The choice stays on that display.
+3. **In Dispatch, Unit, Responder or IC:** tap the **layers** button on the map and switch it off. The choice stays on that device.
+4. **Pins still there?** They may be a type of point of interest or a map layer instead of hydrant records. Switch those off by their own names.
+
+The full guide is [Clear a crowded map](../how-tos/map-layer-visibility).
+
+---
+
 ## Offline map packs aren't downloading or show an amber "Stale" badge
 
 ### Step-by-Step Fix

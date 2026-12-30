@@ -60,6 +60,7 @@ Open **Department Menu → Dispatch Settings** (see **[Dispatch, Call Import & A
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
 1. Create **Organizational Groups** for operating territories or major dedicated client accounts (*Metro East Territory*, *Dedicated Fleet — Acme*).
 2. Create one **Station Group** per physical **Depot / Yard** with its street address, service-area **Geofence**, and Depot Supervisor as **Group Admin**.
+3. **Subcontracted drivers and rentals:** Put them in a separate group and tick **External resources**. Dispatchers see your own fleet first and turn on **Show external** when they need extra capacity. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 3. Create capability **Roles**: *Dispatcher*, *Depot Supervisor*, *CDL Driver*, *Delivery Driver*, *Helper*, *Field Technician*, *Fleet Mechanic*.
 
 ### 2.2 Configure Types, Priorities, Templates & Custom Job/Vehicle Fields
@@ -81,6 +82,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
   - **Dispatch Desk → [Dispatch App](../apps/dispatch):** Live fleet positions, active route progress (**Routes → Running**), pending customer requests, and closest-truck recommendations.
   - **Drivers & Field Techs → [Responder App](../apps/responder):** Shift schedules, timecards, training refreshers, and standalone job updates for technicians without a mounted tablet.
   - **Depot Wall Screen → [Big Board](../apps/big-board):** Live fleet status, overdue route/stop alerts, and yard departure map.
+    - *Let the fleet stand out:* leave depots on and switch off customer sites under **Configure Dashboard → Map**. On **Mapping → Layers**, set service zones to **Show** on call maps. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 ![Metro Fleet Logistics Units page showing Van 14 (En Route) and Service Truck 3 (Available) organized under Central Depot and East Distribution Yard](/img/setup-guides/metro-fleet-units.png)
 
@@ -127,6 +129,12 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 2. Under **Department Menu → Workflows** ([Workflows](../web-app/workflows)), add an automated workflow on *Call Closed* to email the customer's billing/receiving contact a proof-of-delivery summary automatically.
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [External Signatures](../web-app/signatures/external) · [Workflows](../web-app/workflows)
+
+### 3.5 Announcements for Drivers & Technicians
+**Why it matters:** Drivers are on the road before the office opens and do not read long messages.
+
+- **[Announcements](../web-app/announcements):** Publish *Snow chains required on the mountain routes* for the drivers, starting before the first departure and ending in the evening. A driver has to tap it away before they see their jobs.
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Use it for a breakdown van that is not always staffed: *Technician at the depot* `300`, *Technician on call at home* `1800`. The nearest-units board then shows the real time.
 
 ---
 

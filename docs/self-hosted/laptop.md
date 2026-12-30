@@ -85,6 +85,12 @@ If setup had to use port 8443, the address is `https://rg.localhost:8443`; `.\re
 
 ## Step 4: Create your department
 
+The laptop sends no email, so the code that normally [activates a new department](../web-app/contact-verification#a-new-department-has-to-verify-first) cannot arrive. Add this line to `.env` in the Resgrid folder and run `docker compose up -d` there **before** you sign up:
+
+```
+RESGRID__VerificationConfig__RequireVerifiedEmailToActivateNewDepartments=false
+```
+
 In the browser choose **Create an account**, fill in your name, email, department name and type, user name and password, and choose **Register**. You are signed in as the department's administrator.
 
 ![Resgrid dashboard running on the laptop](/img/self-hosted/laptop-dashboard.png)

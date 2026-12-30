@@ -17,6 +17,8 @@ Feature flag: `Records.Prevention.Hydrants`. Menu: **Records → Hydrants**.
 
 The header shows *N hydrants, N out of service, N due for a flow test*. The **Map** colours each hydrant by flow class (black = out of service). Filter, search by number or address, or open one for details.
 
+Hydrants also show on the other maps, for members who may view Records. A large district can fill a map with them: see [Clear a crowded map](../../how-tos/map-layer-visibility) to hide them on call maps and wall displays and keep them on in the cab.
+
 ## Adding hydrants
 
 **New hydrant** or **Import hydrants** (CSV with a header row: `number, latitude, longitude, type, address, main_size, flow_gpm, owner` — existing numbers are updated).

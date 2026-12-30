@@ -32,7 +32,9 @@ The domain of a recipient address decides what Relay does; the part before the `
 
 | Recipient | Result |
 | --- | --- |
-| `code@` a **department domain** | A call for the **whole department**. The code must be your department's dispatch email code; any other code is refused. |
+| Your department's **dispatch email code** at a **department domain** | A call for the **whole department**. |
+| An **email intake channel's** address at a **department domain** | A **pending call** in that channel. Nobody is paged. See [Intake channels](#intake-channels). |
+| Any other code at a **department domain** | Refused. |
 | `code@` a **group domain** | A call dispatched to the **group** (station) whose dispatch email code is `code`. |
 | `code@` a **group message domain** | A Resgrid **message** (not a call) to the group whose message email code is `code`. Needs a member's or department's sign-in: the system API key can't send messages. |
 | `code@` a **distribution list domain** | Refused: Resgrid has no API for distribution lists. |
@@ -158,6 +160,18 @@ With the system API key or a service account (see [Connect to Resgrid](connect-t
 
 Email to a group message address sends a Resgrid message to that group: the subject is the title (up to 200 characters) and the body the message (up to 4,000 characters). It is sent once per email, even when a sender delivers the same email in several transactions. Group messages need the `RefreshToken` or a department's `ClientCredentials` sign-in; with the system API key these addresses are refused.
 
+## Intake channels
+
+An [email intake channel](../../web-app/intake-channels/overview) works through Relay as well. If the channel's address is `transfers`, email to `transfers@` your department domain goes to that channel, for example `transfers@dispatch.your-county.org`.
+
+- Resgrid makes the **pending call**, using the channel's own settings: allowed senders, template or Enhanced AI, priority, call type and the reply to the sender. Relay's `DefaultCallPriority` and `DefaultCallType` are not used, and nobody is paged.
+- An email the channel refuses (a sender who is not allowed, a channel that is turned off) is still accepted with `250`: sending it again would not help. The outcome is in Relay's log.
+- **Attachments are not passed on.** Relay logs a warning when there were some.
+- An email sent to a dispatch address and an intake channel gets both: the dispatched call and the pending call.
+- In [hosted mode](#hosted-mode-many-departments), the address says which department it is, as a department code does.
+
+This needs a Resgrid with the `EmailIntake` API. With an older self-hosted Resgrid, Relay refuses these addresses as unknown codes.
+
 ## Attachments
 
 Every attachment (run cards, maps, PDFs, audio) is uploaded to the call as a file, typed as audio, image, video or file. An attached email is kept as `attached-message.eml`.
@@ -181,10 +195,10 @@ With `Smtp:SaveRawMessages` on (the default), each email is also saved as receiv
 
 | Reply | When | What the sender does |
 | --- | --- | --- |
-| `250` | The email was accepted: the call was created (or the message sent), or it was a duplicate. | Done. |
+| `250` | The email was accepted: the call was created (or the message sent), it was a duplicate, or an [intake channel](#intake-channels) refused it. Only Relay's log shows a refusal by a channel. | Done. |
 | `550` to a recipient | The address isn't a dispatch address on your domains, is a distribution list address, is a group message address while Relay uses the system API key, or belongs to another department than `Smtp:DefaultDepartmentId`. | Bounces that recipient. |
 | `452 4.5.3` to a recipient | The recipient belongs to a different department than the email's other recipients. | Sends it again in a separate delivery, so one email to several departments pages each of them. |
-| `550 5.1.1` after the email | None of the dispatch addresses names a department or group Resgrid knows (an unknown code). | Bounces the email, so the sending system learns its address is wrong. |
+| `550 5.1.1` after the email | None of the dispatch addresses names a department, group or intake channel Resgrid knows (an unknown code). | Bounces the email, so the sending system learns its address is wrong. |
 | `451 4.3.0` | Something that may work later: Resgrid unreachable or busy, a sign-in failure (which an operator can fix), a wrong base URL, a timeout. | Retries later. |
 | `554` | The email can't be read, or Resgrid rejected the call outright. | Bounces the email. |
 
@@ -208,7 +222,7 @@ A hosted relay looks up a lot of dispatch codes. Turn on **Enable Redis cache** 
 
 ## Department code checks
 
-**Require a valid department dispatch code before paging a department** (`Smtp:ValidateDepartmentCodes`, on by default) checks each department code with Resgrid before anything is paged. Only turn it off for a self-hosted Resgrid installation too old to have that check, and then only behind a firewall: without it, anyone who can reach Relay can page your whole department.
+**Require a valid department dispatch code before paging a department** (`Smtp:ValidateDepartmentCodes`, on by default) checks each department code with Resgrid before anything is paged. Only turn it off for a self-hosted Resgrid installation too old to have that check, and then only behind a firewall: without it, anyone who can reach Relay can page your whole department. Intake channel addresses are still recognized with the check off.
 
 **Resolve dispatch codes to Resgrid ids** (`Smtp:ResolveDispatchCodes`, on by default) looks group codes up to their ids. Leave it on.
 

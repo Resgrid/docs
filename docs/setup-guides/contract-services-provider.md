@@ -58,6 +58,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create a **Station Group** for each physical equipment yard, shop, or regional base (*Main Yard — Medford*, *Northern Base — Missoula*) with its street address and geofence. Assign apparatus and stockroom inventory to the yard where they stage.
 2. Create **Organizational Groups** for mobile divisions that move from incident to incident (*Type 6 Engine Division*, *Water Tender Division*, *20-Person Hand Crew*, *Event Standby Medics*), naming each division superintendent as **Group Admin**.
+3. **Subcontractors and agency resources:** Put engines or medics you do not own in a separate group with **External resources** ticked, and turn on **Use own resources first**. Your boards then show the fleet you can bill for, and run cards use the others only when your own runs out. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Set Up Qualification Roles, Unit Types, Call Types & Custom Statuses
 Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
@@ -79,6 +80,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
   - **Every Engine / Tender / Crew Carrier → [Unit App](../apps/unit):** Whole-crew apparatus DTRs, vehicle odometer/engine-hour/fuel usage, pre-trip mobilization checklists, and live GPS tracking.
   - **Strike Team / Task Force Leaders → [Incident Command (IC) App](../apps/ic):** Multi-crew field accountability and tactical board on large contract assignments.
   - **Home Office Dispatch & Yard Wall → [Dispatch App](../apps/dispatch) + [Big Board](../apps/big-board):** Live board showing every deployed engine, crew assignment, remaining 14-day assignment countdown, and yard availability.
+    - *Show the work you have now:* on **Mapping → Layers**, set the areas of active contracts to **Show** on call maps and finished ones to **Hide**. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 ---
 
@@ -123,6 +125,13 @@ These essential contracting tools are **included free on every Resgrid plan** (n
 4. **Incident & Safety Records (`Records`):** Record field incidents, vehicle near-misses, and crew debriefs under [Records](../web-app/records/overview).
 
 *Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Shifts](../web-app/shifts) · [Callbacks & Emergency Recall](callbacks-and-emergency-recall)
+
+### 3.4 Announcements & Contractor Readiness
+**Why it matters:** Seasonal crews change all the time, work under other agencies' rules and live in camps without a notice board.
+
+- **[Announcements](../web-app/announcements):** Publish *Agency requires long sleeves on all lines from today* for the crews on that contract, with an end date at demobilization.
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Add a status such as *Standby, crew in camp* `900` for equipment that waits with its crew nearby, so that you never promise a client a faster start than you can deliver. The longest time is 1800 seconds.
+- **[Contact Method Verification](../web-app/contact-verification):** Seasonal workers change numbers each year. Verification at onboarding prevents an unanswered mobilization.
 
 ---
 

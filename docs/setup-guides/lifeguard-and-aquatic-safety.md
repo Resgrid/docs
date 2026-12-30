@@ -52,6 +52,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create **Organizational Groups** for districts or seasonal divisions (*North Coast District*, *Junior Lifeguard Staff*).
 2. Create one **Station Group** per **Beach or Pool** with physical access coordinates, drawn beach-zone **Geofence**, and Beach Captain as **Group Admin**. *(Station Groups link directly to NOAA Marine Conditions and Public Beach Flag listings!)*
+3. **Coastguard and neighboring beaches:** Put their boats in a separate group and tick **External resources**. Run cards can still propose the nearest boat, but your board shows only your own towers and craft. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Configure Aquatic Types, Roles & Built-In Lifeguard Statuses
 Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
@@ -71,6 +72,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 - Bulk-import seasonal returning lifeguards via [Import & Migration](../web-app/import-and-migration/overview), verify contacts, and roll out:
   - **Towers & Rescue Vehicles → [Unit App](../apps/unit):** Guards assign tower seats on the Roles card, tap *In Water* / *On Scene* (driving accurate **Time from Call to Water** metrics!), and submit tower opening & RWC checklists.
   - **HQ Tower / Dispatch → [Dispatch App](../apps/dispatch) + [Big Board](../apps/big-board):** Dispatch water rescues via lifeguard **Run Cards** (*Water Rescue*, *Submerged Victim*, *Lost Child*) and monitor every tower's guarded status.
+    - *Place calls faster:* draw your beach zones as a layer and set it to **Show** on call maps (**Mapping → Layers**), so "near tower 5" is easy to find. Hide buoys and access points there. See [Clear a crowded map](../how-tos/map-layer-visibility).
   - **Submerged Victim / Mass Rescue → [Incident Command (IC) App](../apps/ic):** Run *Submerged Victim Search* (water line, rescue craft, shoreline, zone cover, medical) and *Mass Rescue* command boards.
   - **Every Lifeguard → [Responder App](../apps/responder):** Shift schedules, open shift signups, beach chat channels, emergency alerts, and offline tower logs/rescue reports.
 
@@ -153,6 +155,13 @@ Open **Records → Saved reports → Beach attendance and activity** to answer c
 3. **Certifications (Free — `Business Ops → Certifications`):** Load the **Lifeguard and Aquatic** gallery presets (*Open Water Lifeguard*, *Pool/Waterfront Lifeguard*, *Physical Requalification*, *RWC Operator*, *Boat Operator*, *Emergency Oxygen*, *Spinal Injury Management*, *BLS/CPR*, *EMR/EMT*) and enforce them on *Lifeguard* and *RWC Operator* roles (**Enforce** mode).
 
 *Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Protocols](../web-app/protocols/) · [Certifications](../web-app/business-ops/certifications)
+
+### 3.6 Announcements & Tower Alert Screens
+**Why it matters:** Guards sit alone in towers, and conditions change several times a day.
+
+- **[Announcements](../web-app/announcements):** Publish *Rip current warning for the north beach today* for the shift on duty and let it end at closing time. Guards see it when they open the app in the tower.
+- **[New calls full screen](../apps/big-board#call-alerts):** In the headquarters tower, pick the beach on the display. New rescues then come up full screen with the driving route from there.
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Rescue craft on a trailer need longer than one at the waterline: *On trailer* `420`, *At the waterline* `60`.
 
 ---
 

@@ -221,6 +221,8 @@ A planned break never started before the dispatcher's duty ends is recorded as *
 | **Sign off at the end of the shift** | On | Dispatchers are signed off the desk when their shift day ends; their held work goes back to the queue. A dispatcher whose next shift day starts straight away stays signed in. |
 | **Heartbeat timeout (minutes)** | 0 | Minutes without a signal from the Dispatch app before a dispatcher stops getting routed work (0 to 1440). 0 = never: a phone that sleeps still gets push notifications, and missed offers set the dispatcher away instead. |
 
+![Desk settings: routing turned on, shift rules, items per dispatcher and sign-off](/img/web-app/dispatcher-desk/desk-settings-desk.png)
+
 ### Routing
 
 | Setting | Default | What it does |
@@ -233,6 +235,24 @@ A planned break never started before the dispatcher's duty ends is recorded as *
 | **Conversation window (minutes)** | 30 | Another text or chat from the same sender within this many minutes joins the same conversation (1 to 1440). |
 | **Acknowledge texts automatically** | On | The sender gets an automatic reply when their text reaches the desk. Offered or waiting in the queue: *We received your message. A dispatcher will reply here as soon as possible. If this is a life-threatening emergency, call 911.* Overflowed at once (nobody free): *We received your message and passed it to the dispatchers. If this is a life-threatening emergency, call 911.* The number is the deployment's emergency number (`IntakeConfig.EmergencyNumber`, 911 by default), which the voice intake prompts use too. |
 
+![Routing settings: what goes to the desk, private number voice, review and offer times](/img/web-app/dispatcher-desk/desk-settings-routing.png)
+
+#### Private number voice {#private-number-voice}
+
+These settings are for phone calls to a [Private Inbound Dispatch Number](intake-channels/dedicated-number). They only work where Resgrid has enabled private desk voice on your server. Elsewhere, callers get [voice intake](intake-channels/dedicated-number#who-answers) whatever you set here.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Route public callers to the dispatcher** | Off | Offer callers who are not members to a dispatcher on duty. **Phone calls** must be ticked under **Send to the desk** too. |
+| **Offer an English or Spanish keypad choice before routing** | Off | The caller picks a language first, and dispatchers who speak it are offered the call first. |
+| **Staffed alternate number** | Empty | A phone somebody always answers, with the country code. The line uses it when the desk can't take the call. Required for routing. |
+| **Private number site routing** | Empty | For one number that serves several sites. Enter the HTTPS address of a recorded menu that reads out the keys and says to press 0 for dispatch. For each key from 1 to 9 give the **Site**, its **Primary team**, a different **Backup team**, and optionally a **Site staffed phone**. A caller who picks nothing valid goes the department's normal way. |
+| **External phone availability** | Empty | If your phone system reports who is on a call, enter its **Feed ID** and link each **Extension or endpoint ID** to a **Dispatcher** (up to 64). A busy dispatcher gets no new phone offers. Clear the feed ID to turn it off. |
+
+![Private number voice settings with a staffed alternate number and two sites on the keypad menu](/img/web-app/dispatcher-desk/desk-settings-private-voice.png)
+
+When nobody at the desk takes the call, the line tries the site's staffed phone, then the staffed alternate number, and then offers a call back. It never goes to voicemail.
+
 ### When every dispatcher is busy
 
 *What happens to a live text or phone call when every dispatcher is busy or on break.* See [Overflow](#overflow).
@@ -240,8 +260,12 @@ A planned break never started before the dispatcher's duty ends is recorded as *
 | Setting | Default | Choices |
 |---|---|---|
 | **Text messages** | Keep it waiting in the queue | **Keep it waiting in the queue**, or **Enhanced AI fills in a pending call** (needs Enhanced AI). |
-| **Phone calls** | Enhanced AI voice intake | **Enhanced AI voice intake**, or **Voicemail into a pending call**. Without voice intake the page says *Enhanced AI voice intake is not available; callers leave a message instead.* |
+| **Phone calls** | Enhanced AI voice intake | **Enhanced AI voice intake**, or **Voicemail into a pending call**. On the text-to-call number both currently lead to voicemail. Without voice intake the page says *Enhanced AI voice intake is not available; callers leave a message instead.* |
 | **Hold callers for (seconds)** | 0 | How long a caller is held for a dispatcher before the overflow takes over (0 to 600; 0 = at once). |
+
+These settings are for the text-to-call number. A text to a Private Inbound Dispatch Number never overflows; it already has its pending call.
+
+![When every dispatcher is busy, and Emailed calls](/img/web-app/dispatcher-desk/desk-settings-overflow-email.png)
 
 ### Emailed calls
 
@@ -297,7 +321,7 @@ The queue is sorted with live callers first: phone calls, then texts and chats, 
 |---|---|
 | **Pending calls, scheduled calls, emails** | Never overflow. They wait in the queue for the next free dispatcher. |
 | **Text messages and chats** | Overflow at once (a chat from an intake chat channel already has its pending call, so it just waits). With **Keep it waiting in the queue**, the conversation becomes a pending call (*Text from …*) that waits in the queue. With **Enhanced AI fills in a pending call**, Enhanced AI also fills in the call's type, priority and address while it waits. |
-| **Phone calls** | The caller hears *Thank you for calling. A dispatcher will be with you shortly. Please stay on the line.* for **Hold callers for (seconds)**, then goes to the overflow: **Enhanced AI voice intake** asks the caller questions and creates a pending call (falling back to a message when it is not available), or **Voicemail into a pending call** records a message that becomes a pending call with the recording. |
+| **Phone calls** | The caller hears *Thank you for calling. A dispatcher will be with you shortly. Please stay on the line.* for **Hold callers for (seconds)**, then is asked to leave a message, which becomes a pending call with the recording. Both choices do this on the text-to-call number. |
 
 A text to the Private Inbound Dispatch Number never overflows: it already has its pending call, and the AI assistant or the waiting message keeps the texter informed ([Text conversations](intake-channels/dedicated-number#text-conversations)).
 
@@ -327,7 +351,7 @@ Use **Save as pending** when your dispatch center emails calls that a person sho
 When **Text messages** is ticked, a text to the department's [text-to-call number](text-messaging) from **someone who is not a member** becomes a desk conversation:
 
 - **Members keep their text commands.** A member texting `responding` or `available` is handled as before.
-- **Dispatch centers keep text-to-call.** Texts from the **Text-to-Call Source Numbers** still create calls.
+- **Dispatch centers keep text-to-call.** Texts from the **Inbound Dispatch Numbers** ([Text Messaging](text-messaging)) still create calls.
 - **One conversation per sender.** Another text from the same person within **Conversation window (minutes)** joins the conversation.
 - **Replies** go to the texter from the number they texted (or the department's number). Replies to the main Resgrid number reach the open conversation too.
 - **STOP** opts the texter out as before; it never starts a conversation.
@@ -355,7 +379,7 @@ When **Phone calls** is ticked, a call to the department's text-to-call number f
 3. If the caller hangs up first, the item stays on the desk with **Call back**: the desk rings the dispatcher, who presses 1 to call the caller back from the department's number.
 4. If nobody takes the call within **Hold callers for (seconds)**, it goes to the [overflow](#overflow).
 
-Members calling the number keep the voice menu. Calls to the Private Inbound Dispatch Number use [voice intake](intake-channels/dedicated-number#voice-intake) instead.
+Members calling the number keep the voice menu. Calls to the Private Inbound Dispatch Number use [voice intake](intake-channels/dedicated-number#voice-intake) instead, unless [private number voice](#private-number-voice) is available to you.
 
 ## Activity report
 
@@ -407,7 +431,7 @@ Step-by-step walkthroughs for each of these are in [Dispatcher Desk Walkthroughs
 | Pages | `DispatcherDeskController` (web, policy `Shift_View`): `GET /User/DispatcherDesk/Index`, `GET Board` (JSON, re-read every 15 s and on realtime events), `POST EndBreak` (`userId`), `SetAway` (`userId`, `reason` ≤ 250), `SetAvailable`, `ReleaseItem` (`itemId`), `TransferItem` (`itemId`, `toUserId`, `note` ≤ 500); `GET Breaks?date=&shiftDayId=`, `GET BreaksData` (5-minute coverage slots), `POST SaveBreak`, `CancelBreak`, `PlanBreaks` (`shiftDayId`, `replace`); `GET/POST Settings` (department admins); `GET Activity?from=&to=` (admins and supervisors, at most 92 days). Writes need the anti-forgery token. Shift pages: `ShiftsController` `POST DispatcherSignup`, `DispatcherWithdraw`, `DispatcherAssign`, `DispatcherRemove`, `DispatcherReview`; the On Duty page `GET OnDuty` |
 | Views and scripts | `Views/DispatcherDesk/{Index,Breaks,Settings,Activity}`, `Views/Shifts/{_ShiftDispatchSection,_ShiftDayDispatchers,_OnDutyDispatchers}`, `Views/Shared/_DispatcherBreakPlanEditor`; `resgrid.dispatcherdesk.{common,board,breaks,breakplan}.js`, `dispatcher-desk.css`. Menu: `_Navigation.cshtml` (Shifts group shown to department admins, `CanCreateShift` and Dispatch app users) |
 | Strings | `Resgrid.Localization.Areas.User.DispatcherDesk.DispatcherDesk` (11 languages); Omni `dispatcher_desk.*` in `packages/i18n/src/translations/common/*.json` |
-| Setting | 128 `DispatcherDeskConfig` (ProtoBuf members 1–29; missing row = desk off, email mode AutoDispatch). `Enabled` false, `RequireShift` true, `AllowUnscheduledDuty` false, `MaxActiveItemsPerDispatcher` 1 (1–10), `OfferTimeoutSeconds` 45 (15–600), `MissedOffersBeforeAway` 2 (0–20), `RoutePendingCalls` / `RouteScheduledCalls` / `RouteText` / `RouteVoice` / `RouteEmail` / `RouteChat` true, `ScheduledCallLeadMinutes` 15 (1–1440), `TextOverflowMode` 0 (`DispatcherTextOverflowModes` 0 PendingQueue, 1 EnhancedAi), `VoiceOverflowMode` 0 (`DispatcherVoiceOverflowModes` 0 EnhancedAiIntake, 1 Voicemail), `VoiceHoldSeconds` 0 (0–600), `EmailCallMode` 0 (`DispatcherEmailCallModes` 0 AutoDispatch, 1 Pending, 2 EnhancedAi), `BreakReminderMinutes` 5 (0–120), `AutoReturnAfterMinutes` 0 (0–480), `MinimumAvailableDispatchers` 1 (0–100), `PreventBreakBelowMinimum` false, `NotifySupervisorsOnOverdueBreak` true, `SuppressAlertsOnBreak` true, `QueueEscalationMinutes` 3 (0–240), `ConversationJoinMinutes` 30 (1–1440), `SignOffAtShiftEnd` true, `HeartbeatTimeoutMinutes` 0 (0–1440), `DefaultBreakPlan` (≤ 10 `DispatcherDeskBreakPlanEntry`: `BreakType`, `DurationMinutes` ≤ 240, `TargetOffsetMinutes` −1 = spread), `AcknowledgeTexts` true. Read through `IDispatcherDeskConfigService`; `Normalize()` clamps every value |
+| Setting | 128 `DispatcherDeskConfig` (ProtoBuf members 1–36; missing row = desk off, email mode AutoDispatch). `Enabled` false, `RequireShift` true, `AllowUnscheduledDuty` false, `MaxActiveItemsPerDispatcher` 1 (1–10), `OfferTimeoutSeconds` 45 (15–600), `MissedOffersBeforeAway` 2 (0–20), `RoutePendingCalls` / `RouteScheduledCalls` / `RouteText` / `RouteVoice` / `RouteEmail` / `RouteChat` true, `ScheduledCallLeadMinutes` 15 (1–1440), `TextOverflowMode` 0 (`DispatcherTextOverflowModes` 0 PendingQueue, 1 EnhancedAi), `VoiceOverflowMode` 0 (`DispatcherVoiceOverflowModes` 0 EnhancedAiIntake, 1 Voicemail), `VoiceHoldSeconds` 0 (0–600), `EmailCallMode` 0 (`DispatcherEmailCallModes` 0 AutoDispatch, 1 Pending, 2 EnhancedAi), `BreakReminderMinutes` 5 (0–120), `AutoReturnAfterMinutes` 0 (0–480), `MinimumAvailableDispatchers` 1 (0–100), `PreventBreakBelowMinimum` false, `NotifySupervisorsOnOverdueBreak` true, `SuppressAlertsOnBreak` true, `QueueEscalationMinutes` 3 (0–240), `ConversationJoinMinutes` 30 (1–1440), `SignOffAtShiftEnd` true, `HeartbeatTimeoutMinutes` 0 (0–1440), `DefaultBreakPlan` (≤ 10 `DispatcherDeskBreakPlanEntry`: `BreakType`, `DurationMinutes` ≤ 240, `TargetOffsetMinutes` −1 = spread), `AcknowledgeTexts` true. Read through `IDispatcherDeskConfigService`; `Normalize()` clamps every value |
 | Storage | M0324 `AddDispatcherDesk` (SQL Server and PostgreSQL): `ShiftDispatchSettings`, `ShiftDispatchers`, `DispatcherBreaks`, `DispatcherPresences`, `DispatcherQueueItems`, `DispatcherQueueEvents`, `DispatcherConversationMessages`. No foreign keys; purged with the department; deleting a shift removes its roster, settings and future breaks. Closed items, their history and messages kept 180 days |
 | Enums (append only) | `ShiftDispatcherSources` 1 Assigned, 2 Signup; `ShiftDispatcherStatuses` 0 Active, 1 PendingApproval, 2 Denied; `DispatcherBreakTypes` 1 Break, 2 Meal, 3 Personal, 4 Other; `DispatcherBreakStates` 0–4; `DispatcherPresenceStates` 0 Offline, 1 Available, 2 Away, 3 OnBreak (Busy is derived); `DispatcherQueueItemKinds` 1 PendingCall, 2 ScheduledCall, 3 Text, 4 Voice, 5 Email, 6 Chat, 7 Other; `DispatcherQueueItemStates` 0 Queued, 1 Offered, 2 Accepted, 3 Completed, 4 Overflowed, 5 Cancelled; `DispatcherQueueItemOutcomes` 1 Dispatched, 2 CallCreated, 3 LeftPending, 4 Duplicate, 5 NoActionNeeded, 6 Closed, 7 Referred; `DispatcherQueueEventTypes` 1–19 (18 ConversationClosed, 19 HeldForReview); `DispatcherDeskErrors` 0–22 (sent to clients by name) |
 | Services | `IDispatcherDeskConfigService`, `IShiftDispatchersService`, `IDispatcherBreaksService` (`DispatcherBreakPlanner`: 5-minute steps, 30-minute edge margin and own-break gap), `IDispatcherPresenceService` (`CanSuperviseAsync`: department admin, desk supervisor on duty now, or shift management scope `AllGroups`), `IDispatcherRoutingService` (`DispatcherRoutingPolicy.Order`: least loaded, then longest since last offer; `KindPriority` Voice 400, Text/Chat 300, PendingCall 250, Email 200, Other 150, ScheduledCall 100, plus call priority × 10), `IDispatcherConversationService`, `IDispatcherVoiceService`, `IDispatcherDeskNotifier`, `IDispatcherDeskWorkerService`; `DispatcherDeskCallEventService` (pending calls onto the desk), `DispatcherIntakeConversationRouter` (intake threads, `ExternalReference` `IC:{conversationId}`), `IDispatcherEmailCallService` |

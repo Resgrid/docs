@@ -38,7 +38,7 @@ Check two places:
 Open **Department → Run Cards**, open the run card, and click **Run Test** with the same call type, priority, and location. Resgrid lists **why** each unit was selected or passed over.
 
 ### Step-by-Step Fix
-Run cards check six strict criteria before recommending or auto-dispatching a unit. Check each one:
+Run cards check these criteria before recommending or auto-dispatching a unit. Check each one:
 1. **Unit Status Meaning (Base Type):**
    - Only units whose current status has Meaning **Available**, **Cleared**, **On Patrol**, **Completed**, or **In Quarters** (or **On Break** as delayed) count as available.
    - A unit in **Returning** counts as **busy**! If returning units should be eligible, give that status the **Available** meaning instead ([Custom Statuses](../web-app/custom-statuses#base-types-and-call-automation)).
@@ -51,7 +51,10 @@ Run cards check six strict criteria before recommending or auto-dispatching a un
    - If your dispatch settings configure a **Rest period** (for example, 10 minutes after clearing a call), units that just cleared within that window are skipped until the rest period expires.
 5. **Enforced Expired Certifications:**
    - Under **Business Ops → Certifications → Settings**, if enforcement is set to **Enforce** (0-day grace), a unit with an expired mandatory unit certification (e.g., ambulance permit or DOT inspection) or a crew member with an expired required role license is excluded.
-6. **Auto-Dispatch vs. Recommend Only:**
+6. **Another Organization's Unit:**
+   - With **Use own resources first** on (**Department → Dispatch Settings**), a unit in an [external group](../web-app/groups-stations#external-resources) is picked only for what your own units cannot fill, even if it is closer ([Own resources first](../web-app/run-cards#own-resources-first)).
+   - With **Page external resources** off (the default), automatic dispatch leaves such a unit off the call and adds a call note asking a dispatcher to request it ([details](../how-tos/external-resources#paging)).
+7. **Auto-Dispatch vs. Recommend Only:**
    - Check whether the run card has **Auto-Dispatch** turned on or off (when off, dispatchers must accept the recommendation manually).
 
 ---
@@ -69,6 +72,37 @@ Read the message shown when clicking **Close Call** — does it mention an **act
    - Open **Department → Security → Permissions** and check who holds the **Close Call** permission (often restricted to Department Admins, Officers, or Dispatchers).
 3. **Expecting automatic call close?**
    - If you want calls to close automatically when the final unit clears, enable **Close call when last unit clears** under **Department → Settings → Call & Dispatch Settings** — and verify every "clear/available/out-of-service" unit status has a proper **Meaning (Base Type)**.
+
+---
+
+## The Unit app didn't make the dispatched call its active call {#unit-active-call-not-set}
+
+### 30-Second Check
+On the tablet, open **Settings → Unit Selection** and confirm **Active Unit** is the unit that was dispatched and **Set dispatched call as active** is on.
+
+### Step-by-Step Fix
+1. **Check what the crew picked:** A call chosen with **Switch**, or a card cleared with **Deselect**, stays until the unit is dispatched to another call. Being dispatched again to the same call does not replace the crew's choice.
+2. **Check the dispatch status:** Open **Department → Settings → Call & Dispatch Settings → Unit Dispatch** ([Unit status on dispatch and release](../web-app/department-settings#unit-status-on-dispatch-and-release)). With **Leave the unit's status unchanged**, the unit's status does not point at the new call, so a unit already on another open call keeps that one. Use **Default** or a status meaning such as *Dispatched*.
+3. **Check the call is active:** Pending and scheduled calls are not dispatched yet, so they never become the active call. See [Pending and scheduled calls](../web-app/dispatch-calls#pending-and-scheduled-calls).
+4. **Bring the app to the front:** A tablet that was closed or asleep catches up when it opens or comes back to the front. If the card is still empty, check the tablet is online (see [Apps, Offline & Voice](apps-offline-and-voice)).
+
+---
+
+## A unit is missing from Dispatch or the Big Board {#external-unit-missing}
+
+### 30-Second Check
+In the Dispatch app, tap **Show external** at the top of the console. If the unit appears, its station is in an [external group](../web-app/groups-stations#external-resources).
+
+### Step-by-Step Fix
+1. **It is another organization's unit:** This is how it should be. Leave **Show external** on, or turn on **Show external resources** on the [Big Board](../apps/big-board#external-resources).
+2. **It is your own unit:** On the website, open **Department → Stations and Groups** and look for the **External** badge on the unit's station. A badge can also come from the group above it. Then do one of these:
+   - Open **Units**, edit the unit and choose one of your own stations.
+   - If the whole group is yours, edit the group that has the box ticked (the station itself or its parent), clear **External resources** and save.
+3. **A person is missing:** The same applies to the group the person is in.
+4. **There is no Show external switch:** The department has no external units or people. Check that **Available only** is off, that the console is not filtered to a call, and that the member may see that unit ([permissions](sign-in-access-and-permissions)).
+
+### How to Prevent It
+- Before you mark a group as external, open it and move your own units and people out. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ---
 

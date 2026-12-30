@@ -15,7 +15,7 @@ Follow these four phases in order to go from a brand-new, empty department to li
 
 ## Step 1 — Choose Hosted or Self-Hosted
 
-- **Resgrid Hosted (Recommended for most departments):** Create your account at [resgrid.com](https://resgrid.com) and start configuring right away — no servers, SSL certificates, or updates to manage. See [Hosted vs Self-Hosted](hosted).
+- **Resgrid Hosted (Recommended for most departments):** Create your account at [resgrid.com](https://resgrid.com) and start configuring right away — no servers, SSL certificates, or updates to manage. Have your mailbox open: Resgrid sends you a 6-digit code, and [your department becomes active](../web-app/contact-verification#a-new-department-has-to-verify-first) when you enter it. See [Hosted vs Self-Hosted](hosted).
 - **Self-Hosted:** Run the open-source Resgrid server on your own Linux VM, Windows laptop (offline), Incident Command Kit (RICK), or Kubernetes cluster. See [Self-Hosted Quick Start](../self-hosted/quick-start).
 
 ---

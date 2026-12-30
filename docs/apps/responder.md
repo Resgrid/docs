@@ -78,7 +78,7 @@ Open **Map** from the side menu to see your live blue GPS dot alongside active c
 ![Responder Map showing street tiles, live user position, Ladder 1 apparatus marker, hydrants, and active incident pins](/img/apps/responder/map.png)
 
 - Pins use your department's [uploaded map icons](../web-app/mapping#custom-map-icons) and automatically take the color of each call's priority or each unit/person's current status ([icons by status and priority](../web-app/mapping#icons-by-status-and-priority)).
-- Tap the **layer button** (bottom left) to switch map styles or toggle overlays, and tap the **info (`i`) button** (bottom right) to open the live [map icon legend](../web-app/mapping#map-icon-legend) tailored to your department's own statuses, roles, and icons.
+- Tap the **layer button** (bottom left) to [choose what the map shows](../how-tos/map-layer-visibility); your choices are remembered on the phone. Tap the **info (`i`) button** (bottom right) to open the live [map icon legend](../web-app/mapping#map-icon-legend) tailored to your department's own statuses, roles, and icons.
 - Tap any pin for details, crew rosters, or one-tap directions.
 - Members restricted from viewing personal information do not see personnel pins on the map or in the legend.
 

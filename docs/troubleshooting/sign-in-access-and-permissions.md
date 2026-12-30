@@ -68,7 +68,7 @@ Check **Department → Settings → Department Modules** first — then check **
    - **Tasks / Supervisor Review / Shift Logs / Time & Pay / Shift Bids / Hiring Assistant / Wellness** require **Workforce Pro** AND the acting member must hold an active **Workforce Pro Seat** (**Workforce Pro → Seats**).
    - **Department Courses / Learning Paths / Classes** require the **LMS** add-on AND an **LMS Seat** (**Trainings → Seats**).
 3. **Group-only visibility hiding other stations' people or units:**
-   - Open **Department → Security → Permissions** and check **View Group Users**, **View Group Units**, **Can See Personnel Locations**, and **Can See Unit Locations**. If **Lock to Group** is checked, members only see people and units assigned to their own group/station.
+   - Open **Department → Security → Permissions** and check **View Group Users**, **View Group Units**, **Can See Personnel Locations**, and **Can See Unit Locations**. If **Lock to Group** is checked, members only see people assigned to their own group/station, and units assigned to it or to a station beneath it. One exception for people: when the permission is set to **Department + group admins**, group admins also see the people in the groups beneath theirs. See [Permission levels](../web-app/security-permissions#permission-levels).
 4. **Hidden member flag:**
    - If one specific person does not show on boards or lists, open **Personnel → [Member] → Edit** and check whether **Hide User** is checked (commonly used for non-responding administrative or dispatch-only accounts).
 

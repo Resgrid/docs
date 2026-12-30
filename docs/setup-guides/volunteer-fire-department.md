@@ -81,6 +81,7 @@ Open **Department Menu → Security & Permissions** — follow our step-by-step 
 Need help choosing between Station Groups and Organizational Groups? Follow our step-by-step guide: **[Creating Groups & Stations](../how-tos/groups-and-stations)**.
 1. Open **Department Menu → Stations and Groups → New Group**.
 2. Create one **Station Group** per firehouse (e.g., *Station 1 - Main*, *Station 2 - West*), enter the street address, and assign your station captain as **Group Admin**. *(Remember: each volunteer belongs to one primary Group — use **Roles** below for specialty teams like Water Rescue or Hazmat.)*
+   - **Mutual-aid neighbors:** If you keep their engines or tenders in Resgrid, put them in a separate group and tick **External resources**. Your bay display then shows only your own apparatus, while run cards can still propose theirs. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 3. Click **Geofence** on each station and draw its first-due response polygon on the map — this powers station-based run cards and district maps.
 
 ### 2.2 Create Capability-Based Personnel Roles
@@ -168,6 +169,7 @@ Follow our step-by-step guide: **[Adding & Inviting Users](../how-tos/adding-and
 1. **Import Hydrants & Drafting Sites (`Left Menu → Mapping → Manage POIs → Import`):** Upload your hydrant CSV/KML with GPM flow notes, Storz fitting sizes, and dry-hydrant locations.
 2. **Target-Hazard Pre-Plans (`Left Menu → Contacts`):** Create *Company / Location* contacts for schools, farms, churches, and commercial buildings, attach floorplans/pre-plan PDFs, and add **Alert Notes** (e.g., *Propane tanks behind barn; bridge weight limit 12 tons*) so crews see warnings automatically on dispatched calls.
 3. **Weather Alerts (`Left Menu → Weather Alerts`):** Subscribe to your county's NOAA/NWS alert zones so severe storm, red-flag wildfire, and tornado warnings display on Big Board and Responder.
+4. **Keep the maps readable:** A few hundred hydrants turn the bay display solid red. Leave them on in the **Unit** and **Responder** apps, where the driver needs them, and switch them off in Big Board under **Configure Dashboard → Map**. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 *Full setup & usage guide:* [Mapping & POIs](../web-app/mapping) · [Contacts & Pre-Plans](../web-app/contacts) · [Weather Alerts](../web-app/weather-alerts)
 
@@ -214,6 +216,14 @@ Follow our step-by-step guide: **[Adding & Inviting Users](../how-tos/adding-and
 
 *Full setup & usage guide:* [Records Overview](../web-app/records/overview) · [NERIS Incident Reports](../web-app/records/incident-reports) · [Community Risk Reduction](../web-app/records/community-risk-reduction)
 
+### 4.8 Announcements, Alert Screens & Turnout Times
+**Why it matters:** Volunteers come from home and work, so they miss what is on the station whiteboard, and a truck whose driver is at home does not leave as fast as one with a duty crew.
+
+- **[Turnout time per status](../web-app/custom-statuses#turnout-time):** Add *Crew at station* (`180` seconds) and *Crew at home* (`420` seconds) to your engine and tanker statuses, both with the meaning **In Quarters**. Closest-unit run cards then prefer the truck that can really leave first. Replace the numbers with your own times from the last ten calls.
+- **[New calls full screen](../apps/big-board#call-alerts):** On the bay TV open **Settings → Call alerts**, switch on **Show new calls full screen** and pick the station. Members who walk in see the call, the address and the route without touching a phone.
+- **[Announcements](../web-app/announcements):** Publish *Main Street bridge closed, use Route 9* with an end date. Every member sees it full screen before their next response, and you see who has not closed it yet.
+- **[Contact Method Verification](../web-app/contact-verification):** A member with an unverified email address or a new, unverified mobile number gets no pages there. Ask for verification on the first drill night.
+
 ---
 
 ## Step 5 — Optional Paid Add-Ons Valuable for Volunteer Fire Departments
@@ -242,7 +252,7 @@ Core Resgrid already runs your entire volunteer department. As your needs grow, 
 
 ### Paid Add-On: Private Inbound Dispatch Number (Paired with Free Dispatcher Desk)
 - **Value for Volunteer Fire:** Gives rural districts a dedicated non-emergency phone/SMS number for burn-permit inquiries, hydrant issues, or community requests without publishing your Fire Chief's personal cell phone. Incoming texts and calls route to your on-call duty officer on the free **Dispatcher Desk** right from their phone ([Volunteer Fire Desk Walkthrough](dispatcher-desk-scenarios#volunteer-fire)).
-- **How to get started:** Provision your number under **Department Menu → Private Inbound Dispatch Number**, enable **Dispatcher Desk** with *Allow duty without a shift*, and have your duty officer sign in from the Dispatch app.
+- **How to get started:** Provision your number under **Department Menu → Call Settings → Private Inbound Dispatch Number**, enable **Dispatcher Desk** with *Allow duty without a shift*, and have your duty officer sign in from the Dispatch app.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Dispatcher Desk](../web-app/dispatcher-desk)
 
 ### Paid Add-On: Business Ops (Optional — Mutual-Aid Cost Recovery & Hazmat/Standby Billing)

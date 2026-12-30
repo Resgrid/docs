@@ -53,6 +53,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Need help distinguishing Station vs. Organizational Groups? Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create **Station Groups** for physical facilities: *Primary EOC*, *Alternate EOC*, *Logistics Warehouse*, and *Primary Shelter Hub* (with street addresses so they hold Inventory caches and facility checklists).
 2. Create **Organizational Groups** for each ICS Section (*Command*, *Operations*, *Planning*, *Logistics*, *Finance/Admin*) and each Emergency Support Function (*ESF-1 Transportation* through *ESF-15 External Affairs*), assigning Section Chiefs / ESF Leads as **Group Admins**.
+3. **Partner agencies' units:** For resources you coordinate but do not command (public works, utilities, a neighboring county), create a separate group and tick **External resources**. The EOC wall shows your own resources by default; turn on **Show external resources** on the joint-command display. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Configure Types, Priorities, Activation Templates & Roles
 Follow **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)** and **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**:
@@ -87,6 +88,7 @@ Follow **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-
 1. **Department Links (`Department Menu → Department Links` — *Eligible Plans Required*):** Establish inbound links from local Resgrid fire, EMS, and SAR agencies so their active calls and units display directly on the EOC map and Big Board. Department Links is plan-gated: the EOC and every linked partner agency must be on a plan that supports links (the Free Plan does not).
 2. **Weather Alerts (`Left Menu → Weather Alerts`):** Subscribe to every county NWS forecast zone; route *Warnings* immediately to the Duty Officer and log *Watches* to EOC Notes.
 3. **POIs, Layers & Partner Directory (`Mapping` & `Contacts`):** Map every shelter, Point of Distribution (POD), sandbag site, hospital, and critical infrastructure facility as POIs; upload floodplains and evacuation zones as Map Layers; build external [Distribution Lists](../web-app/distribution-lists) (`esf-leads@`, `shelters@`, `mayors@`).
+4. **What each screen shows:** Clear **On by default** on flood and evacuation zones, then switch on the hazard you are working on each EOC display (**Configure Dashboard → Map**). One wall can show the flood zones while another shows shelters and PODs. See [Clear a crowded map](../how-tos/map-layer-visibility).
 
 *Full setup & usage guide:* [Department Links](../web-app/department-links) · [Weather Alerts](../web-app/weather-alerts) · [Mapping](../web-app/mapping) · [Contacts](../web-app/contacts)
 
@@ -128,6 +130,12 @@ Follow **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-
 
 *Full setup & usage guide:* [Inventory](../web-app/inventory) · [Resource Orders](../web-app/resource-orders) · [Checklists](../web-app/checklists)
 
+### 3.6 Announcements & EOC Alert Screens
+**Why it matters:** An activation brings in people from other agencies who do not read your internal mail, and everybody has to start from the same information.
+
+- **[Announcements](../web-app/announcements):** Publish *Next operational period starts 06:00, new safety message in Documents* for the section chiefs half an hour before the briefing. The **Not closed yet** list tells you whom to call.
+- **[New calls full screen](../apps/big-board#call-alerts):** On the EOC video wall leave the station on **No station**: every new call then comes up. Set **Time on each call** longer when the room reads several calls in a row.
+
 ---
 
 ## Step 4 — Optional Paid Add-Ons Valuable for Emergency Management & EOCs
@@ -143,7 +151,7 @@ Manage optional add-ons under **Department Menu → Subscription & Billing** ([S
 
 ### Paid Add-On: Private Inbound Dispatch Number & Enhanced AI (Multilingual Disaster Hotline)
 - **Value for Emergency Management:** Gives residents and municipal partners a dedicated disaster SMS/voice intake number (**Private Inbound Dispatch Number**) with AI voice/text overflow triage and spam screening (**Enhanced AI**; guided voice intake needs it) straight into the EOC Dispatcher Desk — plus multi-site keypad routing and **Multilingual Translation** where the planned hosted [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake) preview is available for your number and region — critical for serving diverse communities during storms and evacuations.
-- **How to configure it:** Provision your inbound number under **Department Menu → Private Inbound Dispatch Number**, activate **Enhanced AI**, configure your dispatcher language profiles and site routing menu, and connect it to Dispatcher Desk.
+- **How to configure it:** Provision your inbound number under **Department Menu → Call Settings → Private Inbound Dispatch Number**, activate **Enhanced AI**, configure your dispatcher language profiles and site routing menu, and connect it to Dispatcher Desk.
 - **Full setup & usage guide:** [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number) · [Multilingual Dispatch Intake](../web-app/intake-channels/multilingual-dispatch-intake)
 
 ### Paid Add-On: Business Ops (FEMA/EMAC Cost Recovery, Cal OES MARS & Vendor Contracts)

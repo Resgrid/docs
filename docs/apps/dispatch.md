@@ -58,6 +58,30 @@ Real-time statistics banner displaying:
 - Priority colour-coded call filter banner when active
 - Clear filter button to return to all-data view
 
+#### Panel view options
+- **Available only** — list only units and personnel that can be sent
+- **Single list** — show units and personnel in one panel
+- **Show external** — list the units, people and stations of [external groups](../web-app/groups-stations#external-resources) as well. Off by default; see [External resources](#external-resources)
+
+The three switches are remembered on the device.
+
+#### External resources {#external-resources}
+
+If your department keeps another organization's units in Resgrid (a mutual-aid partner, the public ambulance service), the console leaves them out, so the lists and the *available* counts show what you can send yourself.
+
+![Dispatch console showing only the department's own units, with the Show external switch off](/img/apps/dispatch/external-hidden.png)
+
+1. Tap **Show external** at the top of the console to add them to the panels, the map, the counts and the unit timers. Useful when an incident outgrows your own fleet.
+2. Tap it again to go back to your own.
+
+![Dispatch console with Show external on, listing the county ambulances as well](/img/apps/dispatch/external-shown.png)
+
+- **Not paged** beside a unit or person in the recipient picker means that Resgrid sends them nothing about the call. Request them from their organization. A run card's requirement that only an external unit could fill reads *external, not paged: request from their organization*. An administrator can change this with [**Page external resources**](../how-tos/external-resources#paging). How run cards choose is explained in [External resources and run cards](../web-app/run-cards#external-resources).
+- An external unit working a call always shows while the console is filtered to that call.
+- In the recipient picker, one the run card proposes, or one already picked, is always listed.
+- The full-screen map has its own **External resources** entry under **Layers**. It is off again each time the app starts.
+- The switch appears only when your department has external resources. An administrator [marks the group](../how-tos/external-resources) on the website.
+
 #### Units Panel
 - List of all department units with current status
 - **Select a unit** to view details and track in the activity log
@@ -83,14 +107,34 @@ Real-time statistics banner displaying:
 - Pins use the department's [uploaded icons](../web-app/mapping#custom-map-icons) for unit types, call types, POI types and personnel roles, in the browser, the desktop app and on tablets
 - Call pins take the color of the call's priority and unit and personnel pins the color of their status ([icons by status and priority](../web-app/mapping#icons-by-status-and-priority)); pins redraw when a status or call changes, in the browser and desktop app as well as on tablets
 - Role icons also show in the personnel panel, the combined resources list and the personnel list (inside each person's status ring), beside each role on a person's screen, and in the dispatch recipient picker beside every role and person
+- The **layers button** (lower right) [chooses what the map draws](#choose-what-the-console-map-shows)
 - Expand to full-screen map view
 - Real-time position updates via SignalR
+
+#### Choose what the console map shows
+
+1. Tap the round **layers button** in the lower-right corner of the map.
+2. Switch on what helps you dispatch and switch off what hides it: calls, units, personnel, stations, hydrants, each type of point of interest and each [map layer](../web-app/mapping#map-layers).
+3. Close the sheet.
+
+![Dispatch console with the Map layers sheet open, Hydrants and Water Mains switched off](/img/apps/dispatch/map-layer-switches.png)
+
+- The choices are remembered on that workstation, also after signing out, and the full-screen map uses the same ones.
+- The call the console is filtered to and the selected unit or person always show, even when their kind is switched off.
+- A kind of pin is listed only when there is at least one on the map.
+
+The map for **picking a call's location** is separate. It starts with the layers a department administrator chose under [Layers on call maps](../web-app/mapping#layers-on-call-maps). Its own layers button changes them until you close that map.
+
+![Select Location on Map with the Map layers sheet open and only First-Due Areas on](/img/apps/dispatch/call-location-layers.png)
+
+A dispatch center will usually want district boundaries on and hydrants off until there is a working fire. See [Clear a crowded map](../how-tos/map-layer-visibility) for other types of department.
 
 #### Notes Panel
 - View **department notes** with search and refresh
 - When call filter is active, shows **call-specific notes** instead
 - **Add notes** to the selected call directly from the panel
 - **Create new department notes** via bottom sheet
+- **Delete a department note** with the bin on its card, after a confirmation. Department admins can delete any note; everyone else the notes they wrote, while they are allowed to create notes
 
 #### Activity Log Panel
 - Chronological log of all dispatch console events
@@ -119,6 +163,7 @@ Real-time statistics banner displaying:
   - **Location from POI**, a **Destination** and a pre-defined **Route** (see [below](#call-locations-destinations-and-routes))
   - External ID and Reference ID (the referring system's case or ticket numbers)
   - **Dispatch selection**: multi-select users, groups, roles, units, or everyone. The picker lists every unit, group, role and person whatever their status. If nobody is picked, the call is created for information only and pages nobody: choose *Everyone* to page the whole department.
+  - Units, people and groups of [external groups](../web-app/groups-stations#external-resources) are hidden until **Show external** is on in the picker; one the run card proposes, or one already picked, is always listed. *Nearest #1* is the closest one the picker shows
   - The location map on New Call and Edit Call draws only the **available** units and personnel near the call, so it shows who can be sent; busy resources stay in the picker with their status for reassigning
   - **Schedule dispatch** for a future time (web and desktop), or **Save as pending (do not dispatch yet)**: the call is saved and numbered, nobody is notified and the field apps do not see it; any recipients picked are kept as the proposed dispatch. The button becomes **Save Pending Call** and the call opens on **Pending Calls**
 - **Call detail view** with priority header, interactive map preview, and action buttons
@@ -165,6 +210,14 @@ Both are under **Calls** in the side menu (Pending Calls shows a count badge) an
 
 ![Resgrid Dispatch Pending Calls queue showing Call #26-0415 with Dispatch and Cancel Call actions](/img/apps/dispatch/pending-calls.png)
 - **Pending Calls** — calls waiting for a dispatcher, oldest first, with search: number, name, type, priority, address and when it was received. **Dispatch** opens the recipient picker with any proposed recipients already selected; confirming sends the call and it moves to the active calls. **Cancel Call** closes it as Cancelled without notifying anyone. Pending calls come from *Save as pending* here or on the web, from another system through the API (`IsPending`), from [intake channels](../web-app/intake-channels/overview) and the [Private Inbound Dispatch Number](../web-app/intake-channels/dedicated-number), or from emailed calls the department saves as pending. A call from an intake channel shows where it came from and any screening badge (*Enhanced AI: likely not an incident*); **Dismiss as Spam** (block the sender on by default) cancels it without notifying anyone ([Spam screening](../web-app/intake-channels/overview#spam-screening)). With the [dispatcher desk](#dispatcher-desk) on, pending calls are also offered to the dispatchers on duty.
+
+  ![Pending Calls with calls from a text message and a webhook, each with Dispatch, Cancel Call and Dismiss as Spam](/img/apps/dispatch/pending-calls-intake.png)
+
+  Tap a call to read it first. **Pending — not yet dispatched** at the top means that nobody has been told about it:
+
+  ![Call page of a pending call that came in by text, with the Pending banner and the Dispatch button](/img/apps/dispatch/pending-call-from-text.png)
+
+  To set up the number and channels these calls come from, see [Set up a private inbound dispatch number](../how-tos/inbound-dispatch-number).
 - **Scheduled Calls** — calls waiting for their dispatch time, with **Dispatch now** to send one early and **Reschedule** on the call.
 
 ### Recurring Calls and alerts
@@ -269,7 +322,7 @@ The same thread is on the call's page on the web ([Text conversations](../web-ap
 
 #### Answering phone callers
 
-A **Phone call** item is a caller held on the line for a dispatcher (a non-member calling the department's text-to-call number). It shows the **Caller** (or *Unknown number*) and *Caller waiting* or *Caller hung up*:
+A **Phone call** item is a caller held on the line for a dispatcher (a non-member calling the department's text-to-call number, or your [private number](../web-app/dispatcher-desk#private-number-voice) where Resgrid has enabled live calls on it). It shows the **Caller** (or *Unknown number*) and *Caller waiting* or *Caller hung up*:
 
 1. Check **Ring this number** (your callback number) and press **Answer**. *Your phone will ring. Press 1 to connect.*
 2. Your phone rings with *Resgrid dispatch call from* (the caller's number)*. Press 1 to connect.* Press 1 and you are talking to the caller. Any phone or tablet with a phone number works.

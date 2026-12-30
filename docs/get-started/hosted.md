@@ -25,7 +25,7 @@ Resgrid runs the **exact same open-source codebase** whether you use our hosted 
 Choose **Resgrid Hosted** at [resgrid.com](https://resgrid.com) if:
 - You do not have dedicated IT staff to patch servers, databases, SSL certificates, and backups.
 - You want reliable iOS/Android push notifications, SMS/text-to-call, email call import, and automatic updates with zero server setup.
-- You want to start free (Free Forever plan for up to 10 entities) and scale up as your department grows.
+- You want to start free (Free Forever plan for up to 10 entities) and scale up as your department grows. A paid plan starts at 10 entities, covers exactly the entities you buy, and unlocks SMS, telephone alerting and the other paid features ([Subscription & Billing](../web-app/subscription-billing)).
 
 ## When to Pick Self-Hosted
 

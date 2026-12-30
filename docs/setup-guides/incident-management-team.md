@@ -49,6 +49,7 @@ Follow **[Customizing Terminology & Modules](../how-tos/terminology-and-modules)
 Follow **[Creating Groups & Stations](../how-tos/groups-and-stations)**:
 1. Create a **Station Group** for your **Team Cache / Mobilization Point** (physical street address for trailer/equipment inventory and mobilization staging).
 2. Create **Organizational Groups** for *Command*, *Operations*, *Planning*, *Logistics*, and *Finance/Admin* with Section Chiefs as **Group Admins**.
+3. **Agency resources on the incident:** Track crews that turn up for one incident with **Add outside resource** in the IC app. Use a group with **External resources** ticked only for partners you work with again and again. See [External & Mutual-Aid Resources](../how-tos/external-resources).
 
 ### 2.2 Create Position Roles, Types & Mobilization Statuses
 Follow **[Creating & Assigning Personnel Roles](../how-tos/roles-and-assignments)**, **[Configuring Call Types, Priorities & Templates](../how-tos/types-priorities-and-templates)**, and **[Setting Up Custom Statuses & Meanings](../how-tos/custom-statuses-and-meanings)**:
@@ -64,6 +65,7 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
   - **IC, Deputy IC & Section Chiefs → [Incident Command (IC) App](../apps/ic):** Primary tablet workspace for tactical divisions, outside mutual-aid resources, PAR check-in timers, objectives, tactical maps, and shift-change command transfers.
   - **All Team Overhead & Trainees → [Responder App](../apps/responder):** Mobilization polls, callout alerts, offline ICS-214 activity logs, daily time reports (DTRs), and go-kit checklists.
   - **ICP / Command Trailer Wall → [Big Board](../apps/big-board):** Live incident overview, checked-in overhead by section, weather alerts, and operational map.
+    - *One map per screen:* each display keeps its own layers, so the operations screen can show divisions while the logistics screen shows drop points and staging. See [Clear a crowded map](../how-tos/map-layer-visibility).
   - **Planning / Logistics / Finance Desks → Web System ([Incident Back Office](../web-app/incident-back-office/overview)):** Full multi-period desks on laptops.
 
 ---
@@ -114,6 +116,12 @@ Follow **[Adding Units & Crew Roles](../how-tos/units-and-crew-roles)** and **[A
 3. **Deployment Finance & External Orders (Free — `Business Ops → Deployments`):** Enter IROC/EMAC resource orders under **Deployments → External Orders** to prefill rosters; overhead file daily time reports (DTRs) and travel receipts from **Responder**; Finance approves and exports clean PDFs & CSVs.
 
 *Full setup & usage guide:* [Checklists](../web-app/checklists) · [Inventory](../web-app/inventory) · [Certifications](../web-app/business-ops/certifications) · [Deployment Finance](../web-app/business-ops/deployment-finance)
+
+### 3.5 Announcements for the Whole Team
+**Why it matters:** Overhead arrives from different agencies and time zones, and nobody can be sure that everyone has read the last email.
+
+- **[Announcements](../web-app/announcements):** Publish *Travel day moved to Thursday, new assembly point* for the roles that deploy, with a push notification. Use **Show it again to members who already closed it** when a detail changes that matters to everyone.
+- **[Contact Method Verification](../web-app/contact-verification):** Members who are activated twice a year often have an old address on file. Ask for verification when you renew qualifications.
 
 ---
 

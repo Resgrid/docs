@@ -164,7 +164,7 @@ When a unit's GPS position is reported, the system uses the Haversine formula to
 
 A dispatcher can put a route plan on a call ([Locations, destinations and routes](dispatch-calls#locations-destinations-and-routes)), so the unit working the call drives it. A plan can go on a call when it is **Active** and has somewhere to start and somewhere to end: its start and end station or point, else its first and last stop (a plan with one stop and nothing else cannot). A call with no location starts at the route's start, and one with no destination ends at the route's end.
 
-When the crew makes the call their active call in the [Unit app](../apps/unit#call-routes), the unit's run of the route starts, linked to the call. It works like any other run, with two differences:
+When the call becomes the unit's active call in the [Unit app](../apps/unit#call-routes) (the crew sets it, or the app [sets it when the unit is dispatched](../apps/unit#dispatched-call-active)), the unit's run of the route starts, linked to the call. It works like any other run, with two differences:
 
 - **It leads to the route's start first.** When the plan starts at a station or a point (rather than at its first stop), navigation first goes from where the unit is to that start. Arriving there records **start reached** (also when the unit is already within the plan's geofence radius of it), and guidance goes on to the first stop. A plan that starts at its first stop checks in there as usual.
 - **The crew runs it without route rights.** Members who may see both the call and the unit can start, check in and out, skip, pause, resume, end and cancel the call's run, and read its plan and directions, without the Route permissions below. Other runs still need them.
